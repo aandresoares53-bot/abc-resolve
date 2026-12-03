@@ -346,6 +346,17 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
         <button class="mbtn" onclick="applyCombo('desert_warrior')">🏜️ Guerreira</button>
         <button class="mbtn" onclick="applyCombo('pinup_retro')">💄 Pin-up</button>
         <button class="mbtn" onclick="applyCombo('rainy_window')">🌧️ Chuva / janela</button>
+        <button class="mbtn" onclick="applyCombo('wet_silk')">💦 Wet silk</button>
+        <button class="mbtn" onclick="applyCombo('mirror_arch')">🪞 Espelho arqueada</button>
+        <button class="mbtn" onclick="applyCombo('pool_float')">🏊 Pool float</button>
+        <button class="mbtn" onclick="applyCombo('hotel_balcony')">🌃 Hotel noturno</button>
+        <button class="mbtn" onclick="applyCombo('catsuit_heels')">👠 Catsuit & salto</button>
+        <button class="mbtn" onclick="applyCombo('dancer_stage')">🎭 Dançarina palco</button>
+        <button class="mbtn" onclick="applyCombo('bodysuit_arch')">🌙 Bodysuit noite</button>
+        <button class="mbtn" onclick="applyCombo('sunlight_sheer')">☀️ Luz do sol / sheer</button>
+        <button class="mbtn" onclick="applyCombo('pool_steps')">🌊 Borda da piscina</button>
+        <button class="mbtn" onclick="applyCombo('penthouse_night')">🌆 Penthouse vista</button>
+        <button class="mbtn" onclick="applyCombo('rain_street')">🌧️ Chuva na rua</button>
       </div>
     </div>
 
@@ -2379,6 +2390,62 @@ const COMBOS = {
     echips: ['photoreal','rain','outdoor','fog','dramatic','lowkey'],
     achip:  'bust', pchip: 'leanback', cchips: [],
     ochip:  'dress_midi', hchip: 'long',
+  },
+  // ── Combos sensuais SFW (passam no ChatGPT) ──
+  wet_silk: {
+    echips: ['photoreal','wet','pool','sunset','lighting','fog'],
+    achip:  'fullbody_a', pchip: 'arch', cchips: ['closeup_waist'],
+    ochip:  'sheer', hchip: 'wet_hair',
+  },
+  mirror_arch: {
+    echips: ['photoreal','boudoir','mirror','lowkey','dramatic'],
+    achip:  'fullbody_a', pchip: 'arch', cchips: ['closeup_waist'],
+    ochip:  'bodysuit', hchip: 'long',
+  },
+  pool_float: {
+    echips: ['photoreal','pool','luxury','sunset','wet','candid'],
+    achip:  'overhead', pchip: 'lyingback', cchips: ['closeup_waist'],
+    ochip:  'bikini', hchip: 'wet_hair',
+  },
+  hotel_balcony: {
+    echips: ['photoreal','penthouse','night','urban','luxury','dramatic'],
+    achip:  'fullbody_a', pchip: 'leanback', cchips: [],
+    ochip:  'dress_midi', hchip: 'long',
+  },
+  catsuit_heels: {
+    echips: ['photoreal','studio','lighting','editorial','dramatic'],
+    achip:  'fullbody_a', pchip: 'tiptoe', cchips: ['closeup_legs'],
+    ochip:  'catsuit', hchip: 'short',
+  },
+  dancer_stage: {
+    echips: ['photoreal','club','neon','night','dramatic','lighting'],
+    achip:  'fullbody_a', pchip: 'dancing', cchips: [],
+    ochip:  'leotard', hchip: 'tied',
+  },
+  bodysuit_arch: {
+    echips: ['photoreal','darkroom','neon','dramatic','lowkey'],
+    achip:  'low', pchip: 'arch', cchips: ['closeup_waist','closeup_legs'],
+    ochip:  'bodysuit', hchip: 'long',
+  },
+  sunlight_sheer: {
+    echips: ['photoreal','garden','sunset','nature','lighting','fog'],
+    achip:  'profile', pchip: 'tiptoe', cchips: ['closeup_waist'],
+    ochip:  'sheer', hchip: 'long',
+  },
+  pool_steps: {
+    echips: ['photoreal','pool','luxury','wet','sunset','candid'],
+    achip:  'low', pchip: 'sitting', cchips: ['closeup_legs','closeup_waist'],
+    ochip:  'bikini', hchip: 'wet_hair',
+  },
+  penthouse_night: {
+    echips: ['photoreal','penthouse','night','urban','luxury','neon'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: [],
+    ochip:  'dress', hchip: 'long',
+  },
+  rain_street: {
+    echips: ['photoreal','rain','urban','night','dramatic','wet'],
+    achip:  'low', pchip: 'wallon', cchips: ['closeup_waist'],
+    ochip:  'dress_midi', hchip: 'wet_hair',
   },
 };
 
