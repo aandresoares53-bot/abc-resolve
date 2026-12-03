@@ -39,45 +39,46 @@ main{flex:1;width:100%;max-width:680px;padding:24px 16px 60px;display:flex;flex-
 .desc-textarea::placeholder{color:var(--muted);opacity:.55}
 .desc-textarea:focus{border-color:var(--gold-dim);box-shadow:0 0 0 3px var(--gold-glow)}
 
-.enhance-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.enhance-label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-  width:100%;margin-bottom:1px}
-.echip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.7rem;cursor:pointer;
-  transition:all .14s;user-select:none}
-.echip:hover{border-color:var(--gold-dim);color:var(--text)}
-.echip.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.enhance-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.enhance-label{font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  width:100%;margin-bottom:2px;opacity:.8}
 
-.achip,.pchip,.cchip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.7rem;cursor:pointer;
-  transition:all .14s;user-select:none}
-.achip:hover{border-color:#4a8aff55;color:var(--text)}
-.achip.on{border-color:#4a8aff;color:#4a8aff;background:rgba(74,138,255,.12)}
-.pchip:hover{border-color:#ff8c4255;color:var(--text)}
-.pchip.on{border-color:#ff8c42;color:#ff8c42;background:rgba(255,140,66,.12)}
-.cchip:hover{border-color:#00bcd455;color:var(--text)}
-.cchip.on{border-color:#00bcd4;color:#00bcd4;background:rgba(0,188,212,.12)}
+/* === BASE CARD CHIP === */
+.echip,.achip,.pchip,.cchip,.ochip,.hchip,.bchip{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--muted);
+  font-family:Georgia,serif;font-size:.76rem;line-height:1.3;
+  cursor:pointer;transition:all .15s;user-select:none;
+  text-align:center;min-width:86px;min-height:52px;letter-spacing:.01em}
 
-/* outfit chips — purple */
-.ochip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.7rem;cursor:pointer;
-  transition:all .14s;user-select:none}
-.ochip:hover{border-color:#9b59b655;color:var(--text)}
-.ochip.on{border-color:#9b59b6;color:#9b59b6;background:rgba(155,89,182,.12)}
+/* style/env — gold */
+.echip:hover{border-color:var(--gold-dim);color:var(--text);background:color-mix(in srgb,var(--gold) 7%,var(--surface))}
+.echip.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);font-weight:600}
 
-/* hair chips — pink */
-.hchip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.7rem;cursor:pointer;
-  transition:all .14s;user-select:none}
-.hchip:hover{border-color:#e91e6355;color:var(--text)}
-.hchip.on{border-color:#e91e63;color:#e91e63;background:rgba(233,30,99,.12)}
+/* angle — blue */
+.achip:hover{border-color:#4a8aff66;color:var(--text);background:rgba(74,138,255,.07)}
+.achip.on{border-color:#4a8aff;color:#4a8aff;background:rgba(74,138,255,.14);font-weight:600}
 
-/* body chips — teal */
-.bchip{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.7rem;cursor:pointer;
-  transition:all .14s;user-select:none}
-.bchip:hover{border-color:#1abc9c55;color:var(--text)}
-.bchip.on{border-color:#1abc9c;color:#1abc9c;background:rgba(26,188,156,.12)}
+/* pose — orange */
+.pchip:hover{border-color:#ff8c4266;color:var(--text);background:rgba(255,140,66,.07)}
+.pchip.on{border-color:#ff8c42;color:#ff8c42;background:rgba(255,140,66,.14);font-weight:600}
+
+/* closeup — teal */
+.cchip:hover{border-color:#00bcd466;color:var(--text);background:rgba(0,188,212,.07)}
+.cchip.on{border-color:#00bcd4;color:#00bcd4;background:rgba(0,188,212,.14);font-weight:600}
+
+/* outfit — purple */
+.ochip:hover{border-color:#9b59b666;color:var(--text);background:rgba(155,89,182,.07)}
+.ochip.on{border-color:#9b59b6;color:#9b59b6;background:rgba(155,89,182,.14);font-weight:600}
+
+/* hair — pink */
+.hchip:hover{border-color:#e91e6366;color:var(--text);background:rgba(233,30,99,.07)}
+.hchip.on{border-color:#e91e63;color:#e91e63;background:rgba(233,30,99,.14);font-weight:600}
+
+/* body — teal-green */
+.bchip:hover{border-color:#1abc9c66;color:var(--text);background:rgba(26,188,156,.07)}
+.bchip.on{border-color:#1abc9c;color:#1abc9c;background:rgba(26,188,156,.14);font-weight:600}
 
 .search-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;
   background:var(--surface2);border:1px solid var(--border);border-radius:22px;
@@ -93,12 +94,15 @@ main{flex:1;width:100%;max-width:680px;padding:24px 16px 60px;display:flex;flex-
 .search-highlight{outline:2px solid var(--gold)!important;outline-offset:1px}
 .search-hidden{display:none!important}
 
-.suggest-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.sqchip{padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.68rem;cursor:pointer;
-  transition:all .14s;user-select:none}
-.sqchip:hover{border-color:#2ecc7155;color:var(--text)}
-.sqchip:active{background:rgba(46,204,113,.12);border-color:#2ecc71;color:#2ecc71}
+.suggest-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:12px;width:100%}
+.suggest-row .enhance-label{grid-column:1/-1}
+.sqchip{display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--muted);
+  font-family:Georgia,serif;font-size:.76rem;line-height:1.3;
+  cursor:pointer;transition:all .15s;user-select:none;text-align:center;min-height:46px}
+.sqchip:hover{border-color:#2ecc7166;color:var(--text);background:rgba(46,204,113,.07);transform:translateY(-1px)}
+.sqchip:active{background:rgba(46,204,113,.14);border-color:#2ecc71;color:#2ecc71;transform:scale(.97)}
 
 /* MJ params row */
 .params-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
@@ -221,14 +225,17 @@ header{position:relative}
 .kbd-hint{font-size:.56rem;color:var(--muted);opacity:.4;margin-top:6px;text-align:right}
 kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:monospace;font-size:.62rem}
 
-/* Quick combos */
-.combo-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
-.combo-label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:1px}
-.mbtn{padding:6px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;
-  color:var(--muted);font-family:Georgia,serif;font-size:.72rem;cursor:pointer;
-  transition:all .16s;user-select:none}
-.mbtn:hover{border-color:var(--gold-dim);color:var(--text);background:var(--gold-glow)}
-.mbtn:active{transform:scale(.96)}
+/* Quick combos — card grid */
+.combo-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin-top:4px;width:100%}
+.combo-label{font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:2px}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 14px;border-radius:11px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--muted);
+  font-family:Georgia,serif;font-size:.8rem;line-height:1.3;
+  cursor:pointer;transition:all .16s;user-select:none;
+  text-align:center;min-height:48px}
+.mbtn:hover{border-color:var(--gold-dim);color:var(--text);background:color-mix(in srgb,var(--gold) 8%,var(--surface));transform:translateY(-1px);box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.mbtn:active{transform:scale(.97) translateY(0)}
 
 /* Presets */
 .preset-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
@@ -266,7 +273,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
   color:var(--muted);font-family:Georgia,serif;font-size:.65rem;cursor:pointer;transition:all .14s}
 .combo-tab.on{border-color:var(--gold);color:var(--gold);background:var(--gold-glow)}
 .combo-pane{display:none}
-.combo-pane.on{display:flex;flex-wrap:wrap;gap:7px}
+.combo-pane.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;width:100%}
 </style>
 </head>
 <body>
@@ -313,7 +320,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
         <span>⚡ Quick combo</span>
         <button class="section-toggle" onclick="toggleSection('combo-body','combo-arrow')"><span id="combo-arrow">▾</span> recolher</button>
       </span>
-      <div id="combo-body" class="collapsible-body" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
+      <div id="combo-body" class="collapsible-body" style="width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px">
         <button class="mbtn" onclick="applyCombo('editorial')">✨ Editorial</button>
         <button class="mbtn" onclick="applyCombo('praia')">🏖️ Praia verão</button>
         <button class="mbtn" onclick="applyCombo('boudoir')">🛁 Boudoir</button>
@@ -876,16 +883,16 @@ function searchChips(q) {
 
   // open all collapsible bodies so matches are reachable
   document.querySelectorAll('.collapsible-body').forEach(el => {
-    el.style.display = 'flex';
-    el.style.flexWrap = 'wrap';
-    el.style.gap = '7px';
+    el.style.display = 'grid';
+    el.style.gridTemplateColumns = 'repeat(auto-fill,minmax(120px,1fr))';
+    el.style.gap = '9px';
   });
 
   // show all combo panes so their mbtns are searchable
   document.querySelectorAll('.combo-pane').forEach(el => {
-    el.style.display = 'flex';
-    el.style.flexWrap = 'wrap';
-    el.style.gap = '7px';
+    el.style.display = 'grid';
+    el.style.gridTemplateColumns = 'repeat(auto-fill,minmax(120px,1fr))';
+    el.style.gap = '9px';
   });
 
   const selectors = '.echip,.achip,.pchip,.cchip,.ochip,.hchip,.bchip,.mbtn';
