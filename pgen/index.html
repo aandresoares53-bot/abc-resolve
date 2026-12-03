@@ -720,9 +720,9 @@ const BODY_MAP = {
 };
 
 const ENHANCE_MAP = {
-  photoreal: 'RAW photograph, Canon EOS R5, 85mm f/1.4 lens, ISO 400, real human skin texture, natural pores and fine lines, no retouching',
+  photoreal: 'RAW photograph, Sony A7R V, 85mm f/1.4 prime lens, ISO 200, real human skin texture, visible pores, natural fine lines, micro skin imperfections, subsurface scattering, no retouching, no smoothing, no beauty filter, Lightroom color grade only',
   lighting:  'natural light, soft golden hour lighting',
-  fashion:   'high fashion photography, Vogue editorial style, luxury fashion shoot',
+  fashion:   'high fashion photography, Vogue editorial style, natural skin, unretouched pores',
   boudoir:   'boudoir photography, intimate setting, soft bedroom lighting, tasteful and sensual',
   sunset:    'golden hour sunset, warm orange tones, backlit silhouette, magic hour light',
   night:     'night photography, ambient city lights, neon reflections, long exposure atmosphere',
@@ -733,7 +733,7 @@ const ENHANCE_MAP = {
   closeup:   'close-up on face, shallow depth of field',
   fullbody:  'full body shot',
   candid:    'candid natural moment, authentic expression',
-  editorial: 'high-end editorial photography',
+  editorial: 'high-end editorial photography, real skin texture, unretouched natural look',
   beach:     'beach setting, sandy shore, ocean waves, tropical outdoor environment',
   pool:      'poolside setting, swimming pool, water reflection, luxury outdoor atmosphere',
   luxury:    'luxurious indoor setting, elegant interior, upscale décor, marble and gold tones',
@@ -744,7 +744,7 @@ const ENHANCE_MAP = {
   vintage:   'vintage retro aesthetic, 70s or 80s color grading, retro fashion and mood',
   smoke:     'artistic smoke or fog effect, wispy smoke tendrils, moody atmospheric haze',
   neon:      'neon lights, cyberpunk color palette, vibrant neon glow, futuristic urban night',
-  glamour:   'glamour photography, high-gloss finish, polished Hollywood lighting, luxury feel',
+  glamour:   'glamour photography, natural Hollywood lighting, luxury feel, real skin texture preserved',
   sport:     'athletic sporty style, dynamic movement, activewear, energetic pose',
   casual:    'casual street style, relaxed everyday outfit, urban casual fashion photography',
   dramatic:  'dramatic chiaroscuro lighting, high contrast shadows, bold theatrical light',
@@ -1076,20 +1076,20 @@ async function generate() {
 function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
   const loiraPrefix   = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
   const realismoExtra = realismoMax
-    ? 'Hasselblad X2D 100C, Zeiss 110mm f/2 lens, 100MP medium format, Kodak Portra 400 film scan, natural film grain'
-    : 'Canon EOS R5, 85mm f/1.4 prime lens, RAW file, ISO 400, natural grain, Lightroom edit';
+    ? 'Hasselblad X2D 100C, Zeiss 110mm f/2 lens, 100MP medium format, Kodak Portra 400 film scan, natural film grain, visible pores, real skin texture, micro skin imperfections, subsurface scattering, no digital retouching'
+    : 'Sony A7R V, 85mm f/1.4 prime lens, RAW file, ISO 200, natural grain, real skin pores and texture, unretouched, Lightroom color grade only';
 
   const parts = [
     angle, loiraPrefix, hair, ...bodyArr, enDesc, outfit,
     ...chips,
     realismoExtra,
-    'visible skin pores, natural skin texture, fine lines, subsurface scattering',
-    'candid unposed moment, documentary photography, unretouched, natural facial asymmetry',
-    'editorial photography, no filters, authentic'
+    'visible skin pores, natural skin texture, real skin imperfections, fine lines, subsurface scattering, natural skin tone variation',
+    'authentic unretouched photography, natural facial asymmetry, genuine human features, real body proportions',
+    'shot on location, documentary realism, Magnum Photos style, no post-processing skin smoothing'
   ];
 
-  const neg = '--no plastic skin, waxy skin, smooth skin, perfect skin, flawless skin, airbrushed, over-smoothed, beauty filter, instagram filter, ai art, cgi, 3d render, digital painting, illustration, anime, cartoon, mannequin, doll, porcelain skin, hyperrealistic render, photorealistic render, oversharpened, HDR oversaturated, watermark, text, logo';
-  generatedNEG = 'plastic skin, waxy skin, smooth skin, perfect skin, flawless skin, airbrushed, over-smoothed, beauty filter, instagram filter, ai art, cgi, 3d render, digital painting, illustration, anime, cartoon, mannequin, doll, porcelain skin, hyperrealistic render, photorealistic render, oversharpened, HDR oversaturated, watermark, text, logo';
+  const neg = '--no plastic skin, waxy skin, smooth skin, overly smooth skin, airbrushed skin, perfect skin, flawless skin, porcelain skin, doll skin, mannequin skin, rubber skin, CGI skin, ai generated look, beauty filter, instagram filter, retouched, over-processed, airbrush effect, 3d render, digital painting, illustration, anime, cartoon, cgi, hyperrealistic render, photorealistic render, oversharpened, HDR oversaturated, watermark, text, logo, unrealistic';
+  generatedNEG = 'plastic skin, waxy skin, overly smooth skin, airbrushed skin, porcelain skin, doll skin, mannequin skin, rubber skin, CGI skin, perfect skin, flawless skin, beauty filter, instagram filter, retouched, over-processed, airbrush effect, 3d render, cgi, digital painting, illustration, anime, cartoon, hyperrealistic render, photorealistic render, oversharpened, HDR oversaturated, watermark, text, logo, unrealistic';
 
   let cmd = parts.filter(Boolean).join(', ')
     + ` --ar ${params.ar} --style raw --v 6.1 --stylize ${params.stylize}`;
