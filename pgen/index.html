@@ -267,6 +267,47 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
 .section-toggle:hover{color:var(--text);background:var(--card)}
 .collapsible-body{overflow:hidden;transition:max-height .3s ease,opacity .2s ease;max-height:9999px;opacity:1}
 .collapsible-body.collapsed{max-height:0;opacity:0}
+
+/* ── Interatividade ── */
+/* Chip ripple */
+@keyframes chipPulse{0%{box-shadow:0 0 0 0 var(--gold-glow)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.chip-pulse{animation:chipPulse .35s ease-out}
+
+/* Contadores de seção */
+.section-badge{display:inline-flex;align-items:center;justify-content:center;
+  min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#0a0800;
+  font-size:.55rem;font-weight:700;padding:0 4px;margin-left:5px;
+  transition:all .2s;transform:scale(0);opacity:0}
+.section-badge.visible{transform:scale(1);opacity:1}
+
+/* Live preview */
+#live-preview{background:#0d0d14;border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;font-size:.72rem;color:var(--muted);line-height:1.6;
+  min-height:46px;max-height:120px;overflow-y:auto;transition:border-color .2s;
+  word-break:break-word;position:relative}
+#live-preview.has-content{border-color:var(--gold-dim);color:var(--text)}
+#live-preview .lp-empty{color:var(--muted);opacity:.4;font-style:italic}
+.lp-label{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);opacity:.7;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+#lp-copy-btn{background:none;border:none;cursor:pointer;color:var(--muted);
+  font-size:.7rem;padding:1px 6px;border-radius:5px;transition:all .14s}
+#lp-copy-btn:hover{color:var(--gold);background:var(--gold-glow)}
+
+/* Complexity bar */
+.complexity-bar-wrap{height:3px;background:var(--border);border-radius:2px;margin-top:7px;overflow:hidden}
+.complexity-bar{height:100%;border-radius:2px;width:0;
+  background:linear-gradient(90deg,#4caf82,var(--gold),#e74c3c);
+  transition:width .3s ease}
+
+/* Chip counter glow when any active */
+.enhance-row:has(.echip.on,.pchip.on,.achip.on,.ochip.on,.hchip.on,.bchip.on,.cchip.on){
+  outline:none}
+
+/* Quick stat bar */
+.stat-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.stat-pill{font-size:.6rem;padding:3px 8px;border-radius:20px;border:1px solid var(--border);
+  color:var(--muted);transition:all .2s;white-space:nowrap}
+.stat-pill.active{border-color:var(--gold-dim);color:var(--gold);background:var(--gold-glow)}
 /* Combo tabs */
 .combo-tabs{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
 .combo-tab{padding:4px 13px;border-radius:20px;border:1px solid var(--border);background:transparent;
@@ -304,7 +345,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
 
     <textarea id="desc-input" class="desc-textarea"
       placeholder="Ex: loira de 19 anos na beira da piscina, cabelo longo molhado, olhos claros, corpo bronzeado..."
-      rows="4" oninput="updateCharCount()"></textarea>
+      rows="4" oninput="updateCharCount();updateLivePreview()">
     <div class="char-counter" id="char-counter">0 caracteres</div>
 
     <!-- Busca global de chips/combos -->
@@ -395,7 +436,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
 
     <!-- Poses e posições -->
     <div class="enhance-row" id="pose-row">
-      <span class="enhance-label">Pose / Posição →</span>
+      <span class="enhance-label">Pose / Posição → <span class="section-badge" id="badge-pose"></span></span>
       <span class="enhance-label" style="width:100%;margin-top:4px;opacity:.6">🧍 Em pé →</span>
       <div class="pchip" data-pose="wallon">🧱 Apoiada na parede</div>
       <div class="pchip" data-pose="arch">🌉 Arqueada</div>
@@ -437,7 +478,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
 
     <!-- Ângulo da câmera -->
     <div class="enhance-row" id="angle-row">
-      <span class="enhance-label">Ângulo da câmera →</span>
+      <span class="enhance-label">Ângulo da câmera → <span class="section-badge" id="badge-angle"></span></span>
       <span class="enhance-label" style="width:100%;margin-top:4px;opacity:.6">📸 Enquadramento →</span>
       <div class="achip" data-angle="closeup_face">🎯 Close rosto</div>
       <div class="achip" data-angle="bust">🪞 Busto</div>
@@ -565,8 +606,24 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
     </div>
 
 
-    <div style="display:flex;gap:8px;margin-top:16px">
-      <button class="btn-generate" id="btn-gen" onclick="generate()" style="margin-top:0;flex:1">Gerar Prompt →</button>
+    <!-- Live preview -->
+    <div style="margin-top:14px">
+      <div class="lp-label">
+        <span>⚡ Preview ao vivo</span>
+        <button id="lp-copy-btn" onclick="lpCopy()" title="Copiar preview">📋 copiar</button>
+      </div>
+      <div id="live-preview"><span class="lp-empty">Selecione chips ou escreva a descrição…</span></div>
+      <div class="complexity-bar-wrap"><div class="complexity-bar" id="complexity-bar"></div></div>
+      <div class="stat-bar" id="stat-bar">
+        <span class="stat-pill" id="sp-style">🎨 Estilo: —</span>
+        <span class="stat-pill" id="sp-pose">🧍 Pose: —</span>
+        <span class="stat-pill" id="sp-outfit">👗 Roupa: —</span>
+        <span class="stat-pill" id="sp-angle">📸 Ângulo: —</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn-generate" id="btn-gen" onclick="generate()" style="margin-top:0;flex:1">Gerar Prompt Completo →</button>
       <button class="btn-clear" onclick="clearAll()" title="Limpar tudo">🗑️ Limpar</button>
     </div>
     <div class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> gera · <kbd>Ctrl</kbd>+<kbd>M</kbd> copia MJ · <kbd>Ctrl</kbd>+<kbd>G</kbd> copia GPT</div>
@@ -897,34 +954,111 @@ const ANGLE_MAP = {
 };
 
 // --- chip event listeners ---
-document.querySelectorAll('.echip').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+function chipRipple(el) {
+  el.classList.remove('chip-pulse');
+  void el.offsetWidth;
+  el.classList.add('chip-pulse');
+}
+function afterChip() { updateLivePreview(); updateBadges(); }
+
+document.querySelectorAll('.echip').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); chipRipple(c); afterChip(); }));
 document.querySelectorAll('.achip').forEach(c => c.addEventListener('click', () => {
   const wasOn = c.classList.contains('on');
   document.querySelectorAll('.achip').forEach(a => a.classList.remove('on'));
   if (!wasOn) c.classList.add('on');
+  chipRipple(c); afterChip();
 }));
 document.querySelectorAll('.pchip').forEach(c => c.addEventListener('click', () => {
   const wasOn = c.classList.contains('on');
   document.querySelectorAll('.pchip').forEach(a => a.classList.remove('on'));
   if (!wasOn) c.classList.add('on');
+  chipRipple(c); afterChip();
 }));
-document.querySelectorAll('.cchip').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+document.querySelectorAll('.cchip').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); chipRipple(c); afterChip(); }));
 document.querySelectorAll('.ochip').forEach(c => c.addEventListener('click', () => {
   const wasOn = c.classList.contains('on');
   document.querySelectorAll('.ochip').forEach(a => a.classList.remove('on'));
   if (!wasOn) c.classList.add('on');
+  chipRipple(c); afterChip();
 }));
 document.querySelectorAll('.hchip').forEach(c => c.addEventListener('click', () => {
   const wasOn = c.classList.contains('on');
   document.querySelectorAll('.hchip').forEach(a => a.classList.remove('on'));
   if (!wasOn) c.classList.add('on');
+  chipRipple(c); afterChip();
 }));
-document.querySelectorAll('.bchip').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+document.querySelectorAll('.bchip').forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); chipRipple(c); afterChip(); }));
 document.querySelectorAll('.sqchip').forEach(c => c.addEventListener('click', () => {
   document.getElementById('desc-input').value = c.dataset.fill;
   document.getElementById('desc-input').focus();
-  updateCharCount();
+  updateCharCount(); updateLivePreview();
 }));
+
+// ── Live Preview ─────────────────────────────────────────────────────────────
+function updateLivePreview() {
+  const desc    = (document.getElementById('desc-input').value || '').trim();
+  const echips  = [...document.querySelectorAll('.echip.on')].map(c => c.textContent.trim()).join(', ');
+  const pchip   = document.querySelector('.pchip.on');
+  const achip   = document.querySelector('.achip.on');
+  const ochip   = document.querySelector('.ochip.on');
+  const hchip   = document.querySelector('.hchip.on');
+  const cchips  = [...document.querySelectorAll('.cchip.on')].map(c => c.textContent.trim()).join(', ');
+  const bchips  = [...document.querySelectorAll('.bchip.on')].map(c => c.textContent.trim()).join(', ');
+
+  const parts = [
+    desc,
+    pchip  ? '📍 ' + pchip.textContent.trim()  : '',
+    ochip  ? '👗 ' + ochip.textContent.trim()  : '',
+    hchip  ? '💇 ' + hchip.textContent.trim()  : '',
+    achip  ? '📸 ' + achip.textContent.trim()  : '',
+    cchips ? '🔍 ' + cchips : '',
+    echips ? '✨ ' + echips : '',
+    bchips ? '👤 ' + bchips : '',
+  ].filter(Boolean);
+
+  const lp = document.getElementById('live-preview');
+  if (parts.length === 0) {
+    lp.innerHTML = '<span class="lp-empty">Selecione chips ou escreva a descrição…</span>';
+    lp.classList.remove('has-content');
+  } else {
+    lp.textContent = parts.join('  ·  ');
+    lp.classList.add('has-content');
+  }
+
+  // complexity bar
+  const totalActive = document.querySelectorAll('.echip.on,.pchip.on,.achip.on,.ochip.on,.hchip.on,.cchip.on,.bchip.on').length + (desc.length > 0 ? 2 : 0);
+  const pct = Math.min(100, totalActive * 7);
+  document.getElementById('complexity-bar').style.width = pct + '%';
+
+  // stat pills
+  const sp = (id, val) => {
+    const el = document.getElementById(id);
+    if (val) { el.textContent = val; el.classList.add('active'); }
+    else      { el.textContent = el.textContent.split(':')[0] + ': —'; el.classList.remove('active'); }
+  };
+  sp('sp-style',  echips  ? '🎨 ' + [...document.querySelectorAll('.echip.on')].length + ' estilos' : null);
+  sp('sp-pose',   pchip   ? '🧍 ' + pchip.textContent.trim()  : null);
+  sp('sp-outfit', ochip   ? '👗 ' + ochip.textContent.trim()  : null);
+  sp('sp-angle',  achip   ? '📸 ' + achip.textContent.trim()  : null);
+}
+
+function updateBadges() {
+  const setBadge = (id, count) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = count;
+    el.classList.toggle('visible', count > 0);
+  };
+  setBadge('badge-pose',  document.querySelectorAll('.pchip.on').length);
+  setBadge('badge-angle', document.querySelectorAll('.achip.on,.cchip.on').length);
+}
+
+function lpCopy() {
+  const lp = document.getElementById('live-preview');
+  const text = lp.classList.contains('has-content') ? lp.textContent : '';
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => showToast('Preview copiado!'));
+}
 
 function updateCharCount() {
   const len = document.getElementById('desc-input').value.length;
@@ -1023,6 +1157,7 @@ function randomize() {
   if (Math.random() > .4) pchips[Math.floor(Math.random() * pchips.length)].classList.add('on');
   document.querySelectorAll('.cchip').forEach(a => a.classList.remove('on'));
   showToast('Chips aleatorizados!');
+  updateLivePreview(); updateBadges();
 }
 
 async function generate() {
@@ -1239,6 +1374,7 @@ function clearAll() {
   const rm = document.getElementById('btn-realismo'); if(rm && rm.classList.contains('on')) rm.click();
   document.getElementById('result-section').style.display = 'none';
   showToast('Campos limpos ✓');
+  updateLivePreview(); updateBadges();
 }
 function copyMJ() {
   navigator.clipboard.writeText(generatedMJ).then(() => {
@@ -2483,6 +2619,7 @@ function applyCombo(key) {
     el.classList.toggle('on', el.dataset.hair === c.hchip);
   });
   showToast('Look aplicado ✓');
+  updateLivePreview(); updateBadges();
 }
 
 // ── Presets ───────────────────────────────────────────────────────────────────
