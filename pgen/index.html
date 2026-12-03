@@ -398,6 +398,25 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
         <button class="mbtn" onclick="applyCombo('pool_steps')">🌊 Borda da piscina</button>
         <button class="mbtn" onclick="applyCombo('penthouse_night')">🌆 Penthouse vista</button>
         <button class="mbtn" onclick="applyCombo('rain_street')">🌧️ Chuva na rua</button>
+        <button class="mbtn" onclick="applyCombo('streamer_gamer')">🎙️ Streamer gamer</button>
+        <button class="mbtn" onclick="applyCombo('gamer_rgb_room')">🕹️ Gamer RGB</button>
+        <button class="mbtn" onclick="applyCombo('lycra_fitness')">🏃 Lycra fitness</button>
+        <button class="mbtn" onclick="applyCombo('lycra_urban_walk')">🚶 Lycra urban</button>
+        <button class="mbtn" onclick="applyCombo('macacão_fashion')">🤸 Macacão fashion</button>
+        <button class="mbtn" onclick="applyCombo('macacão_street')">👗 Macacão street</button>
+        <button class="mbtn" onclick="applyCombo('gym_selfie')">🤳 Gym selfie</button>
+        <button class="mbtn" onclick="applyCombo('tennis_editorial')">🎾 Tênis editorial</button>
+        <button class="mbtn" onclick="applyCombo('dance_studio')">💃 Dance studio</button>
+        <button class="mbtn" onclick="applyCombo('biker_shorts_street')">🚴 Biker street</button>
+        <button class="mbtn" onclick="applyCombo('gym_colorful')">🌈 Gym colorido</button>
+        <button class="mbtn" onclick="applyCombo('rooftop_sunset_editorial')">🌅 Rooftop sunset</button>
+        <button class="mbtn" onclick="applyCombo('office_boss')">💼 Office boss</button>
+        <button class="mbtn" onclick="applyCombo('neon_futuristic')">🔮 Neon futurista</button>
+        <button class="mbtn" onclick="applyCombo('festival_boho')">🎪 Festival boho</button>
+        <button class="mbtn" onclick="applyCombo('surf_beach')">🏄 Surf beach</button>
+        <button class="mbtn" onclick="applyCombo('skate_street')">🛹 Skate street</button>
+        <button class="mbtn" onclick="applyCombo('boxing_fighter')">🥊 Boxing fighter</button>
+        <button class="mbtn" onclick="applyCombo('luxury_hotel_lobby')">🏨 Luxury lobby</button>
       </div>
     </div>
 
@@ -432,6 +451,15 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="ochip" data-outfit="gown">👑 Vestido de gala</div>
       <div class="ochip" data-outfit="bra_panty">🩲 Calcinha e sutiã</div>
       <div class="ochip" data-outfit="thong_bra">🩲 Fio dental e sutiã</div>
+      <div class="ochip" data-outfit="short_lycra">🏃 Lycra curta</div>
+      <div class="ochip" data-outfit="jumpsuit_tight">🤸 Macacão colado</div>
+      <div class="ochip" data-outfit="sport_bra_set">💪 Top + Shorts</div>
+      <div class="ochip" data-outfit="tennis_skirt">🎾 Saia tênis</div>
+      <div class="ochip" data-outfit="dance_leotard">🩰 Collant dança</div>
+      <div class="ochip" data-outfit="biker_shorts">🚴 Bermuda biker</div>
+      <div class="ochip" data-outfit="streamer_gamer_full">🎮 Look streamer</div>
+      <div class="ochip" data-outfit="macacão_colado">👗 Macacão fashion</div>
+      <div class="ochip" data-outfit="gym_set_colored">🌈 Conjunto gym</div>
     </div>
 
     <!-- Poses e posições -->
@@ -748,6 +776,15 @@ const OUTFIT_MAP = {
   pirate:        { mj: 'wearing a sexy pirate costume, corset top, ripped mini skirt, bandana, boots, cutlass prop', gpt: 'wearing a pirate costume' },
   warrior:       { mj: 'wearing a fantasy warrior armor bikini, leather straps and metal plates, sword, battle stance', gpt: 'wearing warrior armor costume' },
   elven:         { mj: 'wearing an elf princess costume, long flowy ethereal dress, pointed ears, flower wreath, nature fairy vibes', gpt: 'wearing an elf fantasy costume' },
+  short_lycra:   { mj: 'wearing a super tight lycra mini shorts and crop top, spandex athletic wear, body-hugging micro shorts', gpt: 'wearing athletic lycra shorts and a sport crop top, fitness editorial' },
+  jumpsuit_tight:{ mj: 'wearing a skin-tight fitted jumpsuit, full body one-piece, zipped up, contour-hugging silhouette', gpt: 'wearing a sleek fitted jumpsuit, fashion editorial' },
+  sport_bra_set: { mj: 'wearing matching sport bra and biker shorts set, athletic activewear, slim-fit performance fabric', gpt: 'wearing a matching sport bra and biker shorts set, activewear editorial' },
+  tennis_skirt:  { mj: 'wearing a pleated white tennis skirt and fitted polo top, athletic preppy style', gpt: 'wearing a pleated tennis skirt and polo top, sport editorial' },
+  dance_leotard: { mj: 'wearing a fitted dance leotard, long sleeves or spaghetti straps, shiny spandex, ballet or jazz dance style', gpt: 'wearing a dance leotard, performance editorial' },
+  biker_shorts:  { mj: 'wearing high-waist biker shorts and a tied crop shirt, street-fitness look', gpt: 'wearing biker shorts and a crop shirt, urban fitness editorial' },
+  streamer_gamer_full: { mj: 'wearing a fitted crop hoodie and biker shorts, neon RGB lighting, gaming setup background, headset around neck, streamer aesthetic', gpt: 'wearing a cozy crop hoodie and shorts in a gaming setup, lifestyle editorial' },
+  macacão_colado:{ mj: 'wearing a skin-tight fitted overall jumpsuit (macacão), stretchy fabric, contour-hugging silhouette, modern streetwear', gpt: 'wearing a fitted overall jumpsuit, contemporary fashion editorial' },
+  gym_set_colored: { mj: 'wearing a bright colored matching gym set, high-waist leggings and sports bra, vibrant activewear', gpt: 'wearing a colorful matching gym set, fitness fashion editorial' },
 };
 
 const HAIR_MAP = {
@@ -2588,6 +2625,129 @@ const COMBOS = {
     echips: ['photoreal','rain','urban','night','dramatic','wet'],
     achip:  'low', pchip: 'wallon', cchips: ['closeup_waist'],
     ochip:  'dress_midi', hchip: 'wet_hair',
+  },
+
+  // ── Novos combos ──────────────────────────────────────────
+  streamer_gamer: {
+    echips: ['photoreal','neon','night','lowkey','darkroom'],
+    achip:  'bust', pchip: 'sitting', cchips: [],
+    ochip:  'streamer_gamer_full', hchip: 'long',
+  },
+  gamer_rgb_room: {
+    echips: ['photoreal','neon','night','urban','darkroom'],
+    achip:  'threequarter', pchip: 'sitting', cchips: [],
+    ochip:  'headset_only', hchip: 'short',
+  },
+  lycra_fitness: {
+    echips: ['photoreal','sport','lighting','candid'],
+    achip:  'fullbody_a', pchip: 'squat', cchips: ['closeup_waist'],
+    ochip:  'short_lycra', hchip: 'tied',
+  },
+  lycra_urban_walk: {
+    echips: ['photoreal','urban','casual','candid','sunset'],
+    achip:  'fullbody_a', pchip: 'walking', cchips: [],
+    ochip:  'short_lycra', hchip: 'long',
+  },
+  macacão_fashion: {
+    echips: ['photoreal','urban','editorial','fashion','lighting'],
+    achip:  'fullbody_a', pchip: 'tiptoe', cchips: [],
+    ochip:  'jumpsuit_tight', hchip: 'long',
+  },
+  macacão_street: {
+    echips: ['photoreal','urban','casual','candid','neon'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: [],
+    ochip:  'macacão_colado', hchip: 'short',
+  },
+  gym_selfie: {
+    echips: ['photoreal','gym','sport','lighting','mirror'],
+    achip:  'waist', pchip: 'wallon', cchips: ['closeup_waist'],
+    ochip:  'sport_bra_set', hchip: 'tied',
+  },
+  tennis_editorial: {
+    echips: ['photoreal','outdoor','lighting','sport','candid'],
+    achip:  'fullbody_a', pchip: 'squat', cchips: [],
+    ochip:  'tennis_skirt', hchip: 'blonde',
+  },
+  dance_studio: {
+    echips: ['photoreal','studio','lighting','editorial'],
+    achip:  'fullbody_a', pchip: 'tiptoe', cchips: [],
+    ochip:  'dance_leotard', hchip: 'tied',
+  },
+  biker_shorts_street: {
+    echips: ['photoreal','urban','casual','candid','neon'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: ['closeup_waist'],
+    ochip:  'biker_shorts', hchip: 'long',
+  },
+  gym_colorful: {
+    echips: ['photoreal','gym','sport','lighting'],
+    achip:  'fullbody_a', pchip: 'squat', cchips: [],
+    ochip:  'gym_set_colored', hchip: 'long',
+  },
+  rooftop_sunset_editorial: {
+    echips: ['photoreal','rooftop','urban','sunset','dramatic','editorial'],
+    achip:  'fullbody_a', pchip: 'tiptoe', cchips: [],
+    ochip:  'dress_midi', hchip: 'long',
+  },
+  office_boss: {
+    echips: ['photoreal','studio','lighting','editorial','fashion'],
+    achip:  'american', pchip: 'wallon', cchips: [],
+    ochip:  'blazer', hchip: 'short',
+  },
+  neon_futuristic: {
+    echips: ['photoreal','neon','night','urban','dramatic'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: [],
+    ochip:  'catsuit', hchip: 'short',
+  },
+  festival_boho: {
+    echips: ['photoreal','outdoor','sunset','candid','lighting','film'],
+    achip:  'fullbody_a', pchip: 'dancing', cchips: [],
+    ochip:  'dress', hchip: 'long',
+  },
+  surf_beach: {
+    echips: ['photoreal','beach','sunset','wet','candid'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: [],
+    ochip:  'bikini', hchip: 'wet_hair',
+  },
+  skate_street: {
+    echips: ['photoreal','urban','casual','candid','neon','film'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: [],
+    ochip:  'shorts', hchip: 'short',
+  },
+  boxing_fighter: {
+    echips: ['photoreal','gym','dramatic','lighting'],
+    achip:  'fullbody_a', pchip: 'squat', cchips: [],
+    ochip:  'sport_bra_set', hchip: 'tied',
+  },
+  luxury_hotel_lobby: {
+    echips: ['photoreal','luxury','hotel','lighting','glamour'],
+    achip:  'fullbody_a', pchip: 'tiptoe', cchips: [],
+    ochip:  'gown', hchip: 'long',
+  },
+  // NSFW — novos
+  nsfw_streamer_lowkey: {
+    echips: ['photoreal','neon','darkroom','lowkey'],
+    achip:  'low', pchip: 'sitting', cchips: ['closeup_legs','closeup_chest'],
+    ochip:  'hoodie_crop', hchip: 'long',
+  },
+  nsfw_lycra_bent: {
+    echips: ['photoreal','gym','sport','lighting'],
+    achip:  'low', pchip: 'bentover', cchips: ['closeup_butt','closeup_legs'],
+    ochip:  'short_lycra', hchip: 'tied',
+  },
+  nsfw_jumpsuit_unzip: {
+    echips: ['photoreal','urban','neon','night','dramatic'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: ['closeup_chest'],
+    ochip:  'jumpsuit_tight', hchip: 'long',
+  },
+  nsfw_biker_shorts_arched: {
+    echips: ['photoreal','boudoir','hotel','lighting'],
+    achip:  'low', pchip: 'arch', cchips: ['closeup_waist','closeup_butt'],
+    ochip:  'biker_shorts', hchip: 'long',
+  },
+  nsfw_dance_leotard: {
+    echips: ['photoreal','studio','lighting','dramatic'],
+    achip:  'fullbody_a', pchip: 'standing_split', cchips: ['closeup_legs','closeup_hips'],
+    ochip:  'dance_leotard', hchip: 'tied',
   },
 };
 
