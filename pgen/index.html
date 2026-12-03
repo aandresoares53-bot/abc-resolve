@@ -390,20 +390,36 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="pchip" data-pose="tiptoe">👠 Na ponta dos pés</div>
       <div class="pchip" data-pose="dancing">💃 Dançando</div>
       <div class="pchip" data-pose="backshot">🔙 De costas</div>
+      <div class="pchip" data-pose="standing_split">🩰 Split em pé</div>
+      <div class="pchip" data-pose="hip_pop">💁 Quadril solto</div>
+      <div class="pchip" data-pose="arms_up">🙌 Braços erguidos</div>
+      <div class="pchip" data-pose="crossing_legs">🦵 Pernas cruzadas</div>
+      <div class="pchip" data-pose="leaning_door">🚪 Encostada na porta</div>
+      <div class="pchip" data-pose="walking">🚶 Caminhando</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🪑 Sentada / Ajoelhada →</span>
       <div class="pchip" data-pose="sitting">🪑 Sentada frontal</div>
       <div class="pchip" data-pose="sitlegs">🦵 Sentada pernas abertas</div>
       <div class="pchip" data-pose="straddling">🪑 Cavalgando</div>
       <div class="pchip" data-pose="leanback">🛋️ Reclinada</div>
       <div class="pchip" data-pose="kneeling">🧎 De joelhos</div>
+      <div class="pchip" data-pose="seated_side">🪑 Sentada de lado</div>
+      <div class="pchip" data-pose="squat">🏋️ Agachada</div>
+      <div class="pchip" data-pose="floor_sit">🧘 No chão</div>
+      <div class="pchip" data-pose="bentover">↩️ Curvada</div>
+      <div class="pchip" data-pose="overtable">🪵 Sobre a mesa</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">😴 Deitada →</span>
       <div class="pchip" data-pose="lyingback">😴 De costas</div>
       <div class="pchip" data-pose="lyingside">🌙 De lado</div>
       <div class="pchip" data-pose="spread_eagle">🦅 Aberta</div>
       <div class="pchip" data-pose="prone_hips_up">🍑 Quadril elevado</div>
+      <div class="pchip" data-pose="bridge">🌉 Ponte</div>
+      <div class="pchip" data-pose="lyingfront">😌 De bruços</div>
+      <div class="pchip" data-pose="fetal">🌙 Fetal / encolhida</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🐆 De quatro →</span>
       <div class="pchip" data-pose="handsknees">🐆 De quatro (frente)</div>
       <div class="pchip" data-pose="proneup">🍑 Deitada de bruços</div>
+      <div class="pchip" data-pose="crawling">🐾 Rastejando</div>
+      <div class="pchip" data-pose="floorarched">🌊 Arqueada no chão</div>
     </div>
 
     <!-- Ângulo da câmera -->
@@ -414,11 +430,18 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="achip" data-angle="bust">🪞 Busto</div>
       <div class="achip" data-angle="waist">📸 Meio corpo</div>
       <div class="achip" data-angle="fullbody_a">🧍 Corpo inteiro</div>
+      <div class="achip" data-angle="american">🎬 Americano</div>
+      <div class="achip" data-angle="extreme_closeup">🔍 Extreme close</div>
+      <div class="achip" data-angle="headshot">🎭 Headshot</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🔄 Perspectiva →</span>
       <div class="achip" data-angle="frontal">👁️ Frontal</div>
       <div class="achip" data-angle="threequarter">🔄 3/4</div>
       <div class="achip" data-angle="low">🔽 Ângulo baixo</div>
       <div class="achip" data-angle="pov_close">🤳 POV próximo</div>
+      <div class="achip" data-angle="high_angle">🔼 Ângulo alto</div>
+      <div class="achip" data-angle="side_profile">👤 Perfil lateral</div>
+      <div class="achip" data-angle="dutch_angle">📐 Dutch angle</div>
+      <div class="achip" data-angle="backview">🔙 Visão traseira</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">✨ Especiais →</span>
       <div class="achip" data-angle="reflection">🪞 Reflexo/Espelho</div>
       <div class="achip" data-angle="overhead">🛸 Aéreo/Top</div>
@@ -838,6 +861,22 @@ const ANGLE_MAP = {
   closeup_thighs:   'close-up on inner and outer thighs, low angle tight crop, skin texture and muscle tone visible',
   closeup_ankles:   'close-up on ankles and lower legs, low angle macro, fine skin detail, heel and arch visible',
   closeup_spine:    'close-up on the bare back spine line, tight crop from nape to lower back, vertebrae and skin tone, intimate rearward shot',
+  // novos poses adicionados
+  hip_pop:          'standing with one hip pushed out to the side, weight shifted, hand on hip, confident casual full-body pose',
+  arms_up:          'arms raised above head, body elongated, hands clasped or open, stretching pose, full body low angle',
+  crossing_legs:    'standing with ankles crossed, body leaning slightly, elegant relaxed pose, three-quarter full-body shot',
+  leaning_door:     'leaning casually against a door or doorframe, one shoulder on door, hips tilted, three-quarter framing',
+  walking:          'mid-stride walking pose, natural motion captured, hair and clothes in slight movement, candid full-body framing',
+  floor_sit:        'sitting cross-legged or relaxed on the floor, full body eye-level front shot, casual grounded pose',
+  lyingfront:       'lying face down flat on surface, arms folded under chin or extended forward, full body overhead or slight high angle',
+  fetal:            'lying on side curled in fetal or semi-fetal position, knees drawn up, body compact, soft overhead or side angle',
+  // novos ângulos adicionados
+  high_angle:       'high angle shot from above, slight bird\'s eye perspective, subject looking up or slightly down, flattering top framing',
+  side_profile:     'strict side profile, 90-degree lateral angle, full body or bust, subject facing away from camera to one side',
+  dutch_angle:      'dutch tilt angle, camera rotated 15–30 degrees, dynamic off-kilter framing, dramatic tension',
+  backview:         'direct back-facing rear view, subject from behind, back and body outline visible, low or eye-level angle',
+  extreme_closeup:  'extreme close-up framing, tight crop on a single feature or detail, shallow depth of field, macro intimacy',
+  headshot:         'tight headshot framing, shoulders and face only, studio-style portrait crop, sharp facial detail',
 };
 
 // --- chip event listeners ---
