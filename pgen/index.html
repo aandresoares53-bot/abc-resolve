@@ -313,228 +313,22 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
         <span>⚡ Quick combo</span>
         <button class="section-toggle" onclick="toggleSection('combo-body','combo-arrow')"><span id="combo-arrow">▾</span> recolher</button>
       </span>
-      <div id="combo-body" class="collapsible-body" style="width:100%">
-        <div class="combo-tabs">
-          <button class="combo-tab on" id="ctab-sfw" onclick="switchComboTab('sfw')">SFW</button>
-          <button class="combo-tab" id="ctab-nsfw" onclick="switchComboTab('nsfw')">NSFW (MJ)</button>
-        </div>
-        <!-- SFW pane -->
-        <div class="combo-pane on" id="cpane-sfw">
-          <span class="enhance-label" style="width:100%;margin-bottom:3px">🌟 Destaques →</span>
-          <button class="mbtn" onclick="applyCombo('editorial')">✨ Editorial</button>
-          <button class="mbtn" onclick="applyCombo('praia')">🏖️ Praia verão</button>
-          <button class="mbtn" onclick="applyCombo('gamer')">🎮 Gamer night</button>
-          <button class="mbtn" onclick="applyCombo('dark')">🌑 Dark / Gótico</button>
-          <button class="mbtn" onclick="applyCombo('fantasy')">🧙 Fantasia mágica</button>
-          <button class="mbtn" onclick="applyCombo('sport')">💪 Fit / Sport</button>
-          <button class="mbtn" onclick="applyCombo('vintage_glam')">📻 Vintage Glam</button>
-          <button class="mbtn" onclick="applyCombo('neon_cyberpunk')">🔮 Cyberpunk</button>
-          <button class="mbtn" onclick="applyCombo('pool_party')">🌊 Pool Party</button>
-          <button class="mbtn" onclick="applyCombo('angel_fantasy')">👼 Anjo / Fada</button>
-          <button class="mbtn" onclick="applyCombo('devil_bad')">😈 Diabinha</button>
-          <button class="mbtn" onclick="applyCombo('yacht_luxury')">⛵ Luxury Yacht</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">👗 Moda / Looks →</span>
-          <button class="mbtn" onclick="applyCombo('blazer_chic')">👔 Blazer chic</button>
-          <button class="mbtn" onclick="applyCombo('denim_street')">👖 Denim street</button>
-          <button class="mbtn" onclick="applyCombo('overalls_casual')">🩱 Overalls</button>
-          <button class="mbtn" onclick="applyCombo('gown_gala')">👗 Gala gown</button>
-          <button class="mbtn" onclick="applyCombo('longdress_elegant')">🌸 Long dress</button>
-          <button class="mbtn" onclick="applyCombo('bodysuit_fashion')">🖤 Bodysuit</button>
-          <button class="mbtn" onclick="applyCombo('catsuit_sleek')">🐱 Catsuit</button>
-          <button class="mbtn" onclick="applyCombo('leather_biker')">🏍️ Leather biker</button>
-          <button class="mbtn" onclick="applyCombo('miniskirt_fashion')">💃 Miniskirt</button>
-          <button class="mbtn" onclick="applyCombo('crop_top_street')">🌟 Crop top</button>
-          <button class="mbtn" onclick="applyCombo('shorts_summer')">☀️ Shorts verão</button>
-          <button class="mbtn" onclick="applyCombo('jeans_street')">🛣️ Jeans street</button>
-          <button class="mbtn" onclick="applyCombo('tshirt_casual')">👕 T-shirt casual</button>
-          <button class="mbtn" onclick="applyCombo('choker_edgy')">🖤 Choker edgy</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🏖️ Praia / Piscina →</span>
-          <button class="mbtn" onclick="applyCombo('swimsuit_pool')">🏊 Swimsuit pool</button>
-          <button class="mbtn" onclick="applyCombo('sarong_beach')">🌴 Sarong praia</button>
-          <button class="mbtn" onclick="applyCombo('swimcover_resort')">🏖️ Swimcover resort</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🎮 Gamer / Tech →</span>
-          <button class="mbtn" onclick="applyCombo('esport_gaming')">🕹️ Esport</button>
-          <button class="mbtn" onclick="applyCombo('headset_streamer')">🎧 Headset stream</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🧸 Casual / Cozy →</span>
-          <button class="mbtn" onclick="applyCombo('hoodie_cozy')">🧸 Hoodie cozy</button>
-          <button class="mbtn" onclick="applyCombo('zip_hoodie_casual')">🤐 Zip hoodie</button>
-          <button class="mbtn" onclick="applyCombo('molletom_lounge')">😌 Molletom lounge</button>
-          <button class="mbtn" onclick="applyCombo('uni_sweat_campus')">🎓 Uni sweat</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🧙 Fantasias →</span>
-          <button class="mbtn" onclick="applyCombo('superheroine_action')">🦸 Super-heroína</button>
-          <button class="mbtn" onclick="applyCombo('vampire_gothic')">🧛 Vampira gótica</button>
-          <button class="mbtn" onclick="applyCombo('warrior_epic')">⚔️ Guerreira épica</button>
-          <button class="mbtn" onclick="applyCombo('elven_forest')">🌲 Elfa floresta</button>
-          <button class="mbtn" onclick="applyCombo('witch_dark')">🔮 Bruxa sombria</button>
-          <button class="mbtn" onclick="applyCombo('pirate_adventure')">🏴‍☠️ Pirata</button>
-          <button class="mbtn" onclick="applyCombo('cheerleader_field')">📣 Cheerleader</button>
-          <button class="mbtn" onclick="applyCombo('kimono_oriental')">🌸 Kimono</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🖤 Gótica / Dark →</span>
-          <button class="mbtn" onclick="applyCombo('gothic_candles')">🕯️ Velas góticas</button>
-          <button class="mbtn" onclick="applyCombo('gothic_cathedral')">⛪ Catedral sombria</button>
-          <button class="mbtn" onclick="applyCombo('gothic_lolita')">🎀 Gothic lolita</button>
-          <button class="mbtn" onclick="applyCombo('dark_queen')">👑 Rainha sombria</button>
-          <button class="mbtn" onclick="applyCombo('dark_forest_witch')">🌲 Floresta da bruxa</button>
-          <button class="mbtn" onclick="applyCombo('dark_smoke_portrait')">💨 Fumaça dramática</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">👮 Uniforme →</span>
-          <button class="mbtn" onclick="applyCombo('secretary_office')">💼 Secretária</button>
-          <button class="mbtn" onclick="applyCombo('police_uniform')">👮 Policial</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">💪 Fitness →</span>
-          <button class="mbtn" onclick="applyCombo('yoga_fitness')">🧘 Yoga fitness</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🎭 Poses &amp; Ângulos →</span>
-          <button class="mbtn" onclick="applyCombo('doorframe_portrait')">🚪 Retrato na porta</button>
-          <button class="mbtn" onclick="applyCombo('stairs_editorial')">🏛️ Escadaria editorial</button>
-          <button class="mbtn" onclick="applyCombo('counter_kitchen_chic')">🍽️ Balcão chique</button>
-          <button class="mbtn" onclick="applyCombo('worms_eye_power')">🐛 Ângulo minhoca</button>
-          <button class="mbtn" onclick="applyCombo('tiptoe_lookback')">👠 Ponta pés olhando</button>
-          <button class="mbtn" onclick="applyCombo('floor_seated_editorial')">🧘 Chão pernas abertas</button>
-          <button class="mbtn" onclick="applyCombo('hip_level_fashion')">📐 Nível quadril fashion</button>
-          <button class="mbtn" onclick="applyCombo('pov_intimate_portrait')">🤳 POV retrato</button>
-          <button class="mbtn" onclick="applyCombo('curtsy_gown')">🎭 Reverência gown</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🛌 Na cama →</span>
-          <button class="mbtn" onclick="applyCombo('bed_morning_light')">🌅 Manhã dourada</button>
-          <button class="mbtn" onclick="applyCombo('bed_cozy_sunday')">☕ Domingo aconchegante</button>
-          <button class="mbtn" onclick="applyCombo('bed_linen_editorial')">📰 Editorial linho</button>
-          <button class="mbtn" onclick="applyCombo('bed_sitting_edge')">🪑 Sentada na borda</button>
-          <button class="mbtn" onclick="applyCombo('bed_hugging_pillow')">🧸 Abraçando almofada</button>
-          <button class="mbtn" onclick="applyCombo('bed_overhead_portrait')">📸 Portrait overhead</button>
-          <button class="mbtn" onclick="applyCombo('bed_stretch_lyingback')">🌿 Deitada esticada</button>
-          <button class="mbtn" onclick="applyCombo('bed_sidelie_reading')">📖 Deitada de lado</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🏠 Ambientes internos →</span>
-          <button class="mbtn" onclick="applyCombo('living_room_cozy')">🛋️ Sala de estar</button>
-          <button class="mbtn" onclick="applyCombo('kitchen_morning')">🍳 Cozinha manhã</button>
-          <button class="mbtn" onclick="applyCombo('bathroom_modern')">🚿 Banheiro moderno</button>
-          <button class="mbtn" onclick="applyCombo('balcony_sunset')">🌆 Varanda pôr do sol</button>
-          <button class="mbtn" onclick="applyCombo('penthouse_view')">🏙️ Cobertura panorâmica</button>
-          <button class="mbtn" onclick="applyCombo('spa_zen')">🧖 Spa zen</button>
-          <button class="mbtn" onclick="applyCombo('restaurant_dinner')">🍷 Jantar restaurante</button>
-          <button class="mbtn" onclick="applyCombo('home_office_chic')">💻 Home office</button>
-          <button class="mbtn" onclick="applyCombo('dressing_room_glam')">💄 Closet glamour</button>
-          <button class="mbtn" onclick="applyCombo('sunroom_bright')">🌞 Solário/Jardim de inverno</button>
-          <button class="mbtn" onclick="applyCombo('staircase_fashion')">🏛️ Escadaria fashion</button>
-          <button class="mbtn" onclick="applyCombo('greenhouse_botanical')">🌱 Estufa botânica</button>
-          <button class="mbtn" onclick="applyCombo('art_studio_creative')">🎨 Ateliê criativo</button>
-        </div>
-        <!-- NSFW pane -->
-        <div class="combo-pane" id="cpane-nsfw">
-          <span class="enhance-label" style="width:100%;margin-bottom:3px">🔥 Destaques →</span>
-          <button class="mbtn" onclick="applyCombo('sensual')">🔥 Sensual</button>
-          <button class="mbtn" onclick="applyCombo('boudoir')">🛁 Boudoir</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_beach')">🌊 Praia NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_latex')">🖤 Latex/BDSM</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_shower')">🚿 Shower</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_nude_art')">🌿 Nude art</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_topless')">🌸 Topless outdoor</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_pole')">💃 Pole dancer</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_schoolgirl')">🎓 Colegial</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_maid')">🧹 Maid</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_nurse')">💊 Enfermeira</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bunny')">🐰 Bunny</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🩱 Lingerie / Boudoir →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_lingerie')">🩱 Lingerie boudoir</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_babydoll')">🌙 Babydoll</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_nightgown')">💤 Nightgown</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_corset')">🎀 Corset</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_stockings')">🦵 Stockings</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_thong')">🍑 Thong back</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_sheer')">👁️ Sheer</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🌊 Praia / Piscina →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_microbikini')">👙 Microbikini</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_swimsuit')">🌊 Swimsuit NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_wetshirt')">💦 Wet shirt</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">😈 Looks sensuais →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_mesh')">🕸️ Mesh club</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_catsuit')">😸 Catsuit NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bodysuit')">🖤 Bodysuit NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_leather')">🏍️ Leather NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_yoga')">🍑 Yoga NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_overalls')">🩱 Overalls open</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_tshirtonly')">👕 T-shirt only</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_blazer')">👔 Blazer NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_denim_open')">👖 Denim open</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_hoodie')">🧸 Hoodie NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_zipopen')">🤐 Zip open</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_molletom')">😈 Molletom open</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_gaming')">🎮 Gaming NSFW</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🌸 Oriental →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_kimono')">🌸 Kimono NSFW</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🧙 Fantasias →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_angel')">👼 Anjo NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_devil')">😈 Diabinha NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_fairy')">🧚 Fada NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_vampire')">🧛 Vampira NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_witch')">🔮 Bruxa NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_warrior')">⚔️ Guerreira NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_superheroine')">🦸 Heroína NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_pirate')">🏴‍☠️ Pirata NSFW</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🖤 Gótica Sensual →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_gothic_candles')">🕯️ Velas góticas NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_gothic_latex')">🖤 Látex gótico</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_dark_queen_throne')">👑 Rainha no trono</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_gothic_bodysuit')">🕷️ Macacão gótico</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_dark_altar')">🌙 Altar sombrio</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_vampire_seductive')">🧛 Vampira sedutora</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_dark_smoke_nude')">💨 Fumaça sombria</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">👮 Uniforme →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_cheerleader')">📣 Cheerleader NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_secretary')">💼 Secretária NSFW</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_police')">👮 Policial NSFW</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🔥 Poses sensuais →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_mirror_straddle')">🪞 Espelho straddling</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bathtub_luxury')">🛁 Banheira luxo</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_rain_wet')">🌧️ Chuva molhada</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_floor_arched')">🐍 Chão arqueada</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_crawling_latex')">😼 Engatinhando latex</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bridge_pose')">🌉 Bridge pose</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_hands_wall')">🧱 Mãos na parede</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_overtable')">🍑 Por cima da mesa</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_standing_split')">🤸 Spagat em pé</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_neon_dance')">💜 Neon dançando</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_smoke_portrait')">🌫️ Retrato com fumaça</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_infinity_pool')">🏊 Infinity pool</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_loft_leather')">🏭 Loft couro</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_mirror_selfie')">📱 Selfie espelho</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_garden_backlit')">🌿 Jardim contraluz</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_night_beach_wet')">🌊 Praia noturna molhada</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🏠 Ambientes sensuais →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_living_room')">🛋️ Sala sensual</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_kitchen')">🍳 Cozinha provocante</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bathroom')">🚿 Banheiro sensual</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_balcony')">🌆 Varanda noturna</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_penthouse')">🏙️ Cobertura luxo</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_spa')">🧖 Spa sensual</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_dressing_room')">💄 Closet/Camarim</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_sauna')">♨️ Sauna vapor</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_staircase')">🏛️ Escadaria dramática</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_rooftop_pool')">🌃 Piscina no rooftop</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🎭 Poses &amp; Ângulos →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_reverse_straddle')">🔄 Cavalgando costas</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_spread_eagle')">🦅 Deitada aberta</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_prone_hips_up')">🍑 Quadril levantado</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_worms_eye_lingerie')">🐛 Minhoca lingerie</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_doorframe_sheer')">🚪 Porta sheer</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_counter_topless')">🍳 Balcão topless</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_floor_prone_legs')">🦵 Pernas erguidas</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_knees_chest_bed')">🛌 Joelhos ao peito</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_stairs_sensual')">🏛️ Escadaria sensual</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_pov_close_boudoir')">🤳 POV boudoir</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_side_arch_satin')">🌊 Arqueada satin</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_tiptoe_back_mirror')">👠 Ponta pés espelho</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_hip_level_thong')">📐 Nível quadril thong</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_peekaboo_curtain')">👀 Peekaboo cortina</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_abs_closeup')">⚡ Close abdômen nu</button>
-          <span class="enhance-label" style="width:100%;margin-top:8px;margin-bottom:3px">🛌 Na cama →</span>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_straddling')">🛌 Cavalgando</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_spread_eagle')">🦅 Deitada aberta</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_prone_hips')">🍑 Quadril levantado</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_side_arch')">🌊 De lado cetim</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_knees_chest')">🤲 Joelhos ao peito</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_pov_close')">🤳 POV cama</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_bridge')">🌉 Ponte na cama</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_hugging_pillow')">🧸 Abraçando travesseiro</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_overhead')">🔭 Overhead boudoir</button>
-          <button class="mbtn" onclick="applyCombo('nsfw_bed_leanback_lingerie')">💤 Reclinada lingerie</button>
-        </div>
+      <div id="combo-body" class="collapsible-body" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
+        <button class="mbtn" onclick="applyCombo('editorial')">✨ Editorial</button>
+        <button class="mbtn" onclick="applyCombo('praia')">🏖️ Praia verão</button>
+        <button class="mbtn" onclick="applyCombo('boudoir')">🛁 Boudoir</button>
+        <button class="mbtn" onclick="applyCombo('gamer')">🎮 Gamer night</button>
+        <button class="mbtn" onclick="applyCombo('dark')">🌑 Dark / Gótico</button>
+        <button class="mbtn" onclick="applyCombo('fantasy')">🧙 Fantasia</button>
+        <button class="mbtn" onclick="applyCombo('sport')">💪 Fit / Sport</button>
+        <button class="mbtn" onclick="applyCombo('vintage_glam')">📻 Vintage Glam</button>
+        <button class="mbtn" onclick="applyCombo('neon_cyberpunk')">🔮 Cyberpunk</button>
+        <button class="mbtn" onclick="applyCombo('angel_fantasy')">👼 Anjo / Fada</button>
+        <button class="mbtn" onclick="applyCombo('devil_bad')">😈 Diabinha</button>
+        <button class="mbtn" onclick="applyCombo('yacht_luxury')">⛵ Luxury Yacht</button>
+        <button class="mbtn" onclick="applyCombo('blazer_chic')">👔 Blazer chic</button>
+        <button class="mbtn" onclick="applyCombo('yoga_fitness')">🧘 Yoga fitness</button>
+        <button class="mbtn" onclick="applyCombo('hoodie_cozy')">🧸 Hoodie cozy</button>
       </div>
     </div>
 
@@ -554,57 +348,19 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="ochip" data-outfit="yoga">🧘 Yoga/Legging</div>
       <div class="ochip" data-outfit="leather">🖤 Couro</div>
       <div class="ochip" data-outfit="bodysuit">💜 Body</div>
-      <div class="ochip" data-outfit="microbikini">🩴 Microbikini</div>
-      <div class="ochip" data-outfit="thong">🍑 Tanga/Fio dental (MJ)</div>
-      <div class="ochip" data-outfit="sheer">🌸 Transparente/Renda</div>
       <div class="ochip" data-outfit="corset">🎀 Corsete</div>
       <div class="ochip" data-outfit="babydoll">🌙 Baby doll</div>
-      <div class="ochip" data-outfit="wetshirt">💧 Camiseta molhada</div>
       <div class="ochip" data-outfit="latex">🖤 Látex/PVC</div>
-      <div class="ochip" data-outfit="blazer">🧥 Blazer sem camisa</div>
+      <div class="ochip" data-outfit="blazer">🧥 Blazer</div>
       <div class="ochip" data-outfit="longdress">👘 Vestido longo</div>
-      <div class="ochip" data-outfit="sarong">🌺 Pareo/Sarong</div>
-      <div class="ochip" data-outfit="kimono">🌸 Kimono aberto</div>
-      <div class="ochip" data-outfit="stockings">🦵 Meia-calça/Collant</div>
+      <div class="ochip" data-outfit="kimono">🌸 Kimono</div>
+      <div class="ochip" data-outfit="stockings">🦵 Meia-calça</div>
       <div class="ochip" data-outfit="overalls">👗 Macacão</div>
-      <div class="ochip" data-outfit="schoolgirl">🎓 Colegial/Saia plissada</div>
+      <div class="ochip" data-outfit="schoolgirl">🎓 Colegial</div>
       <div class="ochip" data-outfit="nurse">💊 Enfermeira</div>
       <div class="ochip" data-outfit="police">👮 Policial</div>
-      <div class="ochip" data-outfit="secretary">💼 Secretária</div>
-      <div class="ochip" data-outfit="dancer">💃 Dançarina/Pole</div>
-      <div class="ochip" data-outfit="catsuit">🐈 Macacão colado</div>
-      <div class="ochip" data-outfit="mesh">🕸️ Mesh/Rede</div>
-      <div class="ochip" data-outfit="nightgown">🌙 Camisola</div>
-      <div class="ochip" data-outfit="swimcover">🌊 Saída de praia</div>
-      <div class="ochip" data-outfit="tshirtonly">👕 Só camiseta (MJ)</div>
-      <div class="ochip" data-outfit="choker">🖤 Choker + top</div>
+      <div class="ochip" data-outfit="catsuit">🐈 Catsuit</div>
       <div class="ochip" data-outfit="gown">👑 Vestido de gala</div>
-      <div class="ochip" data-outfit="denim_jacket">🧥 Jaqueta jeans</div>
-      <div class="ochip" data-outfit="gamer_tee">🎮 Camiseta gamer</div>
-      <div class="ochip" data-outfit="streamer_set">🎙️ Look streamer</div>
-      <div class="ochip" data-outfit="hoodie_crop">🤍 Hoodie cropped</div>
-      <div class="ochip" data-outfit="gaming_chair">🪑 Na cadeira gamer</div>
-      <div class="ochip" data-outfit="esport_jersey">⚡ Jersey e-sport</div>
-      <div class="ochip" data-outfit="headset_only">🎧 Headset + top</div>
-      <span class="enhance-label" style="margin-top:8px">Moletons →</span>
-      <div class="ochip" data-outfit="hoodie_oversized">🤍 Hoodie oversized</div>
-      <div class="ochip" data-outfit="zip_hoodie">🤐 Hoodie aberto (zip)</div>
-      <div class="ochip" data-outfit="molletom_set">👕 Conjunto moletom</div>
-      <div class="ochip" data-outfit="molletom_open">🧥 Moletom aberto sem camisa</div>
-      <div class="ochip" data-outfit="uni_sweat">🎓 Moletom universitário</div>
-      <span class="enhance-label" style="margin-top:8px">Fantasias →</span>
-      <div class="ochip" data-outfit="superheroine">🦸 Super-heroína</div>
-      <div class="ochip" data-outfit="angel">👼 Anjo</div>
-      <div class="ochip" data-outfit="devil">😈 Diabinha</div>
-      <div class="ochip" data-outfit="witch">🧙 Bruxa</div>
-      <div class="ochip" data-outfit="bunny">🐰 Coelhinha</div>
-      <div class="ochip" data-outfit="maid">🧹 Empregada (maid)</div>
-      <div class="ochip" data-outfit="fairy">🧚 Fada</div>
-      <div class="ochip" data-outfit="vampire">🧛 Vampira</div>
-      <div class="ochip" data-outfit="cheerleader">📣 Cheerleader</div>
-      <div class="ochip" data-outfit="pirate">🏴‍☠️ Pirata</div>
-      <div class="ochip" data-outfit="warrior">⚔️ Guerreira</div>
-      <div class="ochip" data-outfit="elven">🌿 Elfa</div>
     </div>
 
     <!-- Poses e posições -->
@@ -616,47 +372,21 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="pchip" data-pose="hands_wall">🧱 Mãos na parede</div>
       <div class="pchip" data-pose="tiptoe">👠 Na ponta dos pés</div>
       <div class="pchip" data-pose="dancing">💃 Dançando</div>
-      <div class="pchip" data-pose="doorframe_lean">🚪 Encostada na porta</div>
-      <div class="pchip" data-pose="against_counter">🍽️ Apoiada no balcão</div>
-      <div class="pchip" data-pose="curtsy_dip">🎭 Reverência/Dip</div>
-      <div class="pchip" data-pose="over_shoulder_standing">↩️ Em pé olhando ombro</div>
-      <div class="pchip" data-pose="standing_tiptoe_back">🔙 Ponta pés costas</div>
-      <div class="pchip" data-pose="leaning_forward_arms">💪 Inclinada p/ frente</div>
-      <div class="pchip" data-pose="standing_split">🤸 Divisão em pé</div>
       <div class="pchip" data-pose="backshot">🔙 De costas</div>
-      <div class="pchip" data-pose="backover">↩️ Costas olhando</div>
-      <div class="pchip" data-pose="window">🪟 Debruçada janela</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🪑 Sentada / Ajoelhada →</span>
       <div class="pchip" data-pose="sitting">🪑 Sentada frontal</div>
       <div class="pchip" data-pose="sitlegs">🦵 Sentada pernas abertas</div>
-      <div class="pchip" data-pose="crosslegs">🧘 Pernas cruzadas</div>
       <div class="pchip" data-pose="straddling">🪑 Cavalgando</div>
       <div class="pchip" data-pose="leanback">🛋️ Reclinada</div>
-      <div class="pchip" data-pose="seated_side">🌙 Sentada de lado</div>
-      <div class="pchip" data-pose="floor_extended">🧘 Pernas estendidas</div>
-      <div class="pchip" data-pose="knees_to_chest">🫂 Joelhos ao peito</div>
-      <div class="pchip" data-pose="sitting_stairs">🏛️ Sentada nos degraus</div>
-      <div class="pchip" data-pose="seated_legs_hanging">🪑 Pernas pendentes</div>
-      <div class="pchip" data-pose="hugging_pillow">🛌 Abraçando travesseiro</div>
       <div class="pchip" data-pose="kneeling">🧎 De joelhos</div>
-      <div class="pchip" data-pose="squat">⬇️ Agachada</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">😴 Deitada →</span>
       <div class="pchip" data-pose="lyingback">😴 De costas</div>
       <div class="pchip" data-pose="lyingside">🌙 De lado</div>
       <div class="pchip" data-pose="spread_eagle">🦅 Aberta</div>
       <div class="pchip" data-pose="prone_hips_up">🍑 Quadril elevado</div>
-      <div class="pchip" data-pose="side_arch">🌊 Arqueada de lado</div>
-      <div class="pchip" data-pose="floorarched">🌊 Arqueada no chão</div>
-      <div class="pchip" data-pose="bridge">🌉 Ponte/Bridge</div>
-      <div class="pchip" data-pose="floor_prone_legs_up">🦵 Pernas erguidas</div>
-      <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🐆 De quatro / Solo →</span>
+      <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🐆 De quatro →</span>
       <div class="pchip" data-pose="handsknees">🐆 De quatro (frente)</div>
-      <div class="pchip" data-pose="handskneesbk">🐆 De quatro (costas)</div>
-      <div class="pchip" data-pose="crawling">🐈 Rastejando</div>
       <div class="pchip" data-pose="proneup">🍑 Deitada de bruços</div>
-      <div class="pchip" data-pose="bentover">🫦 Dobrada p/ frente</div>
-      <div class="pchip" data-pose="overtable">🍽️ Sobre a mesa</div>
-      <div class="pchip" data-pose="reverse_straddle">🔄 Cavalgando costas</div>
     </div>
 
     <!-- Ângulo da câmera -->
@@ -666,48 +396,20 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="achip" data-angle="closeup_face">🎯 Close rosto</div>
       <div class="achip" data-angle="bust">🪞 Busto</div>
       <div class="achip" data-angle="waist">📸 Meio corpo</div>
-      <div class="achip" data-angle="american">🎬 Plano americano</div>
       <div class="achip" data-angle="fullbody_a">🧍 Corpo inteiro</div>
       <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🔄 Perspectiva →</span>
       <div class="achip" data-angle="frontal">👁️ Frontal</div>
-      <div class="achip" data-angle="profile">👤 Perfil</div>
       <div class="achip" data-angle="threequarter">🔄 3/4</div>
-      <div class="achip" data-angle="shoulder">👀 Sobre o ombro</div>
       <div class="achip" data-angle="low">🔽 Ângulo baixo</div>
-      <div class="achip" data-angle="high">🔼 Ângulo alto</div>
-      <div class="achip" data-angle="hip_level">📐 Nível do quadril</div>
-      <div class="achip" data-angle="overhead">🛸 Aéreo/Top</div>
-      <div class="achip" data-angle="worms_eye">🐛 Minhoca (extremo baixo)</div>
-      <div class="achip" data-angle="birds_eye_tight">🦅 Ave/tight crop</div>
-      <div class="achip" data-angle="dutch">📐 Dutch angle</div>
-      <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">✨ Especiais →</span>
-      <div class="achip" data-angle="through_glass">🪟 Através do vidro</div>
-      <div class="achip" data-angle="reflection">🪞 Reflexo/Espelho</div>
-      <div class="achip" data-angle="peekaboo">👀 Peekaboo/portal</div>
       <div class="achip" data-angle="pov_close">🤳 POV próximo</div>
-      <div class="achip" data-angle="macro_skin">🔬 Macro pele</div>
-      <div class="achip" data-angle="telephoto">🔭 Teleobjetiva</div>
-      <div class="achip" data-angle="wide_angle">🌐 Grande angular</div>
+      <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">✨ Especiais →</span>
+      <div class="achip" data-angle="reflection">🪞 Reflexo/Espelho</div>
+      <div class="achip" data-angle="overhead">🛸 Aéreo/Top</div>
       <span class="enhance-label" style="width:100%;margin-top:8px;opacity:.8">Close-ups (multi) →</span>
-      <span class="enhance-label" style="width:100%;margin-top:4px;opacity:.6">👁️ Rosto / Colo →</span>
       <div class="cchip" data-angle="closeup_eyes">👁️ Olhos</div>
       <div class="cchip" data-angle="closeup_lips">👄 Lábios</div>
       <div class="cchip" data-angle="closeup_neck">🌸 Pescoço/colo</div>
-      <div class="cchip" data-angle="closeup_shoulder">🩵 Ombro/clavícula</div>
       <div class="cchip" data-angle="closeup_chest">💎 Decote</div>
-      <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">⌛ Torso →</span>
-      <div class="cchip" data-angle="closeup_abs">⚡ Abdômen</div>
-      <div class="cchip" data-angle="closeup_waist">⌛ Cintura</div>
-      <div class="cchip" data-angle="closeup_hips">🍑 Quadril</div>
-      <div class="cchip" data-angle="closeup_back">🌊 Costas</div>
-      <div class="cchip" data-angle="closeup_spine">🌊 Coluna</div>
-      <div class="cchip" data-angle="closeup_hands">🤲 Mãos</div>
-      <span class="enhance-label" style="width:100%;margin-top:6px;opacity:.6">🦵 Inferior →</span>
-      <div class="cchip" data-angle="closeup_butt">🔥 Glúteos</div>
-      <div class="cchip" data-angle="closeup_thighs">🦵 Coxas</div>
-      <div class="cchip" data-angle="closeup_legs">🦵 Pernas</div>
-      <div class="cchip" data-angle="closeup_ankles">👣 Tornozelos</div>
-      <div class="cchip" data-angle="closeup_feet">👣 Pés</div>
     </div>
 
     <!-- Cabelo -->
@@ -749,9 +451,6 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div id="env-body" class="collapsible-body" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
       <div class="echip on" data-key="photoreal">📷 Fotorrealista</div>
       <div class="echip on" data-key="lighting">💡 Luz natural</div>
-      <div class="echip" data-key="closeup">🎯 Close no rosto</div>
-      <div class="echip" data-key="fullbody">🧍 Corpo inteiro</div>
-      <div class="echip" data-key="candid">🎞 Candid/Natural</div>
       <div class="echip" data-key="editorial">✨ Editorial</div>
       <div class="echip" data-key="fashion">👗 Fashion</div>
       <div class="echip" data-key="boudoir">🛁 Boudoir</div>
@@ -759,63 +458,17 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="echip" data-key="night">🌃 Noturno</div>
       <div class="echip" data-key="urban">🏙️ Urbano</div>
       <div class="echip" data-key="nature">🌿 Natureza</div>
-      <div class="echip" data-key="film">🎞️ Película/Film</div>
-      <div class="echip" data-key="bw">🖤 Preto e Branco</div>
       <div class="echip" data-key="beach">🏖️ Praia</div>
       <div class="echip" data-key="pool">🏊 Piscina</div>
       <div class="echip" data-key="luxury">🛋️ Interior luxuoso</div>
       <div class="echip" data-key="rain">🌧️ Chuva</div>
-      <div class="echip" data-key="fog">🌫️ Névoa/Fumaça</div>
       <div class="echip" data-key="mirror">🪞 Espelho</div>
       <div class="echip" data-key="wet">💧 Molhada</div>
-      <div class="echip" data-key="vintage">📻 Vintage/Retrô</div>
-      <div class="echip" data-key="smoke">🌬️ Efeito fumaça</div>
       <div class="echip" data-key="neon">🔮 Neon/Cyberpunk</div>
       <div class="echip" data-key="glamour">💎 Glamour</div>
       <div class="echip" data-key="sport">🏃 Esportiva</div>
-      <div class="echip" data-key="casual">👕 Casual/Street</div>
-      <div class="echip" data-key="dramatic">🎭 Iluminação dramática</div>
       <div class="echip" data-key="lowkey">🌑 Low key</div>
-      <div class="echip" data-key="yacht">⛵ Iate/Veleiro</div>
-      <div class="echip" data-key="rooftop">🏙️ Rooftop/Terraço</div>
-      <div class="echip" data-key="waterfall">🌊 Cachoeira</div>
-      <div class="echip" data-key="desert">🏜️ Deserto/Dunas</div>
-      <div class="echip" data-key="snow">❄️ Neve/Inverno</div>
       <div class="echip" data-key="hotel">🛎️ Quarto de hotel</div>
-      <div class="echip" data-key="gym">🏋️ Academia/Gym</div>
-      <div class="echip" data-key="club">🎵 Boate/Club</div>
-      <div class="echip" data-key="garden">🌷 Jardim/Flores</div>
-      <div class="echip" data-key="car">🚗 Dentro do carro</div>
-      <div class="echip" data-key="studio">📸 Estúdio fundo branco</div>
-      <div class="echip" data-key="darkroom">🕯️ Quarto escuro/velas</div>
-      <div class="echip" data-key="forest_night">🌲 Floresta noturna</div>
-      <div class="echip" data-key="castle">🏰 Castelo/Palácio</div>
-      <div class="echip" data-key="bathtub">🛁 Banheira de luxo</div>
-      <div class="echip" data-key="night_beach">🌊 Praia noturna</div>
-      <div class="echip" data-key="neon_party">🎉 Festa neon</div>
-      <div class="echip" data-key="infinity_pool">🌅 Piscina infinita</div>
-      <div class="echip" data-key="loft">🏭 Loft industrial</div>
-      <div class="echip" data-key="mountain">⛰️ Montanha/Penhasco</div>
-      <div class="echip" data-key="cabin">🪵 Cabine de madeira</div>
-      <div class="echip" data-key="ocean_sunset">🌊 Pôr do sol no mar</div>
-      <div class="echip" data-key="library">📚 Biblioteca/Livraria</div>
-      <div class="echip" data-key="cathedral">⛪ Catedral/Igreja</div>
-      <div class="echip" data-key="living_room">🛋️ Sala de estar</div>
-      <div class="echip" data-key="kitchen">🍳 Cozinha</div>
-      <div class="echip" data-key="bathroom">🚿 Banheiro moderno</div>
-      <div class="echip" data-key="balcony">🌆 Varanda/Sacada</div>
-      <div class="echip" data-key="staircase">🏛️ Escadaria</div>
-      <div class="echip" data-key="corridor">🚪 Corredor/Hall</div>
-      <div class="echip" data-key="penthouse">🏙️ Cobertura/Penthouse</div>
-      <div class="echip" data-key="spa">🧖 Spa/Wellness</div>
-      <div class="echip" data-key="restaurant">🍷 Restaurante</div>
-      <div class="echip" data-key="rooftop_pool">🌃 Piscina no rooftop</div>
-      <div class="echip" data-key="sunroom">🌞 Solário/Jardim de inverno</div>
-      <div class="echip" data-key="home_office">💻 Home office</div>
-      <div class="echip" data-key="dressing_room">💄 Closet/Camarim</div>
-      <div class="echip" data-key="sauna">♨️ Sauna</div>
-      <div class="echip" data-key="greenhouse">🌱 Estufa/Jardim botânico</div>
-      <div class="echip" data-key="art_studio">🎨 Ateliê de arte</div>
       </div><!-- /env-body -->
     </div><!-- /enhance-row estilo -->
 
@@ -1376,6 +1029,22 @@ function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
 function sanitizeGPT(text) {
   if (!text) return text;
   return text
+    .replace(/\bstraddl\w+\b/gi, 'seated pose')
+    .replace(/\bspread.?eagle\b/gi, 'lying down relaxed pose')
+    .replace(/\bprone.?hips?.?up\b/gi, 'resting pose')
+    .replace(/\bhands?.?knees?\b/gi, 'crouching pose')
+    .replace(/\bcrawling\b/gi, 'low crouching pose')
+    .replace(/\bbridge\s+pose\b/gi, 'yoga pose')
+    .replace(/\bbuttocks?\b/gi, 'lower body')
+    .replace(/\bbutt\b/gi, 'lower body')
+    .replace(/\bbehind\s+view\b/gi, 'rear view')
+    .replace(/\bclose.?up\s+on\s+(butt|buttocks|hips|thighs|ass)\b/gi, 'body close-up')
+    .replace(/\b(rear|low)\s+angle\s+(behind|rear)\b/gi, 'low angle shot')
+    .replace(/\bhips?\s+raised\b/gi, 'arched pose')
+    .replace(/\bboudoir\b/gi, 'intimate editorial')
+    .replace(/\bseductive\b/gi, 'confident')
+    .replace(/\bsensual\b/gi, 'elegant')
+    .replace(/\berotic\b/gi, 'artistic')
     .replace(/\b(fully\s+)?nude\b/gi, 'wearing an elegant outfit')
     .replace(/\bnaked\b/gi, 'wearing an elegant outfit')
     .replace(/\btopless\b/gi, 'wearing a stylish top')
@@ -1420,13 +1089,17 @@ function sanitizeGPT(text) {
 
 function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
   const safeOutfit  = sanitizeGPT(outfit || '');
+  const safeAngle   = sanitizeGPT(angle || '');
   const loiraPrefix = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
+  const safeChips = chips.filter(c =>
+    !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual')
+  );
   const parts = [
-    'Professional fashion photography, Vogue editorial portrait',
-    angle, loiraPrefix, hair, ...bodyArr, enDesc, safeOutfit,
-    ...chips,
-    'sharp focus, editorial photography, natural skin, high resolution',
-    'no text, no watermark, 9:16 vertical'
+    'Editorial fashion photography, professional studio setting, fully clothed model',
+    safeAngle, loiraPrefix, hair, ...bodyArr, enDesc, safeOutfit,
+    ...safeChips,
+    'sharp focus, high resolution, natural skin, tasteful editorial style',
+    'fully clothed, no nudity, appropriate content, no text, no watermark, 9:16 vertical'
   ];
   return parts.filter(Boolean).join(', ') + '.';
 }
@@ -1668,7 +1341,7 @@ const COMBOS = {
   gamer: {
     echips: ['photoreal','neon','night','lowkey'],
     achip:  'threequarter', pchip: 'sitting', cchips: [],
-    ochip:  'streamer_set', hchip: null,
+    ochip:  'bodysuit', hchip: null,
   },
   dark: {
     echips: ['photoreal','darkroom','smoke','dramatic','lowkey','vintage'],
@@ -1686,8 +1359,8 @@ const COMBOS = {
     ochip:  'angel', hchip: 'platinum',
   },
   sport: {
-    echips: ['photoreal','gym','sport','lighting','casual'],
-    achip:  'fullbody_a', pchip: 'squat', cchips: [],
+    echips: ['photoreal','sport','lighting'],
+    achip:  'fullbody_a', pchip: 'wallon', cchips: [],
     ochip:  'yoga', hchip: 'brunette',
   },
   vintage_glam: {
@@ -1823,9 +1496,9 @@ const COMBOS = {
     ochip:  'headset_only', hchip: 'long',
   },
   hoodie_cozy: {
-    echips: ['photoreal','cabin','lighting','casual'],
-    achip:  'bust', pchip: 'hugging_pillow', cchips: [],
-    ochip:  'hoodie_oversized', hchip: 'long',
+    echips: ['photoreal','lighting'],
+    achip:  'bust', pchip: 'leanback', cchips: [],
+    ochip:  'overalls', hchip: 'long',
   },
   zip_hoodie_casual: {
     echips: ['photoreal','urban','casual','neon','night'],
@@ -1918,8 +1591,8 @@ const COMBOS = {
     ochip:  'miniskirt', hchip: 'long',
   },
   yoga_fitness: {
-    echips: ['photoreal','gym','sport','lighting'],
-    achip:  'fullbody_a', pchip: 'bridge', cchips: [],
+    echips: ['photoreal','sport','lighting'],
+    achip:  'fullbody_a', pchip: 'kneeling', cchips: [],
     ochip:  'yoga', hchip: 'long',
   },
   leather_biker: {
