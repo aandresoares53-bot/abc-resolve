@@ -1204,7 +1204,7 @@ async function generate() {
   saveToHistory(desc, generatedMJ, generatedGPT, generatedNEG);
   renderResult(desc, generatedMJ.length);
   renderHistory();
-  navigator.clipboard.writeText(generatedMJ).catch(()=>{});
+  navigator.clipboard.writeText(generatedGPT).catch(()=>{});
   btn.disabled = false;
 }
 
@@ -1349,8 +1349,8 @@ function renderResult(desc, mjLen) {
         <div class="prompt-box" id="neg-box">${esc(generatedNEG)}</div>
       </div>
       <div class="result-actions">
-        <button class="btn-act primary" id="btn-copy-mj" onclick="copyMJ()">📋 Copiar MJ</button>
-        <button class="btn-act" id="btn-copy-gpt" onclick="copyGPT()">🤖 Copiar ChatGPT</button>
+        <button class="btn-act" id="btn-copy-mj" onclick="copyMJ()">📋 Copiar MJ</button>
+        <button class="btn-act primary" id="btn-copy-gpt" onclick="copyGPT()">🤖 Copiar ChatGPT</button>
         <button class="btn-act" id="btn-copy-neg" onclick="copyNEG()">🚫 Copiar Negativo</button>
         <button class="btn-act" onclick="openPerchance()">🎨 Perchance</button>
         <button class="btn-act" id="btn-fav-cur" onclick="favCurrent()">⭐ Favoritar</button>
