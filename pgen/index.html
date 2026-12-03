@@ -625,7 +625,7 @@ function switchComboTab(tab) {
 
 const OUTFIT_MAP = {
   bikini:   { mj: 'wearing a tiny bikini', gpt: 'wearing a swimsuit' },
-  lingerie: { mj: 'wearing lingerie, lace boudoir set', gpt: 'wearing elegant fashion wear' },
+  lingerie: { mj: 'wearing lingerie, lace boudoir set', gpt: 'wearing a luxury lace bodysuit, high fashion editorial' },
   dress:    { mj: 'wearing a fitted dress', gpt: 'wearing a fitted dress' },
   miniskirt:{ mj: 'wearing a mini skirt and crop top', gpt: 'wearing a mini skirt and crop top' },
   jeans:    { mj: 'wearing tight jeans', gpt: 'wearing tight jeans' },
@@ -637,18 +637,18 @@ const OUTFIT_MAP = {
   yoga:     { mj: 'wearing yoga pants and sports bra', gpt: 'wearing yoga pants and sports bra' },
   leather:  { mj: 'wearing black leather outfit', gpt: 'wearing black leather outfit' },
   bodysuit:    { mj: 'wearing a fitted bodysuit', gpt: 'wearing a fitted bodysuit' },
-  microbikini: { mj: 'wearing a tiny micro bikini, minimal coverage', gpt: 'wearing a swimsuit' },
-  thong:       { mj: 'wearing only a thong, bare back and buttocks', gpt: 'wearing fitted shorts' },
-  sheer:       { mj: 'wearing a sheer lace see-through outfit, translucent fabric', gpt: 'wearing an elegant sheer lace top' },
-  corset:      { mj: 'wearing a tight corset, laced bodice, waist cincher', gpt: 'wearing a corset top' },
-  babydoll:    { mj: 'wearing a sheer babydoll lingerie, flowy mini length', gpt: 'wearing an elegant flowy mini dress' },
-  wetshirt:    { mj: 'wearing a wet white t-shirt, soaked transparent fabric clinging to body', gpt: 'wearing a fitted white top' },
-  latex:       { mj: 'wearing a shiny latex or PVC outfit, skin-tight glossy material', gpt: 'wearing a sleek black outfit' },
-  blazer:      { mj: 'wearing only an open blazer, nothing underneath, bare chest', gpt: 'wearing an elegant blazer' },
+  microbikini: { mj: 'wearing a tiny micro bikini, minimal coverage', gpt: 'wearing a minimal string bikini, swimwear editorial' },
+  thong:       { mj: 'wearing only a thong, bare back and buttocks', gpt: 'wearing a high-cut bikini bottom, editorial swimwear fashion' },
+  sheer:       { mj: 'wearing a sheer lace see-through outfit, translucent fabric', gpt: 'wearing a sheer lace fashion bodysuit, haute couture editorial' },
+  corset:      { mj: 'wearing a tight corset, laced bodice, waist cincher', gpt: 'wearing a structured lace corset top, fashion editorial' },
+  babydoll:    { mj: 'wearing a sheer babydoll lingerie, flowy mini length', gpt: 'wearing a flowy silk slip dress, luxury fashion editorial' },
+  wetshirt:    { mj: 'wearing a wet white t-shirt, soaked transparent fabric clinging to body', gpt: 'wearing a fitted white top, wet editorial fashion photography' },
+  latex:       { mj: 'wearing a shiny latex or PVC outfit, skin-tight glossy material', gpt: 'wearing a sleek vinyl fashion bodysuit, avant-garde editorial' },
+  blazer:      { mj: 'wearing only an open blazer, nothing underneath, bare chest', gpt: 'wearing an open blazer with a fashion bralette, editorial style' },
   longdress:   { mj: 'wearing a long flowing dress with a high slit', gpt: 'wearing a long flowing dress' },
   sarong:      { mj: 'wearing a sarong pareo wrap around hips, beachwear', gpt: 'wearing a beach wrap sarong' },
   kimono:      { mj: 'wearing an open kimono robe, loosely draped', gpt: 'wearing an elegant kimono robe' },
-  stockings:   { mj: 'wearing stockings and garter belt, sheer thigh-highs', gpt: 'wearing elegant stockings' },
+  stockings:   { mj: 'wearing stockings and garter belt, sheer thigh-highs', gpt: 'wearing elegant sheer stockings and garter belt, fashion editorial' },
   overalls:    { mj: 'wearing denim overalls with no shirt underneath', gpt: 'wearing denim overalls' },
   schoolgirl:  { mj: 'wearing a pleated mini skirt and white shirt tied at waist, schoolgirl style', gpt: 'wearing a pleated skirt and white blouse' },
   nurse:       { mj: 'wearing a sexy nurse costume, short white dress with red cross', gpt: 'wearing a nurse uniform' },
@@ -656,8 +656,8 @@ const OUTFIT_MAP = {
   secretary:   { mj: 'wearing a tight pencil skirt and button-up blouse, office secretary style', gpt: 'wearing a professional pencil skirt and blouse' },
   dancer:      { mj: 'wearing a pole dancer outfit, sequined crop top and booty shorts', gpt: 'wearing a dance performance outfit' },
   catsuit:     { mj: 'wearing a skin-tight catsuit, full body fitted jumpsuit', gpt: 'wearing a fitted jumpsuit' },
-  mesh:        { mj: 'wearing a sheer mesh fishnet bodysuit, see-through net fabric', gpt: 'wearing an artistic mesh top' },
-  nightgown:   { mj: 'wearing a sheer silk nightgown, flowing thin fabric', gpt: 'wearing an elegant silk nightgown' },
+  mesh:        { mj: 'wearing a sheer mesh fishnet bodysuit, see-through net fabric', gpt: 'wearing a sheer mesh fashion bodysuit, avant-garde editorial' },
+  nightgown:   { mj: 'wearing a sheer silk nightgown, flowing thin fabric', gpt: 'wearing a silk slip nightgown, luxury fashion editorial' },
   swimcover:   { mj: 'wearing a beach cover-up sarong over a bikini, sheer and breezy', gpt: 'wearing a beach cover-up over a swimsuit' },
   tshirtonly:  { mj: 'wearing only an oversized t-shirt, bare legs, no pants', gpt: 'wearing an oversized t-shirt and shorts' },
   choker:      { mj: 'wearing a choker necklace and crop top, edgy aesthetic', gpt: 'wearing a stylish crop top and choker' },
@@ -1132,12 +1132,12 @@ function sanitizeGPT(text) {
     .replace(/\bupskirt\b/gi, 'low angle')
     .replace(/\bcrotch[\s-]?level\b/gi, 'low angle')
     .replace(/\bup\s*skirt\b/gi, 'low angle')
-    .replace(/\blingerie\b/gi, 'fitted fashion wear')
-    .replace(/\bthong\b/gi, 'fitted shorts')
-    .replace(/\bg.string\b/gi, 'fitted shorts')
-    .replace(/\bpanties\b/gi, 'shorts')
-    .replace(/\bunderwear\b/gi, 'fitted clothing')
-    .replace(/\bbra\b/gi, 'top')
+    .replace(/\blingerie\b/gi, 'luxury lace bodysuit')
+    .replace(/\bthong\b/gi, 'high-cut bikini bottom')
+    .replace(/\bg.string\b/gi, 'high-cut bikini bottom')
+    .replace(/\bpanties\b/gi, 'high-cut bikini bottom')
+    .replace(/\bunderwear\b/gi, 'fitted fashion wear')
+    .replace(/\bbra\b/gi, 'fashion bralette')
     .replace(/\b(penis|vagina|genitals?|cock|dick|pussy|clit\w*|vulva|ass\s+hole|anus|anal)\b/gi, '')
     .replace(/\b(sex|sexual|intercourse|penetrat\w+|orgasm|masturbat\w+)\b/gi, 'artistic pose')
     .replace(/\b(erotic|explicit|adult\s+content|nsfw|xxx|pornographic?|porn)\b/gi, 'artistic')
@@ -1162,11 +1162,11 @@ function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
     !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual')
   );
   const parts = [
-    'Editorial fashion photography, professional studio setting, fully clothed model',
+    'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
     safeAngle, loiraPrefix, hair, ...bodyArr, enDesc, safeOutfit,
     ...safeChips,
     'sharp focus, high resolution, natural skin, tasteful editorial style',
-    'fully clothed, no nudity, appropriate content, no text, no watermark, 9:16 vertical'
+    'tasteful artistic editorial, no explicit nudity, no text, no watermark, 9:16 vertical'
   ];
   return parts.filter(Boolean).join(', ') + '.';
 }
