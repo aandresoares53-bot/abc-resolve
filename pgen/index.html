@@ -1428,7 +1428,17 @@ function sanitizeGPT(text) {
     .replace(/\bbathroom\b/gi, 'outdoor terrace')
     .replace(/\bshower\b/gi, 'outdoor fountain')
     .replace(/\bbathtub?\b/gi, 'outdoor pool')
-    .replace(/\bextreme\s+low\s+angle\b/gi, 'dynamic low angle')
+    .replace(/\bextreme\s+(pov\s+)?low\s+angle\b/gi, 'dynamic low angle')
+    .replace(/camera\s+at\s+floor\s+level\s+looking\s+straight\s+up[^,]*/gi, 'low angle dynamic shot')
+    .replace(/looking\s+straight\s+up\s+along\s+the\s+body[^,]*/gi, 'low angle framing')
+    .replace(/subject\s+towers?\s+above\s+camera[^,]*/gi, 'subject standing tall')
+    .replace(/immersive\s+first.person\s+perspective[^,]*/gi, 'immersive perspective')
+    .replace(/dramatic\s+foreshortening[^,]*/gi, 'dynamic framing')
+    .replace(/legs?\s+spread\s+apart[^,]*/gi, 'relaxed seated pose')
+    .replace(/legs?\s+spread\s+wide[^,]*/gi, 'relaxed seated pose')
+    .replace(/low\s+eye.level\s+framing[^,]*/gi, 'eye-level framing')
+    .replace(/seated\s+pose,\s*legs?\s+spread[^,]*/gi, 'relaxed seated pose')
+    .replace(/sitle\w+/gi, 'seated pose')
     .replace(/\bupskirt\b/gi, 'low angle')
     .replace(/\bcrotch[\s-]?level\b/gi, 'low angle')
     .replace(/\bup\s*skirt\b/gi, 'low angle')
@@ -1457,13 +1467,14 @@ function sanitizeGPT(text) {
 function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
   const safeOutfit  = sanitizeGPT(outfit || '');
   const safeAngle   = sanitizeGPT(angle || '');
+  const safeDesc    = sanitizeGPT(enDesc || '');
   const loiraPrefix = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
   const safeChips = chips.filter(c =>
     !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual')
   );
   const parts = [
     'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
-    safeAngle, loiraPrefix, '21 years old woman', hair, ...bodyArr, enDesc, safeOutfit,
+    safeAngle, loiraPrefix, '21 years old woman', hair, ...bodyArr, safeDesc, safeOutfit,
     ...safeChips,
     'sharp focus, high resolution, natural skin, tasteful editorial style',
     'tasteful artistic editorial, no explicit nudity, no text, no watermark, 9:16 vertical'
