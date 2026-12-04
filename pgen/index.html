@@ -1374,7 +1374,7 @@ function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
     : 'Sony A7R V, 85mm f/1.4 prime lens, RAW file, ISO 200, natural grain, real skin pores and texture, unretouched, Lightroom color grade only';
 
   const parts = [
-    angle, loiraPrefix, hair, ...bodyArr, enDesc, outfit,
+    angle, loiraPrefix, '21 years old woman', hair, ...bodyArr, enDesc, outfit,
     ...chips,
     realismoExtra,
     'visible skin pores, natural skin texture, real skin imperfections, fine lines, subsurface scattering, natural skin tone variation',
@@ -1463,7 +1463,7 @@ function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
   );
   const parts = [
     'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
-    safeAngle, loiraPrefix, hair, ...bodyArr, enDesc, safeOutfit,
+    safeAngle, loiraPrefix, '21 years old woman', hair, ...bodyArr, enDesc, safeOutfit,
     ...safeChips,
     'sharp focus, high resolution, natural skin, tasteful editorial style',
     'tasteful artistic editorial, no explicit nudity, no text, no watermark, 9:16 vertical'
