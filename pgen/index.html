@@ -417,6 +417,21 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
         <button class="mbtn" onclick="applyCombo('skate_street')">🛹 Skate street</button>
         <button class="mbtn" onclick="applyCombo('boxing_fighter')">🥊 Boxing fighter</button>
         <button class="mbtn" onclick="applyCombo('luxury_hotel_lobby')">🏨 Luxury lobby</button>
+        <button class="mbtn" onclick="applyCombo('selfie_mirror_gym')">🤳 Selfie gym</button>
+        <button class="mbtn" onclick="applyCombo('selfie_bathroom_casual')">🚿 Selfie banheiro</button>
+        <button class="mbtn" onclick="applyCombo('selfie_hotel_glam')">💅 Selfie hotel</button>
+        <button class="mbtn" onclick="applyCombo('selfie_car_vibe')">🚗 Selfie no carro</button>
+        <button class="mbtn" onclick="applyCombo('selfie_beach_summer')">🏖️ Selfie praia</button>
+        <button class="mbtn" onclick="applyCombo('selfie_night_out')">🌃 Selfie saída</button>
+        <button class="mbtn" onclick="applyCombo('selfie_morning_bed')">🌅 Selfie manhã</button>
+        <button class="mbtn" onclick="applyCombo('selfie_ootd_street')">👗 OOTD street</button>
+        <button class="mbtn" onclick="applyCombo('selfie_dressing_room')">🛍️ Provador</button>
+        <button class="mbtn" onclick="applyCombo('selfie_rooftop')">🌆 Selfie rooftop</button>
+        <button class="mbtn" onclick="applyCombo('nsfw_selfie_mirror_lingerie')">🪞 Selfie lingerie</button>
+        <button class="mbtn" onclick="applyCombo('nsfw_selfie_bathroom')">💦 Selfie bath</button>
+        <button class="mbtn" onclick="applyCombo('nsfw_selfie_gym_lycra')">🏋️ Selfie lycra</button>
+        <button class="mbtn" onclick="applyCombo('nsfw_selfie_boudoir')">🌙 Selfie boudoir</button>
+        <button class="mbtn" onclick="applyCombo('nsfw_selfie_pov')">🔥 Selfie POV</button>
       </div>
     </div>
 
@@ -2881,6 +2896,85 @@ const COMBOS = {
     echips: ['photoreal','studio','lighting','dramatic'],
     achip:  'fullbody_a', pchip: 'standing_split', cchips: ['closeup_legs','closeup_hips'],
     ochip:  'dance_leotard', hchip: 'tied',
+  },
+
+  // ── Selfies SFW ──
+  selfie_mirror_gym: {
+    echips: ['photoreal','gym','sport','lighting','mirror'],
+    achip:  'reflection', pchip: 'wallon', cchips: ['closeup_waist'],
+    ochip:  'sport_bra_set', hchip: 'tied',
+  },
+  selfie_bathroom_casual: {
+    echips: ['photoreal','bathroom','lighting','candid'],
+    achip:  'reflection', pchip: 'hand_hair', cchips: [],
+    ochip:  'crop', hchip: 'long',
+  },
+  selfie_hotel_glam: {
+    echips: ['photoreal','hotel','mirror','glamour','lighting'],
+    achip:  'reflection', pchip: 'tiptoe', cchips: [],
+    ochip:  'dress_midi', hchip: 'long',
+  },
+  selfie_car_vibe: {
+    echips: ['photoreal','car','lighting','casual','sunset'],
+    achip:  'pov_close', pchip: 'leanback', cchips: [],
+    ochip:  'crop', hchip: 'long',
+  },
+  selfie_beach_summer: {
+    echips: ['photoreal','beach','sunset','wet','candid'],
+    achip:  'high_angle', pchip: 'wallon', cchips: [],
+    ochip:  'bikini', hchip: 'wet_hair',
+  },
+  selfie_night_out: {
+    echips: ['photoreal','night','neon','urban','glamour'],
+    achip:  'pov_close', pchip: 'hand_hair', cchips: [],
+    ochip:  'dress', hchip: 'long',
+  },
+  selfie_morning_bed: {
+    echips: ['photoreal','hotel','boudoir','morning_light'],
+    achip:  'pov_close', pchip: 'leanback', cchips: ['closeup_face'],
+    ochip:  'hoodie_crop', hchip: 'long',
+  },
+  selfie_ootd_street: {
+    echips: ['photoreal','urban','casual','candid','film'],
+    achip:  'high_angle', pchip: 'tiptoe', cchips: [],
+    ochip:  'miniskirt', hchip: 'long',
+  },
+  selfie_dressing_room: {
+    echips: ['photoreal','dressing_room','mirror','glamour','lighting'],
+    achip:  'reflection', pchip: 'tiptoe', cchips: [],
+    ochip:  'dress', hchip: 'long',
+  },
+  selfie_rooftop: {
+    echips: ['photoreal','rooftop','sunset','urban','golden_hour'],
+    achip:  'high_angle', pchip: 'wallon', cchips: [],
+    ochip:  'miniskirt', hchip: 'long',
+  },
+
+  // ── Selfies NSFW ──
+  nsfw_selfie_mirror_lingerie: {
+    echips: ['photoreal','hotel','mirror','boudoir','lighting'],
+    achip:  'reflection', pchip: 'tiptoe', cchips: ['closeup_chest','closeup_hips'],
+    ochip:  'lingerie', hchip: 'long',
+  },
+  nsfw_selfie_bathroom: {
+    echips: ['photoreal','bathroom','wet','boudoir','mirror'],
+    achip:  'reflection', pchip: 'wallon', cchips: ['closeup_chest'],
+    ochip:  'sheer', hchip: 'wet_hair',
+  },
+  nsfw_selfie_gym_lycra: {
+    echips: ['photoreal','gym','sport','lighting','mirror'],
+    achip:  'reflection', pchip: 'wallon', cchips: ['closeup_waist','closeup_hips'],
+    ochip:  'short_lycra', hchip: 'tied',
+  },
+  nsfw_selfie_boudoir: {
+    echips: ['photoreal','hotel','boudoir','lowkey','mirror'],
+    achip:  'reflection', pchip: 'arch', cchips: ['closeup_chest','closeup_hips'],
+    ochip:  'bodysuit', hchip: 'long',
+  },
+  nsfw_selfie_pov: {
+    echips: ['photoreal','hotel','boudoir','lighting'],
+    achip:  'pov_close', pchip: 'leanback', cchips: ['closeup_face','closeup_chest'],
+    ochip:  'lingerie', hchip: 'long',
   },
 };
 
