@@ -1505,6 +1505,11 @@ function sanitizeGPT(text) {
     .replace(/\bclose.?up\s+on\s+(butt|buttocks|hips|thighs|ass)\b/gi, 'body close-up')
     .replace(/\b(rear|low)\s+angle\s+(behind|rear)\b/gi, 'low angle shot')
     .replace(/\bhips?\s+raised\b/gi, 'arched pose')
+    .replace(/\bvoluptuous\b/gi, 'curvaceous')
+    .replace(/\blarge\s+bust\b/gi, 'full figure')
+    .replace(/\bbig\s+bust\b/gi, 'full figure')
+    .replace(/\blarge\s+breasts?\b/gi, 'full figure')
+    .replace(/\bbig\s+hips\b/gi, 'wide hips')
     .replace(/\bboudoir\b/gi, 'intimate editorial')
     .replace(/\bseductive\b/gi, 'confident')
     .replace(/\bsensual\b/gi, 'elegant')
@@ -1569,9 +1574,10 @@ function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
   const safeChips = chips
     .filter(c => !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual'))
     .map(c => sanitizeGPT(c));
+  const safeBody = bodyArr.map(b => sanitizeGPT(b));
   const parts = [
     'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
-    safeAngle, loiraPrefix, '23 years old woman', hair, ...bodyArr, safeDesc, safeOutfit,
+    safeAngle, loiraPrefix, '23 years old woman', hair, ...safeBody, safeDesc, safeOutfit,
     ...safeChips,
     'sharp focus, high resolution, natural skin, tasteful editorial style',
     'tasteful artistic editorial, no explicit nudity, no text, no watermark, 9:16 vertical'
