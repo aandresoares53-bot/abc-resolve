@@ -3135,6 +3135,17 @@ renderPresets();
 // === WIZARD ===
 const WZ = { step: 1, total: 6, answers: {}, charFill: '' };
 
+// Delegated click handler — avoids double-quote issues in innerHTML onclick
+document.getElementById('wz-choices').addEventListener('click', function(e) {
+  const card = e.target.closest('[data-ci]');
+  if (!card) return;
+  const data = this._wzData;
+  if (!data) return;
+  const d = data[+card.dataset.ci];
+  if (!d) return;
+  wzSelect(d.step, d.lbl, d.fill, d.key, d.type);
+});
+
 const WZ_STEPS = [
   { id:1, q:'Qual personagem você quer usar?', type:'character' },
   { id:2, q:'Qual a roupa?', type:'outfit' },
@@ -3255,15 +3266,24 @@ function wzRender() {
   log.innerHTML = html;
   log.scrollTop = log.scrollHeight;
   const ch = WZ_CHOICES[cur.type] || [];
+  // Store choices on the container and use delegated click to avoid
+  // double-quote conflicts in onclick HTML attributes.
+  choices._wzData = ch.map((c, i) => ({
+    idx: i,
+    lbl: c.lbl,
+    fill: c.fill !== undefined ? c.fill : null,
+    key:  c.key  !== undefined ? c.key  : null,
+    type: cur.type,
+    step: WZ.step
+  }));
   let chtml = '';
   if (cur.type === 'character' && WZ._customChar) {
     chtml = '<div style="width:100%;grid-column:1/-1"><textarea id="char-custom-input" class="desc-textarea" rows="3" style="min-height:70px" placeholder="Descreva a personagem..."></textarea><button class="btn-generate" style="margin-top:8px;padding:10px" onclick="wzConfirmCustom()">Confirmar →</button></div>';
   } else {
-    for (const c of ch) {
-      const skip = c.key === null;
-      const fill = c.fill !== undefined ? c.fill : null;
-      const key  = c.key  !== undefined ? c.key  : null;
-      chtml += '<div class="wz-choice' + (skip?' skip':'') + '" onclick="wzSelect(' + WZ.step + ',' + JSON.stringify(c.lbl) + ',' + JSON.stringify(fill) + ',' + JSON.stringify(key) + ',' + JSON.stringify(cur.type) + ')">';
+    for (let i = 0; i < ch.length; i++) {
+      const c    = ch[i];
+      const skip = c.key === null && c.fill === undefined;
+      chtml += '<div class="wz-choice' + (skip?' skip':'') + '" data-ci="' + i + '">';
       chtml += '<span class="wico">' + c.ico + '</span><span>' + c.lbl + '</span></div>';
     }
   }
