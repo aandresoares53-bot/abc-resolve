@@ -335,7 +335,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
 
     <div class="suggest-row">
       <span class="enhance-label">Sugestão rápida →</span>
-      <div class="sqchip" data-fill="loira de 19 anos, cabelo longo liso, olhos azuis, pele bronzeada">👱 Loira jovem</div>
+      <div class="sqchip" data-fill="loira de 23 anos, cabelo longo liso, olhos azuis, pele bronzeada">👱 Loira jovem</div>
       <div class="sqchip" data-fill="morena de 25 anos, cabelo escuro ondulado, olhos castanhos, lábios carnudos">🟤 Morena</div>
       <div class="sqchip" data-fill="ruiva de 22 anos, cabelo ruivo cacheado, olhos verdes, pele clara com sardas">🔴 Ruiva</div>
       <div class="sqchip" data-fill="asiática de 20 anos, cabelo preto liso, olhos amendoados, pele porcelana">🌸 Asiática</div>
@@ -344,7 +344,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
     </div>
 
     <textarea id="desc-input" class="desc-textarea"
-      placeholder="Ex: loira de 19 anos na beira da piscina, cabelo longo molhado, olhos claros, corpo bronzeado..."
+      placeholder="Ex: loira de 23 anos na beira da piscina, cabelo longo molhado, olhos claros, corpo bronzeado..."
       rows="4" oninput="updateCharCount();updateLivePreview()"></textarea>
     <div class="char-counter" id="char-counter">0 caracteres</div>
 
@@ -436,8 +436,12 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
     </div>
 
     <!-- Roupa -->
-    <div class="enhance-row">
-      <span class="enhance-label">Roupa →</span>
+    <div class="enhance-row" style="margin-top:14px">
+      <span class="combo-label" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        <span>👗 Roupa</span>
+        <button class="section-toggle" onclick="toggleSection('outfit-body','outfit-arrow')"><span id="outfit-arrow">▸</span> expandir</button>
+      </span>
+      <div id="outfit-body" class="collapsible-body collapsed" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
       <div class="ochip" data-outfit="bikini">👙 Biquíni</div>
       <div class="ochip" data-outfit="lingerie">🩱 Lingerie</div>
       <div class="ochip" data-outfit="dress">👗 Vestido</div>
@@ -475,11 +479,16 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="ochip" data-outfit="streamer_gamer_full">🎮 Look streamer</div>
       <div class="ochip" data-outfit="macacão_colado">👗 Macacão fashion</div>
       <div class="ochip" data-outfit="gym_set_colored">🌈 Conjunto gym</div>
+      </div><!-- /outfit-body -->
     </div>
 
     <!-- Poses e posições -->
-    <div class="enhance-row" id="pose-row">
-      <span class="enhance-label">Pose / Posição → <span class="section-badge" id="badge-pose"></span></span>
+    <div class="enhance-row" style="margin-top:14px" id="pose-row">
+      <span class="combo-label" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        <span>🧘 Pose / Posição <span class="section-badge" id="badge-pose"></span></span>
+        <button class="section-toggle" onclick="toggleSection('pose-body','pose-arrow')"><span id="pose-arrow">▸</span> expandir</button>
+      </span>
+      <div id="pose-body" class="collapsible-body collapsed" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
       <span class="enhance-label" style="width:100%;margin-top:4px;opacity:.6">🧍 Em pé →</span>
       <div class="pchip" data-pose="wallon">🧱 Apoiada na parede</div>
       <div class="pchip" data-pose="arch">🌉 Arqueada</div>
@@ -531,11 +540,16 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="pchip" data-pose="proneup">🍑 Deitada de bruços</div>
       <div class="pchip" data-pose="crawling">🐾 Rastejando</div>
       <div class="pchip" data-pose="floorarched">🌊 Arqueada no chão</div>
+      </div><!-- /pose-body -->
     </div>
 
     <!-- Ângulo da câmera -->
-    <div class="enhance-row" id="angle-row">
-      <span class="enhance-label">Ângulo da câmera → <span class="section-badge" id="badge-angle"></span></span>
+    <div class="enhance-row" style="margin-top:14px" id="angle-row">
+      <span class="combo-label" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        <span>📸 Ângulo / Close-up <span class="section-badge" id="badge-angle"></span></span>
+        <button class="section-toggle" onclick="toggleSection('angle-body','angle-arrow')"><span id="angle-arrow">▸</span> expandir</button>
+      </span>
+      <div id="angle-body" class="collapsible-body collapsed" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
       <span class="enhance-label" style="width:100%;margin-top:4px;opacity:.6">📸 Enquadramento →</span>
       <div class="achip" data-angle="closeup_face">🎯 Close rosto</div>
       <div class="achip" data-angle="bust">🪞 Busto</div>
@@ -581,11 +595,16 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="cchip" data-angle="closeup_thighs">🌸 Coxas</div>
       <div class="cchip" data-angle="closeup_spine">🔙 Coluna</div>
       <div class="cchip" data-angle="closeup_shoulder">💆 Ombro</div>
+      </div><!-- /angle-body -->
     </div>
 
     <!-- Cabelo -->
-    <div class="enhance-row">
-      <span class="enhance-label">Cabelo →</span>
+    <div class="enhance-row" style="margin-top:14px">
+      <span class="combo-label" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        <span>💇 Cabelo</span>
+        <button class="section-toggle" onclick="toggleSection('hair-body','hair-arrow')"><span id="hair-arrow">▸</span> expandir</button>
+      </span>
+      <div id="hair-body" class="collapsible-body collapsed" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
       <div class="hchip" data-hair="blonde">👱 Loiro</div>
       <div class="hchip" data-hair="brunette">🟤 Castanho</div>
       <div class="hchip" data-hair="black">🖤 Preto</div>
@@ -605,11 +624,16 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="hchip" data-hair="half_up">🌸 Meio preso</div>
       <div class="hchip" data-hair="ponytail_high">🏃 Rabo alto</div>
       <div class="hchip" data-hair="windswept">💨 Bagunçado/vento</div>
+      </div><!-- /hair-body -->
     </div>
 
     <!-- Corpo / Etnia -->
-    <div class="enhance-row">
-      <span class="enhance-label">Corpo / Etnia →</span>
+    <div class="enhance-row" style="margin-top:14px">
+      <span class="combo-label" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        <span>🌍 Corpo / Etnia</span>
+        <button class="section-toggle" onclick="toggleSection('body-body','body-arrow')"><span id="body-arrow">▸</span> expandir</button>
+      </span>
+      <div id="body-body" class="collapsible-body collapsed" style="width:100%;display:flex;flex-wrap:wrap;gap:7px">
       <div class="bchip" data-body="slim">🪶 Magra</div>
       <div class="bchip" data-body="curvy">🍑 Curvilínea</div>
       <div class="bchip" data-body="athletic">💪 Atlética</div>
@@ -632,6 +656,7 @@ kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padd
       <div class="bchip" data-body="tattoos">🎨 Tatuagens</div>
       <div class="bchip" data-body="green_eyes">💚 Olhos verdes</div>
       <div class="bchip" data-body="blue_eyes">💙 Olhos azuis</div>
+      </div><!-- /body-body -->
     </div>
 
     <!-- Estilo / Ambiente (collapsible) -->
@@ -1389,7 +1414,7 @@ function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
     : 'Sony A7R V, 85mm f/1.4 prime lens, RAW file, ISO 200, natural grain, real skin pores and texture, unretouched, Lightroom color grade only';
 
   const parts = [
-    angle, loiraPrefix, '21 years old woman', hair, ...bodyArr, enDesc, outfit,
+    angle, loiraPrefix, '23 years old woman', hair, ...bodyArr, enDesc, outfit,
     ...chips,
     realismoExtra,
     'visible skin pores, natural skin texture, real skin imperfections, fine lines, subsurface scattering, natural skin tone variation',
@@ -1489,7 +1514,7 @@ function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
   );
   const parts = [
     'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
-    safeAngle, loiraPrefix, '21 years old woman', hair, ...bodyArr, safeDesc, safeOutfit,
+    safeAngle, loiraPrefix, '23 years old woman', hair, ...bodyArr, safeDesc, safeOutfit,
     ...safeChips,
     'sharp focus, high resolution, natural skin, tasteful editorial style',
     'tasteful artistic editorial, no explicit nudity, no text, no watermark, 9:16 vertical'
@@ -3005,6 +3030,24 @@ function applyCombo(key) {
   document.querySelectorAll('.hchip').forEach(el => {
     el.classList.toggle('on', el.dataset.hair === c.hchip);
   });
+  // auto-expand sections that received selections
+  const expand = (bodyId, arrowId) => {
+    const b = document.getElementById(bodyId);
+    const a = document.getElementById(arrowId);
+    if (b && b.classList.contains('collapsed')) {
+      b.classList.remove('collapsed');
+      if (a) a.textContent = '▾';
+      // update toggle button text
+      const btn = b.previousElementSibling?.querySelector('.section-toggle');
+      if (btn) btn.lastChild.textContent = ' recolher';
+    }
+  };
+  if (c.ochip)  expand('outfit-body','outfit-arrow');
+  if (c.pchip || c.achip || (c.cchips && c.cchips.length)) {
+    expand('pose-body','pose-arrow');
+    expand('angle-body','angle-arrow');
+  }
+  if (c.hchip)  expand('hair-body','hair-arrow');
   showToast('Look aplicado ✓');
   updateLivePreview(); updateBadges();
 }
