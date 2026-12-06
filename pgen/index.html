@@ -547,6 +547,13 @@ body{padding-bottom:72px}
       <div class="ochip" data-outfit="gym_set_colored">🌈 Conjunto gym</div>
       <div class="ochip" data-outfit="sheer">🌸 Sheer/transparente</div>
       <div class="ochip" data-outfit="hoodie_crop">🧸 Hoodie cropped</div>
+      <div class="ochip" data-outfit="microbikini">👙 Microbiquíni</div>
+      <div class="ochip" data-outfit="monokini">🩱 Monokini</div>
+      <div class="ochip" data-outfit="teddy">🌸 Teddy lingerie</div>
+      <div class="ochip" data-outfit="bustier">🖤 Bustier</div>
+      <div class="ochip" data-outfit="bodystocking">🕸️ Bodystocking</div>
+      <div class="ochip" data-outfit="silk_robe">🩻 Robe de seda</div>
+      <div class="ochip" data-outfit="trenchcoat_open">🧥 Trench coat aberto</div>
       <!-- pose chips -->
       <div class="pchip" data-pose="wallon">🧱 Apoiada na parede</div>
       <div class="pchip" data-pose="arch">🌉 Arqueada</div>
@@ -907,6 +914,12 @@ const OUTFIT_MAP = {
   streamer_gamer_full: { mj: 'wearing a fitted crop hoodie and biker shorts, neon RGB lighting, gaming setup background, headset around neck, streamer aesthetic', gpt: 'wearing a cozy crop hoodie and shorts in a gaming setup, lifestyle editorial' },
   macacão_colado:{ mj: 'wearing a skin-tight fitted overall jumpsuit (macacão), stretchy fabric, contour-hugging silhouette, modern streetwear', gpt: 'wearing a fitted overall jumpsuit, contemporary fashion editorial' },
   gym_set_colored: { mj: 'wearing a bright colored matching gym set, high-waist leggings and sports bra, vibrant activewear', gpt: 'wearing a colorful matching gym set, fitness fashion editorial' },
+  teddy:          { mj: 'wearing a teddy lingerie, one-piece lace bodysuit lingerie, sheer panels, snap closure', gpt: 'wearing a one-piece satin bodysuit, luxury fashion editorial' },
+  bustier:        { mj: 'wearing a boned lace bustier top with matching panties, structured lingerie, push-up boning', gpt: 'wearing a structured lace bustier top, corset fashion editorial' },
+  bodystocking:   { mj: 'wearing a full-body fishnet bodystocking, sheer all-over mesh, barely visible under skin', gpt: 'wearing a sheer full-body mesh bodysuit, avant-garde editorial' },
+  silk_robe:      { mj: 'wearing an open silk robe loosely draped, nothing underneath, satin fabric pooling at sides', gpt: 'wearing an elegant open silk robe, luxury fashion editorial' },
+  monokini:       { mj: 'wearing a monokini one-piece swimsuit with strategic cutouts, high-cut legs, barely-there sides', gpt: 'wearing a cutout monokini swimsuit, resort fashion editorial' },
+  trenchcoat_open:{ mj: 'wearing only an open trench coat, nothing underneath, bare legs, classic femme fatale look', gpt: 'wearing an open trench coat over a minimal outfit, fashion editorial' },
 };
 
 const HAIR_MAP = {
@@ -3192,16 +3205,32 @@ const WZ_CHOICES = {
     { ico:'✍️', lbl:'Personalizar', fill:'custom' },
   ],
   outfit: [
+    { ico:'🩱', lbl:'Lingerie clássica', key:'lingerie' },
+    { ico:'🩲', lbl:'Sutiã + calcinha', key:'bra_panty' },
+    { ico:'🩲', lbl:'Thong + sutiã', key:'thong_bra' },
+    { ico:'🌸', lbl:'Teddy lingerie', key:'teddy' },
+    { ico:'🖤', lbl:'Bustier', key:'bustier' },
+    { ico:'🕸️', lbl:'Bodystocking', key:'bodystocking' },
+    { ico:'🧦', lbl:'Cinta-liga', key:'stockings' },
+    { ico:'🌸', lbl:'Babydoll', key:'babydoll' },
+    { ico:'💜', lbl:'Body sheer', key:'sheer' },
+    { ico:'🩻', lbl:'Robe de seda', key:'silk_robe' },
     { ico:'👙', lbl:'Biquíni', key:'bikini' },
-    { ico:'🩱', lbl:'Lingerie', key:'lingerie' },
+    { ico:'👙', lbl:'Microbiquíni', key:'microbikini' },
+    { ico:'🩱', lbl:'Monokini', key:'monokini' },
+    { ico:'💦', lbl:'Camiseta molhada', key:'wetshirt' },
     { ico:'👗', lbl:'Vestido', key:'dress' },
+    { ico:'👗', lbl:'Vestido longo', key:'longdress' },
     { ico:'🩴', lbl:'Mini saia', key:'miniskirt' },
+    { ico:'💃', lbl:'Kimono aberto', key:'kimono' },
+    { ico:'🧥', lbl:'Trench coat (aberto)', key:'trenchcoat_open' },
     { ico:'💪', lbl:'Top + Shorts', key:'sport_bra_set' },
     { ico:'🏃', lbl:'Lycra', key:'short_lycra' },
     { ico:'💜', lbl:'Body', key:'bodysuit' },
+    { ico:'🖤', lbl:'Latex/vinil', key:'latex' },
     { ico:'🖤', lbl:'Couro', key:'leather' },
     { ico:'👑', lbl:'Gala', key:'gown' },
-    { ico:'🧘', lbl:'Legging', key:'yoga' },
+    { ico:'🧸', lbl:'Hoodie cropped', key:'hoodie_crop' },
     { ico:'🌿', lbl:'Nua (MJ)', key:'nude' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
