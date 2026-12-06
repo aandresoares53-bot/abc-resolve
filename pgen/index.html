@@ -612,6 +612,7 @@ body{padding-bottom:72px}
       <div class="pchip" data-pose="proneup">🍑 Deitada de bruços</div>
       <div class="pchip" data-pose="crawling">🐾 Rastejando</div>
       <div class="pchip" data-pose="floorarched">🌊 Arqueada no chão</div>
+      <div class="pchip" data-pose="leaning_on">🫳 Apoiada sobre algo</div>
       <div class="pchip" data-pose="sitting_legs_open">🦵 Sentada pernas abertas</div>
       <div class="pchip" data-pose="lying_legs_open">🦵 Deitada pernas abertas</div>
       <div class="pchip" data-pose="looking_back">🔄 Olhando atrás</div>
@@ -1192,6 +1193,7 @@ const ANGLE_MAP = {
   leaning_forward:  'leaning forward toward camera, arms resting on thighs or surface, face close to lens, low intimate angle',
   legs_hanging:     'seated on high surface, legs dangling freely, feet swinging, side or front eye-level shot',
   // new pose keys
+  leaning_on:        'leaning forward with both arms resting on a surface (table, counter, chair back, railing), weight shifted forward, body slightly bent, intimate close angle',
   sitting_legs_open: 'seated with legs spread open, knees apart, direct confrontational pose, seated on floor or surface',
   lying_legs_open:   'lying on back with legs open and spread apart, reclined supine pose, direct intimate framing',
   looking_back:     'looking back over shoulder, body turned away, face glancing at camera, coy rear-facing angle',
@@ -3260,6 +3262,7 @@ const WZ_CHOICES = {
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   pose: [
+    { ico:'🫳', lbl:'Apoiada sobre algo', key:'leaning_on' },
     { ico:'🧱', lbl:'Na parede', key:'wallon' },
     { ico:'👠', lbl:'Ponta dos pés', key:'tiptoe' },
     { ico:'💃', lbl:'Dançando', key:'dancing' },
