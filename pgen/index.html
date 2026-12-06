@@ -592,6 +592,12 @@ body{padding-bottom:72px}
       <div class="pchip" data-pose="proneup">🍑 Deitada de bruços</div>
       <div class="pchip" data-pose="crawling">🐾 Rastejando</div>
       <div class="pchip" data-pose="floorarched">🌊 Arqueada no chão</div>
+      <div class="pchip" data-pose="looking_back">🔄 Olhando atrás</div>
+      <div class="pchip" data-pose="hugging_knees">🤗 Abraçando joelhos</div>
+      <div class="pchip" data-pose="adjusting_outfit">👙 Ajustando roupa</div>
+      <div class="pchip" data-pose="hair_toss">🌊 Cabelo ao vento</div>
+      <div class="pchip" data-pose="window_pose">🪟 Na janela</div>
+      <div class="pchip" data-pose="on_bed">🛏️ Na cama</div>
       <!-- angle chips -->
       <div class="achip" data-angle="closeup_face">🎯 Close rosto</div>
       <div class="achip" data-angle="bust">🪞 Busto</div>
@@ -619,6 +625,9 @@ body{padding-bottom:72px}
       <div class="achip" data-angle="hip_level">🎯 Altura do quadril</div>
       <div class="achip" data-angle="birds_eye_tight">🦅 Aéreo crop</div>
       <div class="achip" data-angle="peekaboo">👀 Peekaboo</div>
+      <div class="achip" data-angle="three_quarter">🎬 3/4 frontal</div>
+      <div class="achip" data-angle="handheld">🤳 Câmera na mão</div>
+      <div class="achip" data-angle="closeup_detail">👁️ Close detalhe</div>
       <!-- closeup chips -->
       <div class="cchip" data-angle="closeup_eyes">👁️ Olhos</div>
       <div class="cchip" data-angle="closeup_lips">👄 Lábios</div>
@@ -1142,6 +1151,17 @@ const ANGLE_MAP = {
   stretching:       'arms raised above head in a full-body stretch, body fully elongated, standing front-facing',
   leaning_forward:  'leaning forward toward camera, arms resting on thighs or surface, face close to lens, low intimate angle',
   legs_hanging:     'seated on high surface, legs dangling freely, feet swinging, side or front eye-level shot',
+  // new pose keys
+  looking_back:     'looking back over shoulder, body turned away, face glancing at camera, coy rear-facing angle',
+  hugging_knees:    'seated on floor hugging knees to chest, compact cozy pose, arms wrapped around legs',
+  adjusting_outfit: 'hands adjusting clothing or strap, candid natural movement, slightly flirtatious gesture',
+  hair_toss:        'tossing or flipping hair, motion blur on hair, dynamic movement, candid energy',
+  window_pose:      'posed at or leaning against a window, natural side light streaming in, contemplative mood',
+  on_bed:           'posed on bed, lying or sitting, rumpled sheets, intimate bedroom setting',
+  // new angle keys
+  three_quarter:    'three-quarter view angle, body turned 45 degrees toward camera, flattering diagonal framing',
+  handheld:         'handheld camera feel, slightly organic frame, natural candid aesthetic, editorial rawness',
+  closeup_detail:   'extreme close-up on a specific body detail, macro framing, shallow depth of field, sensory focus',
 };
 
 // --- chip event listeners ---
@@ -3192,6 +3212,17 @@ const WZ_CHOICES = {
     { ico:'😴', lbl:'Deitada', key:'lyingback' },
     { ico:'🌙', lbl:'De lado', key:'lyingside' },
     { ico:'🐆', lbl:'De quatro', key:'handsknees' },
+    { ico:'🌉', lbl:'Arqueada', key:'arch' },
+    { ico:'🧱', lbl:'Mãos na parede', key:'hands_wall' },
+    { ico:'💁', lbl:'Quadril solto', key:'hip_pop' },
+    { ico:'🩰', lbl:'Split em pé', key:'standing_split' },
+    { ico:'🔄', lbl:'Olhando atrás', key:'looking_back' },
+    { ico:'🤗', lbl:'Abraçando joelhos', key:'hugging_knees' },
+    { ico:'👙', lbl:'Ajustando roupa', key:'adjusting_outfit' },
+    { ico:'🌊', lbl:'Cabelo ao vento', key:'hair_toss' },
+    { ico:'🛁', lbl:'Na banheira', key:'bathtub' },
+    { ico:'🪟', lbl:'Na janela', key:'window_pose' },
+    { ico:'🛏️', lbl:'Na cama', key:'on_bed' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   angle: [
@@ -3204,6 +3235,13 @@ const WZ_CHOICES = {
     { ico:'🔼', lbl:'Ângulo alto', key:'high_angle' },
     { ico:'🪞', lbl:'Espelho', key:'reflection' },
     { ico:'🛸', lbl:'Aéreo', key:'overhead' },
+    { ico:'🎬', lbl:'Lateral / perfil', key:'side_profile' },
+    { ico:'🔭', lbl:'3/4 frontal', key:'three_quarter' },
+    { ico:'🌀', lbl:'Dutch angle', key:'dutch_angle' },
+    { ico:'🤳', lbl:'Câmera na mão', key:'handheld' },
+    { ico:'🔭', lbl:'Teleobjetiva', key:'telephoto' },
+    { ico:'🌐', lbl:'Grande angular', key:'wide_angle' },
+    { ico:'👁️', lbl:'Close detalhe', key:'closeup_detail' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   hair: [
