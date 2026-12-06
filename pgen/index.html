@@ -504,6 +504,19 @@ body{padding-bottom:72px}
       <div class="echip" data-key="gym">🏋️ Academia</div>
       <div class="echip" data-key="bathroom">🚿 Banheiro</div>
       <div class="echip" data-key="dressing_room">🪞 Provador</div>
+      <div class="echip" data-key="sofa">🛋️ Sofá/sala</div>
+      <div class="echip" data-key="living_room">🏠 Sala de estar</div>
+      <div class="echip" data-key="fireplace">🔥 Lareira</div>
+      <div class="echip" data-key="closet_room">👗 Closet/camarim</div>
+      <div class="echip" data-key="office">🏢 Escritório</div>
+      <div class="echip" data-key="kitchen">🍳 Cozinha</div>
+      <div class="echip" data-key="pool_indoor">🏊 Piscina coberta</div>
+      <div class="echip" data-key="rooftop_day">🌅 Rooftop dia</div>
+      <div class="echip" data-key="bar">🍸 Bar/boate</div>
+      <div class="echip" data-key="yacht">🚢 Iate</div>
+      <div class="echip" data-key="forest">🌲 Floresta</div>
+      <div class="echip" data-key="snow">❄️ Neve/inverno</div>
+      <div class="echip" data-key="desert">🏜️ Deserto</div>
       <div class="echip" data-key="casual">👕 Casual</div>
       <div class="echip" data-key="candid">📸 Candid</div>
       <div class="echip" data-key="film">🎞️ Film</div>
@@ -1039,6 +1052,18 @@ const ENHANCE_MAP = {
   sauna:     'steamy wooden sauna interior, birch wood walls, warm amber glow, misty hot steam atmosphere',
   greenhouse: 'tropical greenhouse or botanical garden interior, exotic plants, glass roof, lush green humidity',
   art_studio: 'artist studio or atelier, canvases and paint, creative chaos, natural north-facing skylight, bohemian vibe',
+  sofa:       'luxurious velvet sofa or couch, plush cushions, warm living room ambient light, intimate home interior',
+  closet_room:'walk-in closet or dressing room, full-length mirrors, hanging clothes rails, vanity lights, glamorous prep space',
+  pool_indoor:'indoor heated pool, turquoise water reflections on ceiling, tropical plants, resort spa atmosphere',
+  office:     'modern corporate office, floor-to-ceiling glass, city view, executive desk, professional ambient lighting',
+  stairs:     'wide marble staircase, grand foyer, dramatic overhead chandelier, luxury mansion interior, editorial framing',
+  fireplace:  'cozy fireplace setting, warm orange flickering glow, rustic living room, plush rug, intimate winter mood',
+  rooftop_day:'rooftop terrace during day, open sky, city skyline backdrop, golden sunlight, urban lifestyle setting',
+  bar:        'upscale cocktail bar interior, moody low lighting, neon signs, leather stools, urban nightlife atmosphere',
+  yacht:      'luxury private yacht deck, ocean horizon, white sunlight, nautical elegance, premium lifestyle',
+  forest:     'dense magical forest, dappled sunlight through canopy, mossy ground, fairy tale natural setting',
+  desert:     'vast open desert landscape, golden dunes, harsh midday sun, dramatic sky, editorial adventure',
+  snow:       'snowy winter landscape or cozy ski chalet, soft white surroundings, cold crisp air, cozy winter vibes',
   golden_hour: 'warm golden hour natural sunlight, low sun angle, warm orange-gold tones, lens flare, backlit glow',
   overcast:    'soft overcast diffused daylight, even shadowless lighting, cool muted tones, studio-like outdoor light',
   backlighting:'dramatic backlit shot, strong light source behind subject, rim lighting halo, silhouette edges',
@@ -3285,23 +3310,36 @@ const WZ_CHOICES = {
   ],
   scenario: [
     { ico:'🛏️', lbl:'Quarto', key:'luxury' },
+    { ico:'🛋️', lbl:'Sala / sofá', key:'sofa' },
+    { ico:'🏠', lbl:'Sala de estar', key:'living_room' },
+    { ico:'🔥', lbl:'Lareira', key:'fireplace' },
     { ico:'🛎️', lbl:'Hotel', key:'hotel' },
+    { ico:'🌆', lbl:'Penthouse', key:'penthouse' },
+    { ico:'🚿', lbl:'Banheiro', key:'bathroom' },
+    { ico:'🛁', lbl:'Banheira', key:'boudoir' },
+    { ico:'🪞', lbl:'Closet / camarim', key:'closet_room' },
+    { ico:'🏢', lbl:'Escritório', key:'office' },
+    { ico:'🍳', lbl:'Cozinha', key:'kitchen' },
     { ico:'🏖️', lbl:'Praia', key:'beach' },
     { ico:'🏊', lbl:'Piscina', key:'pool' },
-    { ico:'🚿', lbl:'Banheiro', key:'bathroom' },
+    { ico:'🏊', lbl:'Piscina coberta', key:'pool_indoor' },
+    { ico:'🌆', lbl:'Rooftop (dia)', key:'rooftop_day' },
+    { ico:'🌆', lbl:'Rooftop (noite)', key:'rooftop' },
     { ico:'🏋️', lbl:'Academia', key:'gym' },
     { ico:'🚗', lbl:'Interior carro', key:'car' },
-    { ico:'🌆', lbl:'Rooftop', key:'rooftop' },
     { ico:'🌿', lbl:'Natureza', key:'nature' },
+    { ico:'🌲', lbl:'Floresta', key:'forest' },
     { ico:'🏙️', lbl:'Cidade/urbano', key:'urban' },
-    { ico:'🛁', lbl:'Banheira', key:'boudoir' },
-    { ico:'🪞', lbl:'Espelho', key:'mirror' },
     { ico:'🌃', lbl:'Noturno', key:'night' },
     { ico:'🌅', lbl:'Pôr do sol', key:'sunset' },
     { ico:'🌟', lbl:'Golden hour', key:'golden_hour' },
-    { ico:'⛵', lbl:'Barco/veleiro', key:'boat' },
+    { ico:'🍸', lbl:'Bar/boate', key:'bar' },
+    { ico:'🚢', lbl:'Iate/veleiro', key:'yacht' },
     { ico:'🌊', lbl:'Cachoeira', key:'waterfall' },
     { ico:'🧖', lbl:'Sauna', key:'sauna' },
+    { ico:'🪞', lbl:'Espelho', key:'mirror' },
+    { ico:'❄️', lbl:'Neve / inverno', key:'snow' },
+    { ico:'🏜️', lbl:'Deserto', key:'desert' },
     { ico:'🪪', lbl:'Provador', key:'dressing_room' },
     { ico:'✈️', lbl:'Aeroporto', key:'airport' },
     { ico:'⏭️', lbl:'Pular', key:null },
