@@ -592,6 +592,8 @@ body{padding-bottom:72px}
       <div class="pchip" data-pose="proneup">🍑 Deitada de bruços</div>
       <div class="pchip" data-pose="crawling">🐾 Rastejando</div>
       <div class="pchip" data-pose="floorarched">🌊 Arqueada no chão</div>
+      <div class="pchip" data-pose="sitting_legs_open">🦵 Sentada pernas abertas</div>
+      <div class="pchip" data-pose="lying_legs_open">🦵 Deitada pernas abertas</div>
       <div class="pchip" data-pose="looking_back">🔄 Olhando atrás</div>
       <div class="pchip" data-pose="hugging_knees">🤗 Abraçando joelhos</div>
       <div class="pchip" data-pose="adjusting_outfit">👙 Ajustando roupa</div>
@@ -1152,6 +1154,8 @@ const ANGLE_MAP = {
   leaning_forward:  'leaning forward toward camera, arms resting on thighs or surface, face close to lens, low intimate angle',
   legs_hanging:     'seated on high surface, legs dangling freely, feet swinging, side or front eye-level shot',
   // new pose keys
+  sitting_legs_open: 'seated with legs spread open, knees apart, direct confrontational pose, seated on floor or surface',
+  lying_legs_open:   'lying on back with legs open and spread apart, reclined supine pose, direct intimate framing',
   looking_back:     'looking back over shoulder, body turned away, face glancing at camera, coy rear-facing angle',
   hugging_knees:    'seated on floor hugging knees to chest, compact cozy pose, arms wrapped around legs',
   adjusting_outfit: 'hands adjusting clothing or strap, candid natural movement, slightly flirtatious gesture',
@@ -3153,7 +3157,7 @@ function renderPresets() {
 renderPresets();
 
 // === WIZARD ===
-const WZ = { step: 1, total: 6, answers: {}, charFill: '' };
+const WZ = { step: 1, total: 7, answers: {}, charFill: '' };
 
 // Delegated click handler — avoids double-quote issues in innerHTML onclick
 document.getElementById('wz-choices').addEventListener('click', function(e) {
@@ -3173,6 +3177,7 @@ const WZ_STEPS = [
   { id:4, q:'Qual o ângulo de câmera?', type:'angle' },
   { id:5, q:'Tipo de cabelo?', type:'hair' },
   { id:6, q:'Tipo de corpo / etnia?', type:'body' },
+  { id:7, q:'Qual o cenário / ambiente?', type:'scenario' },
 ];
 
 const WZ_CHOICES = {
@@ -3208,9 +3213,11 @@ const WZ_CHOICES = {
     { ico:'💇', lbl:'Mão no cabelo', key:'hand_hair' },
     { ico:'🛋️', lbl:'Reclinada', key:'leanback' },
     { ico:'🪑', lbl:'Sentada', key:'sitting' },
+    { ico:'🦵', lbl:'Sentada pernas abertas', key:'sitting_legs_open' },
     { ico:'🏋️', lbl:'Agachada', key:'squat' },
     { ico:'😴', lbl:'Deitada', key:'lyingback' },
     { ico:'🌙', lbl:'De lado', key:'lyingside' },
+    { ico:'🦵', lbl:'Deitada pernas abertas', key:'lying_legs_open' },
     { ico:'🐆', lbl:'De quatro', key:'handsknees' },
     { ico:'🌉', lbl:'Arqueada', key:'arch' },
     { ico:'🧱', lbl:'Mãos na parede', key:'hands_wall' },
@@ -3242,6 +3249,32 @@ const WZ_CHOICES = {
     { ico:'🔭', lbl:'Teleobjetiva', key:'telephoto' },
     { ico:'🌐', lbl:'Grande angular', key:'wide_angle' },
     { ico:'👁️', lbl:'Close detalhe', key:'closeup_detail' },
+    { ico:'🐛', lbl:'De baixo (worm)', key:'worms_eye' },
+    { ico:'🦅', lbl:'Aéreo crop', key:'birds_eye_tight' },
+    { ico:'🔍', lbl:'Extreme close', key:'extreme_closeup' },
+    { ico:'⏭️', lbl:'Pular', key:null },
+  ],
+  scenario: [
+    { ico:'🛏️', lbl:'Quarto', key:'luxury' },
+    { ico:'🛎️', lbl:'Hotel', key:'hotel' },
+    { ico:'🏖️', lbl:'Praia', key:'beach' },
+    { ico:'🏊', lbl:'Piscina', key:'pool' },
+    { ico:'🚿', lbl:'Banheiro', key:'bathroom' },
+    { ico:'🏋️', lbl:'Academia', key:'gym' },
+    { ico:'🚗', lbl:'Interior carro', key:'car' },
+    { ico:'🌆', lbl:'Rooftop', key:'rooftop' },
+    { ico:'🌿', lbl:'Natureza', key:'nature' },
+    { ico:'🏙️', lbl:'Cidade/urbano', key:'urban' },
+    { ico:'🛁', lbl:'Banheira', key:'boudoir' },
+    { ico:'🪞', lbl:'Espelho', key:'mirror' },
+    { ico:'🌃', lbl:'Noturno', key:'night' },
+    { ico:'🌅', lbl:'Pôr do sol', key:'sunset' },
+    { ico:'🌟', lbl:'Golden hour', key:'golden_hour' },
+    { ico:'⛵', lbl:'Barco/veleiro', key:'boat' },
+    { ico:'🌊', lbl:'Cachoeira', key:'waterfall' },
+    { ico:'🧖', lbl:'Sauna', key:'sauna' },
+    { ico:'🪪', lbl:'Provador', key:'dressing_room' },
+    { ico:'✈️', lbl:'Aeroporto', key:'airport' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   hair: [
@@ -3336,12 +3369,19 @@ function wzSelect(step, label, fill, key, type) {
     document.getElementById('desc-input').value = fill;
     if (typeof translateDesc === 'function') translateDesc(fill);
   } else if (key) {
-    const selClass = { outfit:'ochip', pose:'pchip', angle:'achip', hair:'hchip', body:'bchip' }[type];
-    if (selClass) {
-      document.querySelectorAll('.' + selClass + '.on').forEach(c => c.classList.remove('on'));
-      const attrMap = { outfit:'outfit', pose:'pose', angle:'angle', hair:'hair', body:'body' };
-      const target = document.querySelector('.' + selClass + '[data-' + attrMap[type] + '="' + key + '"]');
-      if (target) target.classList.add('on');
+    if (type === 'scenario') {
+      // toggle echip for scenario
+      document.querySelectorAll('.echip.on').forEach(c => { if (!['photoreal','lighting'].includes(c.dataset.key)) c.classList.remove('on'); });
+      const sc = document.querySelector('.echip[data-key="' + key + '"]');
+      if (sc) sc.classList.add('on');
+    } else {
+      const selClass = { outfit:'ochip', pose:'pchip', angle:'achip', hair:'hchip', body:'bchip' }[type];
+      if (selClass) {
+        document.querySelectorAll('.' + selClass + '.on').forEach(c => c.classList.remove('on'));
+        const attrMap = { outfit:'outfit', pose:'pose', angle:'angle', hair:'hair', body:'body' };
+        const target = document.querySelector('.' + selClass + '[data-' + attrMap[type] + '="' + key + '"]');
+        if (target) target.classList.add('on');
+      }
     }
   }
   WZ.step = step + 1;
