@@ -963,7 +963,7 @@ const BODY_MAP = {
   curvy:      'curvy hourglass figure',
   athletic:   'athletic toned body',
   petite:     'petite small frame',
-  voluptuous: 'voluptuous full figure, large bust and hips',
+  voluptuous: 'curvaceous full figure, feminine hourglass silhouette',
   light:      'fair light skin',
   tan:        'tanned bronzed skin',
   brown:      'light brown skin, morena',
@@ -1470,6 +1470,7 @@ function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
     : 'Sony A7R V, 85mm f/1.4 prime lens, RAW file, ISO 200, natural grain, real skin pores and texture, unretouched, Lightroom color grade only';
 
   const parts = [
+    'Professional fashion editorial photography',
     angle, loiraPrefix, '23 years old woman', hair, ...bodyArr, enDesc, outfit,
     ...chips,
     realismoExtra,
@@ -1565,9 +1566,9 @@ function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
   const safeAngle   = sanitizeGPT(angle || '');
   const safeDesc    = sanitizeGPT(enDesc || '');
   const loiraPrefix = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
-  const safeChips = chips.filter(c =>
-    !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual')
-  );
+  const safeChips = chips
+    .filter(c => !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual'))
+    .map(c => sanitizeGPT(c));
   const parts = [
     'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
     safeAngle, loiraPrefix, '23 years old woman', hair, ...bodyArr, safeDesc, safeOutfit,
