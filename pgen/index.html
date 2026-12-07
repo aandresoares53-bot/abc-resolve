@@ -644,6 +644,11 @@ body{padding-bottom:72px}
       <div class="pchip" data-pose="hair_toss">🌊 Cabelo ao vento</div>
       <div class="pchip" data-pose="window_pose">🪟 Na janela</div>
       <div class="pchip" data-pose="on_bed">🛏️ Na cama</div>
+      <div class="pchip" data-pose="handskneesbk">🐆 De quatro (costas)</div>
+      <div class="pchip" data-pose="hugging_pillow">🛏️ Abraçando travesseiro</div>
+      <div class="pchip" data-pose="standing_tiptoe_back">👠 Ponta do pé de costas</div>
+      <div class="pchip" data-pose="curtsy_dip">🧎 Reverência</div>
+      <div class="pchip" data-pose="seated_legs_hanging">🪑 Sentada beira alta</div>
       <!-- angle chips -->
       <div class="achip" data-angle="closeup_face">🎯 Close rosto</div>
       <div class="achip" data-angle="bust">🪞 Busto</div>
@@ -674,6 +679,22 @@ body{padding-bottom:72px}
       <div class="achip" data-angle="three_quarter">🎬 3/4 frontal</div>
       <div class="achip" data-angle="handheld">🤳 Câmera na mão</div>
       <div class="achip" data-angle="closeup_detail">👁️ Close detalhe</div>
+      <div class="achip" data-angle="shoulder">🦴 Plano ombro</div>
+      <div class="achip" data-angle="closeup_abs">💪 Close abdômen</div>
+      <div class="achip" data-angle="closeup_shoulder">🦴 Close ombro</div>
+      <div class="achip" data-angle="closeup_thighs">🦵 Close coxas</div>
+      <div class="achip" data-angle="closeup_legs">🦵 Close pernas</div>
+      <div class="achip" data-angle="closeup_back">🔙 Close costas</div>
+      <div class="achip" data-angle="closeup_waist">⌛ Close cintura</div>
+      <div class="achip" data-angle="closeup_hips">🍑 Close quadril</div>
+      <div class="achip" data-angle="closeup_lips">💋 Close lábios</div>
+      <div class="achip" data-angle="closeup_eyes">👁️ Close olhos</div>
+      <div class="achip" data-angle="closeup_neck">🦢 Close pescoço</div>
+      <div class="achip" data-angle="closeup_chest">💜 Close busto</div>
+      <div class="achip" data-angle="closeup_feet">👣 Close pés</div>
+      <div class="achip" data-angle="closeup_hands">🤲 Close mãos</div>
+      <div class="achip" data-angle="closeup_spine">🔙 Close coluna</div>
+      <div class="achip" data-angle="closeup_butt">🍑 Close glúteos</div>
       <!-- closeup chips -->
       <div class="cchip" data-angle="closeup_eyes">👁️ Olhos</div>
       <div class="cchip" data-angle="closeup_lips">👄 Lábios</div>
@@ -3336,19 +3357,28 @@ const WZ_CHOICES = {
     { ico:'🔙', lbl:'De costas', key:'backshot' },
     { ico:'💇', lbl:'Mão no cabelo', key:'hand_hair' },
     { ico:'🛋️', lbl:'Reclinada', key:'leanback' },
+    { ico:'💪', lbl:'Braços cruzados', key:'arms_crossed' },
     { ico:'🪑', lbl:'Sentada', key:'sitting' },
     { ico:'🦵', lbl:'Sentada pernas abertas', key:'sitting_legs_open' },
     { ico:'🧘', lbl:'Sentada cruzada', key:'crosslegs' },
     { ico:'🪜', lbl:'Sentada na escada', key:'sitting_stairs' },
     { ico:'🪑', lbl:'Sentada lateral', key:'seated_side' },
+    { ico:'🪑', lbl:'Sentada beira/mesa', key:'seated_legs_hanging' },
     { ico:'🏋️', lbl:'Agachada', key:'squat' },
     { ico:'🙇', lbl:'De joelhos', key:'kneeling' },
     { ico:'😴', lbl:'Deitada', key:'lyingback' },
     { ico:'🌙', lbl:'De lado', key:'lyingside' },
     { ico:'🦵', lbl:'Deitada pernas abertas', key:'lying_legs_open' },
     { ico:'😪', lbl:'Deitada de bruços', key:'lyingfront' },
+    { ico:'😪', lbl:'Deitada cotovelos', key:'proneup' },
+    { ico:'🌊', lbl:'Deitada estrela', key:'spread_eagle' },
+    { ico:'🤗', lbl:'Joelhos no peito', key:'knees_to_chest' },
+    { ico:'🛏️', lbl:'Abraçando travesseiro', key:'hugging_pillow' },
     { ico:'🐆', lbl:'De quatro', key:'handsknees' },
+    { ico:'🐆', lbl:'De quatro de costas', key:'handskneesbk' },
+    { ico:'🐆', lbl:'Rastejando', key:'crawling' },
     { ico:'🌉', lbl:'Arqueada', key:'arch' },
+    { ico:'🌉', lbl:'Arqueada no chão', key:'floorarched' },
     { ico:'🌉', lbl:'Bridge yoga', key:'bridge' },
     { ico:'🧱', lbl:'Mãos na parede', key:'hands_wall' },
     { ico:'💁', lbl:'Quadril solto', key:'hip_pop' },
@@ -3367,11 +3397,21 @@ const WZ_CHOICES = {
     { ico:'🚗', lbl:'No carro', key:'against_counter' },
     { ico:'🌀', lbl:'Encolhida', key:'fetal' },
     { ico:'💫', lbl:'No chão', key:'floor_sit' },
+    { ico:'💫', lbl:'Pernas estendidas chão', key:'floor_extended' },
+    { ico:'🙇', lbl:'Curvada frente', key:'bentover' },
+    { ico:'🙇', lbl:'Debruçada na mesa', key:'overtable' },
+    { ico:'🏃', lbl:'Quadril erguido (prone)', key:'prone_hips_up' },
+    { ico:'👠', lbl:'Ponta pé de costas', key:'standing_tiptoe_back' },
+    { ico:'💫', lbl:'Inclinada frente', key:'leaning_forward' },
+    { ico:'🧎', lbl:'Reverência elegante', key:'curtsy_dip' },
+    { ico:'🏇', lbl:'Sentada cavalgando', key:'straddling' },
+    { ico:'🔙', lbl:'Sentada reversa', key:'reverse_straddle' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   angle: [
     { ico:'🧍', lbl:'Corpo inteiro', key:'fullbody_a' },
     { ico:'📸', lbl:'Meio corpo', key:'waist' },
+    { ico:'📸', lbl:'Plano americano (joelhos)', key:'american' },
     { ico:'🪞', lbl:'Busto', key:'bust' },
     { ico:'🎯', lbl:'Close rosto', key:'closeup_face' },
     { ico:'🤳', lbl:'POV / Selfie', key:'pov_close' },
@@ -3380,6 +3420,7 @@ const WZ_CHOICES = {
     { ico:'🪞', lbl:'Espelho', key:'reflection' },
     { ico:'🛸', lbl:'Aéreo top', key:'overhead' },
     { ico:'🎬', lbl:'Lateral / perfil', key:'side_profile' },
+    { ico:'🤸', lbl:'Perfil estrito', key:'profile' },
     { ico:'🔭', lbl:'3/4 frontal', key:'three_quarter' },
     { ico:'🌀', lbl:'Dutch angle', key:'dutch_angle' },
     { ico:'🤳', lbl:'Câmera na mão', key:'handheld' },
@@ -3396,7 +3437,22 @@ const WZ_CHOICES = {
     { ico:'🦴', lbl:'Nível do quadril', key:'hip_level' },
     { ico:'🖤', lbl:'Macro pele', key:'macro_skin' },
     { ico:'🔙', lbl:'Vista traseira', key:'backview' },
-    { ico:'🤸', lbl:'Perfil estrito', key:'profile' },
+    { ico:'🫀', lbl:'Por trás do ombro', key:'shoulder' },
+    { ico:'💪', lbl:'Close abdômen', key:'closeup_abs' },
+    { ico:'💙', lbl:'Close ombro/clavícula', key:'closeup_shoulder' },
+    { ico:'🦵', lbl:'Close coxas', key:'closeup_thighs' },
+    { ico:'🦵', lbl:'Close pernas', key:'closeup_legs' },
+    { ico:'🔙', lbl:'Close costas', key:'closeup_back' },
+    { ico:'💫', lbl:'Close cintura', key:'closeup_waist' },
+    { ico:'🍑', lbl:'Close quadril', key:'closeup_hips' },
+    { ico:'💋', lbl:'Close lábios', key:'closeup_lips' },
+    { ico:'👁️', lbl:'Close olhos', key:'closeup_eyes' },
+    { ico:'💎', lbl:'Close pescoço/colar', key:'closeup_neck' },
+    { ico:'🌸', lbl:'Close decote', key:'closeup_chest' },
+    { ico:'🦶', lbl:'Close pés', key:'closeup_feet' },
+    { ico:'🤲', lbl:'Close mãos', key:'closeup_hands' },
+    { ico:'🔙', lbl:'Close coluna', key:'closeup_spine' },
+    { ico:'🍑', lbl:'Close bumbum', key:'closeup_butt' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   scenario: [
