@@ -625,6 +625,12 @@ body{padding-bottom:72px}
       <div class="pchip" data-pose="lyingback">😴 De costas</div>
       <div class="pchip" data-pose="lyingside">🌙 De lado</div>
       <div class="pchip" data-pose="spread_eagle">🦅 Aberta</div>
+      <div class="pchip" data-pose="lying_arched_back">🌉 Costas arqueada</div>
+      <div class="pchip" data-pose="lying_legs_up">🦵 Pernas acima</div>
+      <div class="pchip" data-pose="lying_stretch_arms">🙆 Braços acima</div>
+      <div class="pchip" data-pose="lying_side_leg_up">🦵 Lateral perna levantada</div>
+      <div class="pchip" data-pose="lying_hands_body">🤲 Mãos no corpo</div>
+      <div class="pchip" data-pose="lying_roll">🔄 Rolando lateral</div>
       <div class="pchip" data-pose="prone_hips_up">🍑 De bruços quadril elevado</div>
       <div class="pchip" data-pose="bridge">🌉 Ponte</div>
       <div class="pchip" data-pose="lyingfront">😌 De bruços</div>
@@ -1201,6 +1207,12 @@ const ANGLE_MAP = {
   seated_legs_hanging: 'seated on high surface such as counter or table edge, legs dangling, feet swinging, eye-level side or front shot',
   side_arch:        'lying on side with hips raised and spine arched sideways, dramatic side-lit low angle, full lateral curve visible',
   floor_prone_legs_up: 'lying face down on floor, both legs raised and bent at knees behind, ankles crossed, low front angle, playful pose',
+  lying_arched_back:   'lying on back with hips pushed up and spine dramatically arched off the surface, weight on shoulders and heels, side or low angle shot',
+  lying_legs_up:       'lying on back with both legs raised straight up toward the ceiling, feet pointed, low angle front or side shot',
+  lying_stretch_arms:  'lying on back with arms stretched straight above the head, full body extended, overhead or low angle shot',
+  lying_side_leg_up:   'lying on side with top leg raised high into the air, body in a dramatic lateral split pose, low side angle shot',
+  lying_hands_body:    'lying on back with hands resting on stomach and chest, relaxed intimate pose, overhead or slight high angle',
+  lying_roll:          'lying on back with knees drawn up and body beginning to roll to one side, candid natural movement feel, side or three-quarter angle',
   // new angles
   worms_eye:        'extreme worm\'s eye view, camera at floor level looking straight up, dramatic foreshortening, subject towers above',
   birds_eye_tight:  'bird\'s eye tight crop, overhead shot with tight framing on the subject, strong top-down perspective',
@@ -3372,6 +3384,12 @@ const WZ_CHOICES = {
     { ico:'😪', lbl:'Deitada de bruços', key:'lyingfront' },
     { ico:'😪', lbl:'Deitada cotovelos', key:'proneup' },
     { ico:'🌊', lbl:'Deitada estrela', key:'spread_eagle' },
+    { ico:'🌉', lbl:'Deitada costas arqueada', key:'lying_arched_back' },
+    { ico:'🦵', lbl:'Deitada pernas acima', key:'lying_legs_up' },
+    { ico:'🙆', lbl:'Deitada braços acima', key:'lying_stretch_arms' },
+    { ico:'🦵', lbl:'De lado perna levantada', key:'lying_side_leg_up' },
+    { ico:'🤲', lbl:'Deitada mãos no corpo', key:'lying_hands_body' },
+    { ico:'🔄', lbl:'Deitada rolando lateral', key:'lying_roll' },
     { ico:'🤗', lbl:'Joelhos no peito', key:'knees_to_chest' },
     { ico:'🛏️', lbl:'Abraçando travesseiro', key:'hugging_pillow' },
     { ico:'🐆', lbl:'De quatro', key:'handsknees' },
