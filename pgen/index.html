@@ -685,6 +685,14 @@ body{padding-bottom:72px}
       <div class="achip" data-angle="three_quarter">🎬 3/4 frontal</div>
       <div class="achip" data-angle="handheld">🤳 Câmera na mão</div>
       <div class="achip" data-angle="direct_gaze">👁️ De frente câmera</div>
+      <div class="achip" data-angle="gaze_smile">😊 Frontal sorrindo</div>
+      <div class="achip" data-angle="gaze_smirk">😏 Sorriso provocante</div>
+      <div class="achip" data-angle="gaze_serious">😐 Expressão séria</div>
+      <div class="achip" data-angle="gaze_lips">😮 Lábios entreabertos</div>
+      <div class="achip" data-angle="gaze_laugh">😄 Rindo</div>
+      <div class="achip" data-angle="gaze_dreamy">😶 Olhar distante</div>
+      <div class="achip" data-angle="gaze_fierce">😤 Olhar feroz</div>
+      <div class="achip" data-angle="gaze_shy">🥺 Olhar tímido</div>
       <div class="achip" data-angle="closeup_detail">👁️ Close detalhe</div>
       <div class="achip" data-angle="shoulder">🦴 Plano ombro</div>
       <div class="achip" data-angle="closeup_abs">💪 Close abdômen</div>
@@ -1137,6 +1145,14 @@ const ENHANCE_MAP = {
 const ANGLE_MAP = {
   frontal:      'straight-on shot, eye-level framing',
   direct_gaze:  'subject facing directly toward camera, full frontal symmetrical framing, intense direct eye contact with lens, confrontational and magnetic composition, eye-level shot',
+  gaze_smile:   'subject facing camera with a warm natural smile, eyes bright and expressive, frontal eye-level framing, inviting and joyful expression',
+  gaze_smirk:   'subject facing camera with a subtle confident smirk, one corner of lips raised, slight head tilt, provocative frontal framing, knowing expression',
+  gaze_serious: 'subject facing camera with a serious strong expression, lips closed, jaw set, intense piercing eye contact, editorial frontal composition',
+  gaze_lips:    'subject facing camera with lips slightly parted, soft breath expression, sultry half-open mouth, frontal intimate close framing',
+  gaze_laugh:   'subject facing camera mid-laugh, genuine joyful expression, eyes crinkled, head slightly thrown back, candid frontal shot',
+  gaze_dreamy:  'subject facing camera with a dreamy distant look, soft unfocused gaze, slightly upward eyes, romantic and ethereal frontal framing',
+  gaze_fierce:  'subject facing camera with fierce bold expression, strong brow, intense stare, high-fashion editorial confrontational framing',
+  gaze_shy:     'subject facing camera with a shy coy expression, slight downward gaze, subtle blush, lips together, soft romantic frontal framing',
   closeup_face: 'extreme close-up portrait, tight face framing, shallow depth of field',
   bust:         'bust shot, chest-up framing',
   waist:        'medium shot, waist-up framing',
@@ -3430,6 +3446,14 @@ const WZ_CHOICES = {
   ],
   angle: [
     { ico:'👁️', lbl:'De frente para câmera', key:'direct_gaze' },
+    { ico:'😊', lbl:'Frontal sorrindo', key:'gaze_smile' },
+    { ico:'😏', lbl:'Frontal sorriso provocante', key:'gaze_smirk' },
+    { ico:'😐', lbl:'Frontal expressão séria', key:'gaze_serious' },
+    { ico:'😮', lbl:'Frontal lábios entreabertos', key:'gaze_lips' },
+    { ico:'😄', lbl:'Frontal rindo', key:'gaze_laugh' },
+    { ico:'😶', lbl:'Frontal olhar distante', key:'gaze_dreamy' },
+    { ico:'😤', lbl:'Frontal olhar feroz', key:'gaze_fierce' },
+    { ico:'🥺', lbl:'Frontal olhar tímido', key:'gaze_shy' },
     { ico:'🧍', lbl:'Corpo inteiro', key:'fullbody_a' },
     { ico:'📸', lbl:'Meio corpo', key:'waist' },
     { ico:'📸', lbl:'Plano americano (joelhos)', key:'american' },
