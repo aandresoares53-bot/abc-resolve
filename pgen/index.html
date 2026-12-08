@@ -684,6 +684,7 @@ body{padding-bottom:72px}
       <div class="achip" data-angle="peekaboo">👀 Peekaboo</div>
       <div class="achip" data-angle="three_quarter">🎬 3/4 frontal</div>
       <div class="achip" data-angle="handheld">🤳 Câmera na mão</div>
+      <div class="achip" data-angle="direct_gaze">👁️ De frente câmera</div>
       <div class="achip" data-angle="closeup_detail">👁️ Close detalhe</div>
       <div class="achip" data-angle="shoulder">🦴 Plano ombro</div>
       <div class="achip" data-angle="closeup_abs">💪 Close abdômen</div>
@@ -1135,6 +1136,7 @@ const ENHANCE_MAP = {
 
 const ANGLE_MAP = {
   frontal:      'straight-on shot, eye-level framing',
+  direct_gaze:  'subject facing directly toward camera, full frontal symmetrical framing, intense direct eye contact with lens, confrontational and magnetic composition, eye-level shot',
   closeup_face: 'extreme close-up portrait, tight face framing, shallow depth of field',
   bust:         'bust shot, chest-up framing',
   waist:        'medium shot, waist-up framing',
@@ -3427,6 +3429,7 @@ const WZ_CHOICES = {
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
   angle: [
+    { ico:'👁️', lbl:'De frente para câmera', key:'direct_gaze' },
     { ico:'🧍', lbl:'Corpo inteiro', key:'fullbody_a' },
     { ico:'📸', lbl:'Meio corpo', key:'waist' },
     { ico:'📸', lbl:'Plano americano (joelhos)', key:'american' },
