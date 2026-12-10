@@ -351,6 +351,8 @@ body{padding-bottom:72px}
 .wz-choice:active{transform:scale(.97)}
 .wz-choice.skip{border-style:dashed;opacity:.6}
 .wz-choice.skip:hover{opacity:1}
+.wz-choice.wz-suggested{border-color:#f5a62355;background:#1a1500;color:var(--text)}
+.wz-choice.wz-suggested:hover{border-color:#f5a623;background:#251e00}
 .wz-extra-label{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-top:14px}
 /* Fixed bottom wizard bar */
 .wz-bar{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);
@@ -3288,7 +3290,7 @@ document.getElementById('wz-choices').addEventListener('click', function(e) {
   if (!data) return;
   const d = data[+card.dataset.ci];
   if (!d) return;
-  wzSelect(d.step, d.lbl, d.fill, d.key, d.type);
+  wzSelect(d.step, d.lbl, d.fill, d.key, d.type, d.suggest);
 });
 
 const WZ_STEPS = [
@@ -3303,22 +3305,28 @@ const WZ_STEPS = [
 
 const WZ_CHOICES = {
   character: [
-    { ico:'👱', lbl:'Loira jovem', fill:'loira de 23 anos, cabelo longo liso, olhos azuis, pele bronzeada' },
-    { ico:'🟤', lbl:'Morena', fill:'morena de 25 anos, cabelo escuro ondulado, olhos castanhos, lábios carnudos' },
-    { ico:'🔴', lbl:'Ruiva', fill:'ruiva de 22 anos, cabelo ruivo cacheado, olhos verdes, pele clara com sardas' },
-    { ico:'🌸', lbl:'Asiática', fill:'asiática de 20 anos, cabelo preto liso, olhos amendoados, pele porcelana' },
-    { ico:'💃', lbl:'Latina', fill:'latina de 23 anos, cabelo castanho longo, curvas pronunciadas, pele morena clara' },
-    { ico:'👄', lbl:'Madura', fill:'mulher de 35 anos, loira platinada, corpo elegante, lábios marcantes' },
-    { ico:'🌙', lbl:'Negra', fill:'mulher negra de 24 anos, cabelo crespo natural, pele negra radiante, lábios carnudos' },
-    { ico:'🇧🇷', lbl:'Brasileira', fill:'brasileira de 24 anos, cabelo castanho longo, olhos amendoados, pele morena clara, traços brasileiros naturais' },
-    { ico:'🌍', lbl:'Europeia', fill:'europeia de 23 anos, cabelo castanho claro, olhos claros, pele branca, traços refinados' },
-    { ico:'🌙', lbl:'Árabe', fill:'árabe de 24 anos, cabelo escuro longo e liso, olhos negros expressivos, pele oliva, traços marcantes' },
-    { ico:'🌺', lbl:'Indiana', fill:'indiana de 23 anos, cabelo preto longo, olhos escuros amendoados, pele morena dourada, traços indianos exuberantes' },
-    { ico:'❄️', lbl:'Eslava/Russa', fill:'eslava de 22 anos, cabelo loiro liso, olhos azuis intensos, pele clara porcelana, traços eslavos delicados' },
-    { ico:'🌸', lbl:'Japonesa', fill:'japonesa de 21 anos, cabelo preto liso muito longo, pele clara luminosa, traços japoneses delicados' },
-    { ico:'💫', lbl:'Latina madura', fill:'latina de 32 anos, cabelo escuro ondulado, curvas pronunciadas, pele morena, lábios carnudos, traços latinos marcantes' },
-    { ico:'👑', lbl:'Loira platinada', fill:'loira platinada de 25 anos, cabelo longo platinado, olhos claros, pele branca, aparência de modelo de luxo' },
-    { ico:'✍️', lbl:'Personalizar', fill:'custom' },
+    { ico:'👱', lbl:'Loira jovem',      fill:'loira de 23 anos, cabelo longo liso, olhos azuis, pele bronzeada',                                                             suggest:'blonde' },
+    { ico:'🟤', lbl:'Morena',           fill:'morena de 25 anos, cabelo escuro ondulado, olhos castanhos, lábios carnudos',                                                  suggest:'brunette' },
+    { ico:'🔴', lbl:'Ruiva',            fill:'ruiva de 22 anos, cabelo ruivo cacheado, olhos verdes, pele clara com sardas',                                                 suggest:'redhead' },
+    { ico:'🌸', lbl:'Asiática',         fill:'asiática de 20 anos, cabelo preto liso, olhos amendoados, pele porcelana',                                                     suggest:'asian' },
+    { ico:'💃', lbl:'Latina',           fill:'latina de 23 anos, cabelo castanho longo, curvas pronunciadas, pele morena clara',                                             suggest:'latina' },
+    { ico:'👄', lbl:'Madura',           fill:'mulher de 35 anos, loira platinada, corpo elegante, lábios marcantes',                                                         suggest:'mature' },
+    { ico:'🌙', lbl:'Negra',            fill:'mulher negra de 24 anos, cabelo crespo natural, pele negra radiante, lábios carnudos',                                         suggest:'black' },
+    { ico:'🇧🇷', lbl:'Brasileira',     fill:'brasileira de 24 anos, cabelo castanho longo, olhos amendoados, pele morena clara, traços brasileiros naturais',               suggest:'latina' },
+    { ico:'🌍', lbl:'Europeia',         fill:'europeia de 23 anos, cabelo castanho claro, olhos claros, pele branca, traços refinados',                                      suggest:'european' },
+    { ico:'🌙', lbl:'Árabe',            fill:'árabe de 24 anos, cabelo escuro longo e liso, olhos negros expressivos, pele oliva, traços marcantes',                        suggest:'brunette' },
+    { ico:'🌺', lbl:'Indiana',          fill:'indiana de 23 anos, cabelo preto longo, olhos escuros amendoados, pele morena dourada, traços indianos exuberantes',           suggest:'asian' },
+    { ico:'❄️', lbl:'Eslava/Russa',    fill:'eslava de 22 anos, cabelo loiro liso, olhos azuis intensos, pele clara porcelana, traços eslavos delicados',                   suggest:'blonde' },
+    { ico:'🌸', lbl:'Japonesa',         fill:'japonesa de 21 anos, cabelo preto liso muito longo, pele clara luminosa, traços japoneses delicados',                          suggest:'asian' },
+    { ico:'💫', lbl:'Latina madura',    fill:'latina de 32 anos, cabelo escuro ondulado, curvas pronunciadas, pele morena, lábios carnudos, traços latinos marcantes',       suggest:'mature' },
+    { ico:'👑', lbl:'Loira platinada',  fill:'loira platinada de 25 anos, cabelo longo platinado, olhos claros, pele branca, aparência de modelo de luxo',                  suggest:'blonde' },
+    { ico:'🇨🇴', lbl:'Colombiana',    fill:'colombiana de 24 anos, cabelo escuro ondulado, curvas sensuais pronunciadas, pele morena clara, traços latinos marcantes',      suggest:'latina' },
+    { ico:'🇹🇭', lbl:'Tailandesa',    fill:'tailandesa de 22 anos, cabelo preto liso, pele oliva dourada, traços exóticos asiáticos, corpo esbelto',                       suggest:'asian' },
+    { ico:'🌍', lbl:'Angolana',         fill:'angolana de 23 anos, cabelo crespo volumoso, pele negra radiante, traços africanos marcantes, corpo curvoso',                  suggest:'black' },
+    { ico:'🇫🇷', lbl:'Francesa',      fill:'francesa de 25 anos, cabelo castanho médio, olhos mel, pele clara, traços europeus refinados, ar sofisticado',                  suggest:'european' },
+    { ico:'🌟', lbl:'Modelo fitness',   fill:'modelo fitness de 24 anos, corpo atlético definido, cabelo loiro, pele bronzeada, abdômen definido',                           suggest:'fitness' },
+    { ico:'💋', lbl:'Gótica',           fill:'gótica de 23 anos, cabelo preto liso, pele muito clara, olhos escuros marcantes, lábios escuros, estilo dark',                suggest:'goth' },
+    { ico:'✍️', lbl:'Personalizar',     fill:'custom' },
   ],
   outfit: [
     { ico:'🩱', lbl:'Lingerie clássica', key:'lingerie' },
@@ -3612,6 +3620,89 @@ const WZ_CHOICES = {
   ],
 };
 
+const WZ_SUGGESTIONS = {
+  blonde: {
+    outfit:   ['babydoll','bikini','microbikini','dress','sheer','nightgown','lingerie'],
+    pose:     ['lyingback','proneup','prone_hips_up','lying_legs_up','tiptoe','standing_tiptoe_back'],
+    angle:    ['low','overhead','fullbody_a','gaze_smile','gaze_lips'],
+    hair:     ['long','beach_waves','blonde_highlights'],
+    body:     ['slim','athletic'],
+    scenario: ['beach','pool','hotel','luxury'],
+  },
+  brunette: {
+    outfit:   ['lingerie','bra_panty','corset','bodysuit','dress','jeans'],
+    pose:     ['wallon','lyingside','sitting_legs_open','handsknees','leaning_on'],
+    angle:    ['low','three_quarter','gaze_serious','gaze_smirk'],
+    hair:     ['long','curly','dark'],
+    body:     ['curvy','voluptuous'],
+    scenario: ['boudoir','hotel','rooftop','city'],
+  },
+  redhead: {
+    outfit:   ['lingerie','babydoll','sheer','dress','stockings'],
+    pose:     ['lyingback','bridge','floorarched','arch'],
+    angle:    ['low','overhead','gaze_dreamy','gaze_shy'],
+    hair:     ['curly','long','red_fire'],
+    body:     ['slim','petite'],
+    scenario: ['forest','hotel','vintage_room','cabin'],
+  },
+  asian: {
+    outfit:   ['kimono','sheer','lingerie','dress','bodysuit'],
+    pose:     ['kneeling','sitting','lyingback','curtsy_dip'],
+    angle:    ['bust','closeup_face','gaze_dreamy','gaze_shy'],
+    hair:     ['straight','black_straight','long'],
+    body:     ['slim','petite'],
+    scenario: ['hotel','garden','studio','luxury'],
+  },
+  latina: {
+    outfit:   ['microbikini','bikini','short_lycra','crop','dancer'],
+    pose:     ['prone_hips_up','lying_legs_open','lyingside','straddling','arch'],
+    angle:    ['low','pov_extreme_low','closeup_hips','gaze_fierce'],
+    hair:     ['long','curly','beach_waves'],
+    body:     ['curvy','voluptuous','athletic'],
+    scenario: ['beach','pool','infinity_pool','ocean_sunset'],
+  },
+  mature: {
+    outfit:   ['gown','lingerie','silk_robe','nightgown','corset'],
+    pose:     ['wallon','leanback','lyingback','leaning_on'],
+    angle:    ['three_quarter','bust','gaze_serious','gaze_smirk'],
+    hair:     ['platinum','long','tied'],
+    body:     ['hourglass','curvy'],
+    scenario: ['hotel','luxury','rooftop','restaurant'],
+  },
+  black: {
+    outfit:   ['latex','bodysuit','bikini','crop','dancer'],
+    pose:     ['arch','wallon','handsknees','lyingside','straddling'],
+    angle:    ['low','fullbody_a','closeup_hips','gaze_fierce'],
+    hair:     ['afro','long','tied'],
+    body:     ['curvy','voluptuous','athletic'],
+    scenario: ['studio','rooftop','neon_party','city'],
+  },
+  european: {
+    outfit:   ['dress','longdress','gown','lingerie','blazer'],
+    pose:     ['wallon','sitting','lyingback','leaning_on'],
+    angle:    ['three_quarter','bust','gaze_serious','gaze_dreamy'],
+    hair:     ['long','beach_waves','tied'],
+    body:     ['slim','hourglass'],
+    scenario: ['hotel','cathedral','castle','restaurant'],
+  },
+  fitness: {
+    outfit:   ['sport_bra_set','yoga','short_lycra','biker_shorts','dance_leotard'],
+    pose:     ['bridge','arch','tiptoe','lying_arched_back','lying_legs_up'],
+    angle:    ['low','fullbody_a','closeup_abs','gaze_fierce'],
+    hair:     ['tied','ponytail','long'],
+    body:     ['athletic','slim'],
+    scenario: ['studio','rooftop_pool','pool','garden'],
+  },
+  goth: {
+    outfit:   ['latex','corset','bodystocking','vampire','witch','mesh'],
+    pose:     ['wallon','floorarched','handsknees','lyingback'],
+    angle:    ['low','dutch_angle','closeup_face','gaze_serious'],
+    hair:     ['long','black_straight','tied'],
+    body:     ['slim','petite'],
+    scenario: ['darkroom','cathedral','forest_night','cabin'],
+  },
+};
+
 function wzRender() {
   const prog = document.getElementById('wz-progress');
   const log  = document.getElementById('wz-log');
@@ -3642,33 +3733,53 @@ function wzRender() {
   log.innerHTML = html;
   log.scrollTop = log.scrollHeight;
   const ch = WZ_CHOICES[cur.type] || [];
+  // Build suggestion set for this step based on selected character
+  const charAns = WZ.answers[1];
+  const suggestProfile = charAns && charAns.suggest ? WZ_SUGGESTIONS[charAns.suggest] : null;
+  const suggestKeys = suggestProfile && suggestProfile[cur.type] ? new Set(suggestProfile[cur.type]) : null;
   // Store choices on the container and use delegated click to avoid
   // double-quote conflicts in onclick HTML attributes.
   choices._wzData = ch.map((c, i) => ({
-    idx: i,
-    lbl: c.lbl,
-    fill: c.fill !== undefined ? c.fill : null,
-    key:  c.key  !== undefined ? c.key  : null,
-    type: cur.type,
-    step: WZ.step
+    idx:     i,
+    lbl:     c.lbl,
+    fill:    c.fill    !== undefined ? c.fill    : null,
+    key:     c.key     !== undefined ? c.key     : null,
+    suggest: c.suggest !== undefined ? c.suggest : null,
+    type:    cur.type,
+    step:    WZ.step
   }));
   let chtml = '';
   if (cur.type === 'character' && WZ._customChar) {
     chtml = '<div style="width:100%;grid-column:1/-1"><textarea id="char-custom-input" class="desc-textarea" rows="3" style="min-height:70px" placeholder="Descreva a personagem..."></textarea><button class="btn-generate" style="margin-top:8px;padding:10px" onclick="wzConfirmCustom()">Confirmar →</button></div>';
   } else {
-    for (let i = 0; i < ch.length; i++) {
-      const c    = ch[i];
-      const skip = c.key === null && c.fill === undefined;
-      chtml += '<div class="wz-choice' + (skip?' skip':'') + '" data-ci="' + i + '">';
-      chtml += '<span class="wico">' + c.ico + '</span><span>' + c.lbl + '</span></div>';
+    // Separate suggested vs normal, skip last (Pular)
+    const skipItem = ch.find(c => c.key === null && c.fill === undefined);
+    const items    = ch.filter(c => !(c.key === null && c.fill === undefined));
+    const suggested = suggestKeys ? items.filter(c => suggestKeys.has(c.key || c.suggest)) : [];
+    const others    = suggestKeys ? items.filter(c => !suggestKeys.has(c.key || c.suggest)) : items;
+    if (suggested.length > 0) {
+      chtml += '<div class="wz-suggest-label" style="width:100%;grid-column:1/-1;font-size:10px;color:#f5a623;letter-spacing:1px;margin-bottom:4px;padding-left:2px">✨ SUGERIDO PARA ESTA PERSONAGEM</div>';
+      for (const c of suggested) {
+        const i = ch.indexOf(c);
+        chtml += '<div class="wz-choice wz-suggested" data-ci="' + i + '"><span class="wico">' + c.ico + '</span><span>' + c.lbl + '</span></div>';
+      }
+      chtml += '<div style="width:100%;grid-column:1/-1;border-top:1px solid #333;margin:6px 0"></div>';
+    }
+    for (const c of others) {
+      const i = ch.indexOf(c);
+      chtml += '<div class="wz-choice" data-ci="' + i + '"><span class="wico">' + c.ico + '</span><span>' + c.lbl + '</span></div>';
+    }
+    if (skipItem) {
+      const i = ch.indexOf(skipItem);
+      chtml += '<div class="wz-choice skip" data-ci="' + i + '"><span class="wico">' + skipItem.ico + '</span><span>' + skipItem.lbl + '</span></div>';
     }
   }
   choices.innerHTML = chtml;
 }
 
-function wzSelect(step, label, fill, key, type) {
+function wzSelect(step, label, fill, key, type, suggest) {
   if (type === 'character' && fill === 'custom') { WZ._customChar = true; wzRender(); return; }
-  WZ.answers[step] = { label, fill, key, type };
+  WZ.answers[step] = { label, fill, key, type, suggest };
   if (type === 'character' && fill && fill !== 'custom') {
     WZ.charFill = fill;
     document.getElementById('desc-input').value = fill;
