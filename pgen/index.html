@@ -748,6 +748,46 @@ body{padding-bottom:72px}
       <div class="hchip" data-hair="half_up">🌸 Meio preso</div>
       <div class="hchip" data-hair="ponytail_high">🏃 Rabo alto</div>
       <div class="hchip" data-hair="windswept">💨 Bagunçado/vento</div>
+      <!-- lighting chips -->
+      <div class="lchip" data-light="golden_hour">🌅 Golden hour</div>
+      <div class="lchip" data-light="blue_hour">🌆 Blue hour</div>
+      <div class="lchip" data-light="neon_light">💜 Neon lights</div>
+      <div class="lchip" data-light="studio_soft">💡 Studio soft</div>
+      <div class="lchip" data-light="studio_hard">🔦 Studio dramático</div>
+      <div class="lchip" data-light="backlight">✨ Contraluz / rim</div>
+      <div class="lchip" data-light="window_light">🪟 Luz de janela</div>
+      <div class="lchip" data-light="candle">🕯️ Luz de vela</div>
+      <div class="lchip" data-light="sunset">🌇 Pôr do sol</div>
+      <div class="lchip" data-light="moonlight">🌙 Luar</div>
+      <div class="lchip" data-light="overhead_sun">☀️ Sol de meio-dia</div>
+      <div class="lchip" data-light="overcast">☁️ Céu encoberto</div>
+      <div class="lchip" data-light="led_rgb">🌈 LED RGB</div>
+      <div class="lchip" data-light="fog_light">🌫️ Neblina</div>
+      <div class="lchip" data-light="pink_light">🌸 Luz rosé</div>
+      <!-- style chips -->
+      <div class="stchip" data-style="photoreal">📷 Hiper-realista</div>
+      <div class="stchip" data-style="editorial">👗 Editorial</div>
+      <div class="stchip" data-style="cinematic">🎬 Cinemático</div>
+      <div class="stchip" data-style="fine_art">🖼️ Fine art</div>
+      <div class="stchip" data-style="vintage_film">📽️ Filme vintage</div>
+      <div class="stchip" data-style="noir">🎭 Noir</div>
+      <div class="stchip" data-style="glamour">💎 Glamour</div>
+      <div class="stchip" data-style="lifestyle">🌿 Lifestyle</div>
+      <div class="stchip" data-style="boudoir_style">🌹 Boudoir</div>
+      <div class="stchip" data-style="sport_style">⚡ Esportivo</div>
+      <div class="stchip" data-style="surreal">🌀 Surreal</div>
+      <div class="stchip" data-style="minimalist">⬜ Minimalista</div>
+      <!-- lens chips -->
+      <div class="lnchip" data-lens="portrait_85">🔭 85mm retrato</div>
+      <div class="lnchip" data-lens="editorial_35">📸 35mm editorial</div>
+      <div class="lnchip" data-lens="wide_24">🌐 24mm grande angular</div>
+      <div class="lnchip" data-lens="telephoto_135">🔎 135mm tele</div>
+      <div class="lnchip" data-lens="macro_100">🔬 100mm macro</div>
+      <div class="lnchip" data-lens="standard_50">📷 50mm padrão</div>
+      <div class="lnchip" data-lens="wide_16">🏞️ 16mm ultra wide</div>
+      <div class="lnchip" data-lens="tilt_shift">🎨 Tilt-shift</div>
+      <div class="lnchip" data-lens="anamorphic">🎥 Anamórfico</div>
+      <div class="lnchip" data-lens="fisheye">🐟 Olho de peixe</div>
       <!-- body chips -->
       <div class="bchip" data-body="slim">🪶 Magra</div>
       <div class="bchip" data-body="curvy">🍑 Curvilínea</div>
@@ -1017,6 +1057,52 @@ const HAIR_MAP = {
   half_up:   'half-up half-down hairstyle, top section pulled back',
   ponytail_high: 'high ponytail, hair pulled tightly up',
   windswept: 'windswept messy hair, natural movement and volume',
+};
+
+const LIGHT_MAP = {
+  golden_hour:  'golden hour warm sunlight, soft warm tones, long shadows, magic hour glow',
+  blue_hour:    'blue hour twilight, cool blue tones, moody ambient light, urban glow',
+  neon_light:   'neon lights, vibrant colored lighting, urban night glow, red and purple neon reflections',
+  studio_soft:  'professional studio soft-box lighting, even diffused light, clean white backdrop fill',
+  studio_hard:  'hard dramatic studio lighting, strong shadows, chiaroscuro contrast',
+  backlight:    'backlit subject, rim lighting, halo effect, lens flare, silhouette glow',
+  window_light: 'natural window light, soft side lighting, warm indoor glow, diffused daylight',
+  candle:       'warm candlelight, flickering orange glow, intimate low-key lighting, dark moody atmosphere',
+  sunset:       'warm sunset light, coral and orange tones, long golden shadows, outdoor magic light',
+  moonlight:    'moonlight, cool silver light, night outdoor ambient, blue-white tones',
+  overhead_sun: 'harsh overhead midday sun, strong top shadows, tropical bright light',
+  overcast:     'overcast soft light, flat even illumination, cool neutral tones, natural outdoor light',
+  led_rgb:      'RGB LED lighting, colorful mixed lighting, red green blue light setup, creative studio',
+  fog_light:    'foggy atmospheric light, soft diffused haze, ethereal mood, mist and glow',
+  pink_light:   'warm pink-rose tinted lighting, romantic soft glow, editorial fashion light',
+};
+
+const STYLE_MAP = {
+  photoreal:    'hyper-realistic photography, 8K ultra detail, natural colors, raw unfiltered',
+  editorial:    'high fashion editorial style, Vogue magazine aesthetic, luxury brand campaign',
+  cinematic:    'cinematic film look, movie grade color, anamorphic lens flare, Hollywood quality',
+  fine_art:     'fine art photography, museum quality, conceptual, painterly lighting',
+  vintage_film: 'vintage film grain, analog photography, Kodak Ektar 100, retro color palette, light leaks',
+  noir:         'noir film style, black and white contrast, dramatic shadows, moody classic',
+  glamour:      'glamour photography style, beauty lighting, flawless editorial glow, luxury fashion',
+  lifestyle:    'candid lifestyle photography, authentic natural moment, editorial documentary feel',
+  boudoir_style:'intimate boudoir photography style, soft romantic light, sheer and lace atmosphere',
+  sport_style:  'dynamic sports photography style, motion blur, action energy, editorial athletic',
+  surreal:      'surreal dreamlike photography, fantasy atmosphere, artistic manipulation, ethereal beauty',
+  minimalist:   'minimalist clean aesthetic, negative space, simple pure composition, modern editorial',
+};
+
+const LENS_MAP = {
+  portrait_85:   '85mm f/1.4 portrait lens, beautiful bokeh, compressed background, flattering perspective',
+  editorial_35:  '35mm editorial lens, slight environmental context, natural perspective, street editorial',
+  wide_24:       '24mm wide angle lens, environmental context, slight barrel distortion, expansive framing',
+  telephoto_135: '135mm telephoto lens, extreme background compression, tight portrait, beautiful separation',
+  macro_100:     '100mm macro lens, extreme detail, shallow depth of field, skin texture visible',
+  standard_50:   '50mm standard lens, natural perspective, true-to-life proportions, versatile framing',
+  wide_16:       '16mm ultra wide lens, dramatic distortion, immersive full scene, creative editorial',
+  tilt_shift:    'tilt-shift lens effect, selective focus plane, miniature effect, artistic blur',
+  anamorphic:    'anamorphic widescreen lens, oval bokeh, horizontal lens flares, cinematic 2.39:1 ratio',
+  fisheye:       'fisheye lens, extreme 180° distortion, immersive creative shot, artistic perspective',
 };
 
 const BODY_MAP = {
@@ -1517,10 +1603,16 @@ async function generate() {
   const outfitChip = document.querySelector('.ochip.on');
   const hairChip   = document.querySelector('.hchip.on');
   const bodyChips  = [...document.querySelectorAll('.bchip.on')].map(c => BODY_MAP[c.dataset.body]).filter(Boolean);
+  const lightChip  = document.querySelector('.lchip.on');
+  const styleChip  = document.querySelector('.stchip.on');
+  const lensChip   = document.querySelector('.lnchip.on');
 
   const outfitMJ  = outfitChip ? OUTFIT_MAP[outfitChip.dataset.outfit]?.mj  : '';
   const outfitGPT = outfitChip ? OUTFIT_MAP[outfitChip.dataset.outfit]?.gpt : '';
   const hair      = hairChip   ? HAIR_MAP[hairChip.dataset.hair]             : '';
+  const lighting  = lightChip  ? LIGHT_MAP[lightChip.dataset.light]         : '';
+  const styleMood = styleChip  ? STYLE_MAP[styleChip.dataset.style]         : '';
+  const lens      = lensChip   ? LENS_MAP[lensChip.dataset.lens]            : '';
 
   const mjParams = {
     ar:       document.getElementById('param-ar').value,
@@ -1529,8 +1621,8 @@ async function generate() {
     sref:     document.getElementById('sref-input').value.trim(),
   };
 
-  generatedMJ  = buildMJ(enDescMJ,  chips, angle, outfitMJ,  hair, bodyChips, mjParams);
-  generatedGPT = buildGPT(enDescGPT, chips, angle, outfitGPT, hair, bodyChips);
+  generatedMJ  = buildMJ(enDescMJ,  chips, angle, outfitMJ,  hair, bodyChips, mjParams, lighting, styleMood, lens);
+  generatedGPT = buildGPT(enDescGPT, chips, angle, outfitGPT, hair, bodyChips, lighting, styleMood, lens);
 
   saveToHistory(desc, generatedMJ, generatedGPT, generatedNEG);
   renderResult(desc, generatedMJ.length);
@@ -1539,7 +1631,7 @@ async function generate() {
   btn.disabled = false;
 }
 
-function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
+function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params, lighting, styleMood, lens) {
   const loiraPrefix   = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
   const realismoExtra = realismoMax
     ? 'Hasselblad X2D 100C, Zeiss 110mm f/2 lens, 100MP medium format, Kodak Portra 400 film scan, natural film grain, visible pores, real skin texture, micro skin imperfections, subsurface scattering, no digital retouching'
@@ -1549,6 +1641,7 @@ function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params) {
     'Professional fashion editorial photography',
     angle, loiraPrefix, '23 years old woman', hair, ...bodyArr, enDesc, outfit,
     ...chips,
+    lighting, styleMood, lens,
     realismoExtra,
     'visible skin pores, natural skin texture, real skin imperfections, fine lines, subsurface scattering, natural skin tone variation',
     'authentic unretouched photography, natural facial asymmetry, genuine human features, real body proportions',
@@ -1642,11 +1735,14 @@ function sanitizeGPT(text) {
     .trim();
 }
 
-function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
-  const safeOutfit  = sanitizeGPT(outfit || '');
-  const safeAngle   = sanitizeGPT(angle || '');
-  const safeDesc    = sanitizeGPT(enDesc || '');
-  const loiraPrefix = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
+function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr, lighting, styleMood, lens) {
+  const safeOutfit   = sanitizeGPT(outfit || '');
+  const safeAngle    = sanitizeGPT(angle || '');
+  const safeDesc     = sanitizeGPT(enDesc || '');
+  const safeLighting = sanitizeGPT(lighting || '');
+  const safeStyle    = sanitizeGPT(styleMood || '');
+  const safeLens     = sanitizeGPT(lens || '');
+  const loiraPrefix  = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
   const safeChips = chips
     .filter(c => !c.includes('boudoir') && !c.includes('intimate') && !c.includes('sensual'))
     .map(c => sanitizeGPT(c));
@@ -1655,6 +1751,7 @@ function buildGPT(enDesc, chips, angle, outfit, hair, bodyArr) {
     'Professional fashion editorial photography, high-end studio setting, luxury fashion model',
     safeAngle, loiraPrefix, '23 years old woman', hair, ...safeBody, safeDesc, safeOutfit,
     ...safeChips,
+    safeLighting, safeStyle, safeLens,
     'sharp focus, high resolution, natural skin, tasteful editorial style',
     'tasteful artistic editorial, no explicit nudity, no text, no watermark, 9:16 vertical'
   ];
@@ -3280,7 +3377,7 @@ function renderPresets() {
 renderPresets();
 
 // === WIZARD ===
-const WZ = { step: 1, total: 7, answers: {}, charFill: '' };
+const WZ = { step: 1, total: 10, answers: {}, charFill: '' };
 
 // Delegated click handler — avoids double-quote issues in innerHTML onclick
 document.getElementById('wz-choices').addEventListener('click', function(e) {
@@ -3301,6 +3398,9 @@ const WZ_STEPS = [
   { id:5, q:'Tipo de cabelo?', type:'hair' },
   { id:6, q:'Tipo de corpo / etnia?', type:'body' },
   { id:7, q:'Qual o cenário / ambiente?', type:'scenario' },
+  { id:8, q:'Qual a iluminação?', type:'lighting' },
+  { id:9, q:'Qual o estilo / mood?', type:'style' },
+  { id:10, q:'Qual a lente / câmera?', type:'lens' },
 ];
 
 const WZ_CHOICES = {
@@ -3618,6 +3718,52 @@ const WZ_CHOICES = {
     { ico:'💫', lbl:'30 anos', key:'age_30s' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
+  lighting: [
+    { ico:'🌅', lbl:'Golden hour', key:'golden_hour' },
+    { ico:'🌆', lbl:'Blue hour', key:'blue_hour' },
+    { ico:'💜', lbl:'Neon lights', key:'neon_light' },
+    { ico:'💡', lbl:'Studio soft', key:'studio_soft' },
+    { ico:'🔦', lbl:'Studio dramático', key:'studio_hard' },
+    { ico:'✨', lbl:'Contraluz / rim', key:'backlight' },
+    { ico:'🪟', lbl:'Luz de janela', key:'window_light' },
+    { ico:'🕯️', lbl:'Luz de vela', key:'candle' },
+    { ico:'🌇', lbl:'Pôr do sol', key:'sunset' },
+    { ico:'🌙', lbl:'Luar', key:'moonlight' },
+    { ico:'☀️', lbl:'Sol de meio-dia', key:'overhead_sun' },
+    { ico:'☁️', lbl:'Céu encoberto', key:'overcast' },
+    { ico:'🌈', lbl:'LED RGB', key:'led_rgb' },
+    { ico:'🌫️', lbl:'Neblina', key:'fog_light' },
+    { ico:'🌸', lbl:'Luz rosé', key:'pink_light' },
+    { ico:'⏭️', lbl:'Pular', key:null },
+  ],
+  style: [
+    { ico:'📷', lbl:'Hiper-realista', key:'photoreal' },
+    { ico:'👗', lbl:'Editorial', key:'editorial' },
+    { ico:'🎬', lbl:'Cinemático', key:'cinematic' },
+    { ico:'🖼️', lbl:'Fine art', key:'fine_art' },
+    { ico:'📽️', lbl:'Filme vintage', key:'vintage_film' },
+    { ico:'🎭', lbl:'Noir', key:'noir' },
+    { ico:'💎', lbl:'Glamour', key:'glamour' },
+    { ico:'🌿', lbl:'Lifestyle', key:'lifestyle' },
+    { ico:'🌹', lbl:'Boudoir', key:'boudoir_style' },
+    { ico:'⚡', lbl:'Esportivo', key:'sport_style' },
+    { ico:'🌀', lbl:'Surreal', key:'surreal' },
+    { ico:'⬜', lbl:'Minimalista', key:'minimalist' },
+    { ico:'⏭️', lbl:'Pular', key:null },
+  ],
+  lens: [
+    { ico:'🔭', lbl:'85mm retrato', key:'portrait_85' },
+    { ico:'📸', lbl:'35mm editorial', key:'editorial_35' },
+    { ico:'🌐', lbl:'24mm grande angular', key:'wide_24' },
+    { ico:'🔎', lbl:'135mm tele', key:'telephoto_135' },
+    { ico:'🔬', lbl:'100mm macro', key:'macro_100' },
+    { ico:'📷', lbl:'50mm padrão', key:'standard_50' },
+    { ico:'🏞️', lbl:'16mm ultra wide', key:'wide_16' },
+    { ico:'🎨', lbl:'Tilt-shift', key:'tilt_shift' },
+    { ico:'🎥', lbl:'Anamórfico', key:'anamorphic' },
+    { ico:'🐟', lbl:'Olho de peixe', key:'fisheye' },
+    { ico:'⏭️', lbl:'Pular', key:null },
+  ],
 };
 
 const WZ_SUGGESTIONS = {
@@ -3628,6 +3774,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['long','beach_waves','blonde_highlights','wet_hair','tied','ponytail','curly'],
     body:     ['slim','athletic','curvy','hourglass'],
     scenario: ['beach','pool','hotel','luxury','infinity_pool','ocean_sunset','rooftop_pool','night_beach','spa','sunroom','garden','studio','cabin'],
+    lighting: ['golden_hour','sunset','pink_light','window_light','studio_soft','backlight'],
+    style:    ['editorial','glamour','photoreal','cinematic'],
+    lens:     ['portrait_85','editorial_35','telephoto_135'],
   },
   brunette: {
     outfit:   ['lingerie','bra_panty','corset','bodysuit','dress','jeans'],
@@ -3636,6 +3785,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['long','curly','dark'],
     body:     ['curvy','voluptuous'],
     scenario: ['boudoir','hotel','rooftop','city'],
+    lighting: ['studio_hard','neon_light','window_light','candle'],
+    style:    ['boudoir_style','cinematic','editorial','glamour'],
+    lens:     ['portrait_85','telephoto_135','editorial_35'],
   },
   redhead: {
     outfit:   ['lingerie','babydoll','sheer','dress','stockings'],
@@ -3644,6 +3796,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['curly','long','red_fire'],
     body:     ['slim','petite'],
     scenario: ['forest','hotel','vintage_room','cabin'],
+    lighting: ['window_light','golden_hour','candle','backlight'],
+    style:    ['fine_art','vintage_film','editorial','cinematic'],
+    lens:     ['portrait_85','macro_100','editorial_35'],
   },
   asian: {
     outfit:   ['kimono','sheer','lingerie','dress','bodysuit'],
@@ -3652,6 +3807,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['straight','black_straight','long'],
     body:     ['slim','petite'],
     scenario: ['hotel','garden','studio','luxury'],
+    lighting: ['studio_soft','pink_light','window_light','neon_light'],
+    style:    ['editorial','fine_art','cinematic','minimalist'],
+    lens:     ['portrait_85','macro_100','telephoto_135'],
   },
   latina: {
     outfit:   ['microbikini','bikini','short_lycra','crop','dancer'],
@@ -3660,6 +3818,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['long','curly','beach_waves'],
     body:     ['curvy','voluptuous','athletic'],
     scenario: ['beach','pool','infinity_pool','ocean_sunset'],
+    lighting: ['golden_hour','sunset','overhead_sun','backlight'],
+    style:    ['editorial','lifestyle','sport_style','cinematic'],
+    lens:     ['wide_24','editorial_35','portrait_85'],
   },
   mature: {
     outfit:   ['gown','lingerie','silk_robe','nightgown','corset'],
@@ -3668,6 +3829,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['platinum','long','tied'],
     body:     ['hourglass','curvy'],
     scenario: ['hotel','luxury','rooftop','restaurant'],
+    lighting: ['studio_soft','window_light','pink_light','candle'],
+    style:    ['glamour','editorial','fine_art','cinematic'],
+    lens:     ['portrait_85','telephoto_135','standard_50'],
   },
   black: {
     outfit:   ['latex','bodysuit','bikini','crop','dancer'],
@@ -3676,6 +3840,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['afro','long','tied'],
     body:     ['curvy','voluptuous','athletic'],
     scenario: ['studio','rooftop','neon_party','city'],
+    lighting: ['neon_light','studio_hard','led_rgb','blue_hour'],
+    style:    ['editorial','cinematic','glamour','sport_style'],
+    lens:     ['wide_24','portrait_85','editorial_35'],
   },
   european: {
     outfit:   ['dress','longdress','gown','lingerie','blazer'],
@@ -3684,6 +3851,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['long','beach_waves','tied'],
     body:     ['slim','hourglass'],
     scenario: ['hotel','cathedral','castle','restaurant'],
+    lighting: ['window_light','studio_soft','golden_hour','overcast'],
+    style:    ['fine_art','editorial','minimalist','cinematic'],
+    lens:     ['portrait_85','telephoto_135','standard_50'],
   },
   fitness: {
     outfit:   ['sport_bra_set','yoga','short_lycra','biker_shorts','dance_leotard'],
@@ -3692,6 +3862,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['tied','ponytail','long'],
     body:     ['athletic','slim'],
     scenario: ['studio','rooftop_pool','pool','garden'],
+    lighting: ['studio_hard','overhead_sun','backlight','led_rgb'],
+    style:    ['sport_style','editorial','cinematic','lifestyle'],
+    lens:     ['wide_24','editorial_35','portrait_85'],
   },
   goth: {
     outfit:   ['latex','corset','bodystocking','vampire','witch','mesh'],
@@ -3700,6 +3873,9 @@ const WZ_SUGGESTIONS = {
     hair:     ['long','black_straight','tied'],
     body:     ['slim','petite'],
     scenario: ['darkroom','cathedral','forest_night','cabin'],
+    lighting: ['moonlight','studio_hard','candle','fog_light'],
+    style:    ['noir','cinematic','fine_art','surreal'],
+    lens:     ['portrait_85','macro_100','wide_24'],
   },
 };
 
@@ -3791,10 +3967,10 @@ function wzSelect(step, label, fill, key, type, suggest) {
       const sc = document.querySelector('.echip[data-key="' + key + '"]');
       if (sc) sc.classList.add('on');
     } else {
-      const selClass = { outfit:'ochip', pose:'pchip', angle:'achip', hair:'hchip', body:'bchip' }[type];
+      const selClass = { outfit:'ochip', pose:'pchip', angle:'achip', hair:'hchip', body:'bchip', lighting:'lchip', style:'stchip', lens:'lnchip' }[type];
       if (selClass) {
         document.querySelectorAll('.' + selClass + '.on').forEach(c => c.classList.remove('on'));
-        const attrMap = { outfit:'outfit', pose:'pose', angle:'angle', hair:'hair', body:'body' };
+        const attrMap = { outfit:'outfit', pose:'pose', angle:'angle', hair:'hair', body:'body', lighting:'light', style:'style', lens:'lens' };
         const target = document.querySelector('.' + selClass + '[data-' + attrMap[type] + '="' + key + '"]');
         if (target) target.classList.add('on');
       }
@@ -3833,6 +4009,22 @@ function wzSurprise() {
   const keys = Object.keys(COMBOS);
   const k = keys[Math.floor(Math.random() * keys.length)];
   applyCombo(k);
+  // Pick random lighting, style and lens
+  const lightKeys = Object.keys(LIGHT_MAP);
+  const styleKeys = Object.keys(STYLE_MAP);
+  const lensKeys  = Object.keys(LENS_MAP);
+  const randLight = lightKeys[Math.floor(Math.random() * lightKeys.length)];
+  const randStyle = styleKeys[Math.floor(Math.random() * styleKeys.length)];
+  const randLens  = lensKeys[Math.floor(Math.random() * lensKeys.length)];
+  document.querySelectorAll('.lchip.on').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.stchip.on').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.lnchip.on').forEach(c => c.classList.remove('on'));
+  const lc = document.querySelector('.lchip[data-light="' + randLight + '"]');
+  const sc = document.querySelector('.stchip[data-style="' + randStyle + '"]');
+  const nc = document.querySelector('.lnchip[data-lens="'  + randLens  + '"]');
+  if (lc) lc.classList.add('on');
+  if (sc) sc.classList.add('on');
+  if (nc) nc.classList.add('on');
   WZ.step = WZ.total + 1;
   const ochip = document.querySelector('.ochip.on');
   const pchip = document.querySelector('.pchip.on');
@@ -3840,12 +4032,16 @@ function wzSurprise() {
   const hchip = document.querySelector('.hchip.on');
   const bchip = document.querySelector('.bchip.on');
   WZ.answers = {
-    1: { label: '🎲 Aleatório' },
-    2: { label: ochip ? ochip.textContent.trim() : '—' },
-    3: { label: pchip ? pchip.textContent.trim() : '—' },
-    4: { label: achip ? achip.textContent.trim() : '—' },
-    5: { label: hchip ? hchip.textContent.trim() : '—' },
-    6: { label: bchip ? bchip.textContent.trim() : '—' },
+    1:  { label: '🎲 Aleatório' },
+    2:  { label: ochip ? ochip.textContent.trim() : '—' },
+    3:  { label: pchip ? pchip.textContent.trim() : '—' },
+    4:  { label: achip ? achip.textContent.trim() : '—' },
+    5:  { label: hchip ? hchip.textContent.trim() : '—' },
+    6:  { label: bchip ? bchip.textContent.trim() : '—' },
+    7:  { label: '—' },
+    8:  { label: lc ? lc.textContent.trim() : '—' },
+    9:  { label: sc ? sc.textContent.trim() : '—' },
+    10: { label: nc ? nc.textContent.trim() : '—' },
   };
   wzRender();
   updateLivePreview();
