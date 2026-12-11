@@ -131,7 +131,7 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
 /* ── Result card ── */
 .result-card{background:var(--surface);border:1px solid var(--border-lit);border-radius:var(--radius);padding:20px;animation:fadeUp .35s ease}
 .result-card h3{font-family:'Palatino Linotype',Georgia,serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.result-card .entity-name{font-size:1.5rem;color:var(--gold);margin-bottom:4px;font-style:italic;font-family:'Palatino Linotype',Georgia,serif;font-weight:700;text-shadow:0 0 12px rgba(201,134,10,.4)}
+.result-card .entity-name{font-size:2rem;color:var(--gold);margin-bottom:4px;font-family:'Caveat',cursive;font-weight:700;text-shadow:0 0 12px rgba(201,134,10,.4)}
 .result-card .entity-name-sub{font-size:.7rem;color:var(--text);letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;opacity:.8}
 .assinatura{margin-top:16px;padding-top:12px;border-top:1px solid var(--border-lit);text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-family:'Palatino Linotype',Georgia,serif;font-style:italic}
 .chip.sugg{border-color:var(--gold);color:var(--gold);background:rgba(201,134,10,.08)}
@@ -774,7 +774,98 @@ function pickOption(idx, label, val, chipsEl, opt) {
     }
   }
 
-  setTimeout(() => showStep(idx + 1), 300);
+  if (step.id === 'entidade' && val !== '__skip__') {
+    setTimeout(() => showComboStep(), 300);
+  } else {
+    setTimeout(() => showStep(idx + 1), 300);
+  }
+}
+
+// ── DALL-E 3 sanitizer ─────────────────────────────────────────────────
+function cleanForDALLE(text) {
+  if (!text) return '';
+  let t = text;
+
+  // Strip SD weight syntax (word:1.4) → word
+  t = t.replace(/\(([^()]+):\d+(?:\.\d+)?\)/g, '$1');
+
+  // Explicit sexual acts
+  t = t.replace(/\bblowjob\b[^,]*/gi, '');
+  t = t.replace(/\bpenetrat\w+[^,]*/gi, '');
+  t = t.replace(/\borgasm\b[^,]*/gi, '');
+  t = t.replace(/\bmasturbat\w+[^,]*/gi, '');
+  t = t.replace(/\bporn\w*/gi, '');
+  t = t.replace(/\berotic\b/gi, 'sensual artistic');
+  t = t.replace(/\bexplicit\b/gi, '');
+  t = t.replace(/\bnsfw\b/gi, '');
+  t = t.replace(/\bsexual\b/gi, '');
+
+  // Nudity terms → artistic equivalents
+  t = t.replace(/\bfully\s+nude\b/gi, 'figure study');
+  t = t.replace(/\bnaked\b/gi, 'undraped figure');
+  t = t.replace(/\bnudity\b/gi, 'figurative art');
+  t = t.replace(/\bnude\b/gi, 'figurative');
+  t = t.replace(/\btopless\b/gi, 'bare-shouldered');
+
+  // Genitalia
+  t = t.replace(/\bvulva\b[^,]*/gi, '');
+  t = t.replace(/\bvagina\b[^,]*/gi, '');
+  t = t.replace(/\bpenis\b[^,]*/gi, '');
+  t = t.replace(/\bgenitali[^,]*/gi, '');
+  t = t.replace(/\bcrotch\b[^,]*/gi, '');
+
+  // Body — semantically blocked
+  t = t.replace(/\b(large|big|huge|perky|round|bare)\s+breasts?\b[^,]*/gi, 'natural figure');
+  t = t.replace(/\bbreasts?\b[^,]*/gi, 'chest');
+  t = t.replace(/\bnipple\w*[^,]*/gi, '');
+
+  // Demonic / horror terms → dark fantasy equivalents
+  t = t.replace(/\bsatanic\b/gi, 'occult');
+  t = t.replace(/\bsatan\b/gi, 'dark deity');
+  t = t.replace(/\blucifer\b/gi, 'fallen angel');
+  t = t.replace(/\bdemonic\b/gi, 'dark mythological');
+  t = t.replace(/\binfernal\b/gi, 'underworld');
+  t = t.replace(/\bhellish\b/gi, 'dark fantasy');
+  t = t.replace(/\bgore\b[^,]*/gi, '');
+  t = t.replace(/\bgory\b[^,]*/gi, '');
+  t = t.replace(/\bmutilat\w+[^,]*/gi, '');
+  t = t.replace(/\bdecapitat\w+[^,]*/gi, '');
+  t = t.replace(/\bcannibal\w*[^,]*/gi, '');
+  t = t.replace(/\btorture\b[^,]*/gi, '');
+
+  // Strip SD tokens that DALL-E ignores / flags
+  t = t.replace(/--ar\s+[\d:]+/gi, '');
+  t = t.replace(/--artes-espirituais/gi, '');
+  t = t.replace(/\bphysically based rendering\b/gi, 'photorealistic rendering');
+
+  // Cleanup artifacts
+  t = t.replace(/,(\s*,)+/g, ',').replace(/\s{2,}/g, ' ').trim();
+  t = t.replace(/^[,\s]+|[,\s]+$/g, '');
+  return t;
+}
+
+function buildPromptDalle() {
+  const ent = currentEntity || {};
+  const name = ent.name_en || ent.name || answers.entidade || 'spiritual entity';
+  const nameSafe = name.replace(/[(),]/g, '');
+  const parts = [];
+
+  // Natural language lead for DALL-E 3
+  const catLabel = (CAT_LABELS[answers.categoria] || answers.categoria || 'spiritual entity').toLowerCase();
+  parts.push(`Artistic illustration of ${nameSafe}, a ${catLabel} from Afro-Brazilian spiritual tradition.`);
+  if (ent.desc_en) parts.push(ent.desc_en);
+  else if (ent.desc) parts.push(ent.desc);
+
+  // Visual choices — sanitized
+  if (answers.estilo)     parts.push(cleanForDALLE(answers.estilo));
+  if (answers.composicao) parts.push(cleanForDALLE(answers.composicao));
+  if (answers.luz)        parts.push(cleanForDALLE(answers.luz));
+  if (answers.atmosfera)  parts.push(cleanForDALLE(answers.atmosfera));
+  if (answers.extra)      parts.push(cleanForDALLE(answers.extra));
+  if (ent.local_en)       parts.push(`Set in ${ent.local_en}.`);
+
+  parts.push('highly detailed, masterpiece quality, fine art');
+  return parts.filter(Boolean).join(' ');
 }
 
 // ── Prompt builders ────────────────────────────────────────────────────
@@ -1098,6 +1189,258 @@ function loadHistItem(i) {
   `;
   chat.appendChild(card);
   scrollBot();
+}
+
+// ── Combo suggestions (estilo + composicao + luz + atmosfera) ──────────
+const COMBOS_BY_CAT = {
+  orixa: [
+    {label:'🌊 Majestoso e divino', e:STEPS[2].qr[4].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[6].val, a:STEPS[5].qr[2].val},
+    {label:'⚡ Épico panorâmico', e:STEPS[2].qr[2].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+    {label:'👑 Simetria sagrada', e:STEPS[2].qr[0].val, c:STEPS[3].qr[8].val, l:STEPS[4].qr[12].val, a:STEPS[5].qr[1].val},
+    {label:'🌅 Contraluz crepuscular', e:STEPS[2].qr[0].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[2].val},
+    {label:'🕯️ Fotorrealismo ritual', e:STEPS[2].qr[0].val, c:STEPS[3].qr[1].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+    {label:'🌈 Vitrô celestial', e:STEPS[2].qr[11].val, c:STEPS[3].qr[8].val, l:STEPS[4].qr[11].val, a:STEPS[5].qr[3].val},
+  ],
+  exu: [
+    {label:'🔥 Infernal dramático', e:STEPS[2].qr[2].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[8].val, a:STEPS[5].qr[0].val},
+    {label:'🤳 POV intenso', e:STEPS[2].qr[0].val, c:STEPS[3].qr[0].val, l:STEPS[4].qr[3].val, a:STEPS[5].qr[9].val},
+    {label:'⬆️ Low angle poderoso', e:STEPS[2].qr[1].val, c:STEPS[3].qr[4].val, l:STEPS[4].qr[2].val, a:STEPS[5].qr[9].val},
+    {label:'🖤 Silhueta sombria', e:STEPS[2].qr[8].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[3].val, a:STEPS[5].qr[0].val},
+    {label:'⛧ Occult gravura', e:STEPS[2].qr[6].val, c:STEPS[3].qr[8].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+    {label:'💀 Horror atmosférico', e:STEPS[2].qr[12].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[5].val, a:STEPS[5].qr[4].val},
+  ],
+  pombo: [
+    {label:'🌹 Sensual e mística', e:STEPS[2].qr[0].val, c:STEPS[3].qr[1].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[12].val},
+    {label:'🪞 Reflexo dramático', e:STEPS[2].qr[2].val, c:STEPS[3].qr[8].val, l:STEPS[4].qr[3].val, a:STEPS[5].qr[12].val},
+    {label:'🌕 Lua e névoa', e:STEPS[2].qr[8].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[1].val, a:STEPS[5].qr[1].val},
+    {label:'🕯️ Boudoir ritual', e:STEPS[2].qr[0].val, c:STEPS[3].qr[2].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[8].val},
+    {label:'🌅 Silhueta crepúsculo', e:STEPS[2].qr[0].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[12].val},
+    {label:'💎 Mística etérea', e:STEPS[2].qr[7].val, c:STEPS[3].qr[10].val, l:STEPS[4].qr[4].val, a:STEPS[5].qr[1].val},
+  ],
+  bruxa: [
+    {label:'🌙 Noturna sombria', e:STEPS[2].qr[8].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[1].val, a:STEPS[5].qr[0].val},
+    {label:'⬆️ Low angle intimidante', e:STEPS[2].qr[2].val, c:STEPS[3].qr[4].val, l:STEPS[4].qr[5].val, a:STEPS[5].qr[4].val},
+    {label:'🌀 Surrealismo onírico', e:STEPS[2].qr[13].val, c:STEPS[3].qr[10].val, l:STEPS[4].qr[4].val, a:STEPS[5].qr[8].val},
+    {label:'🔥 Fogueira ritualística', e:STEPS[2].qr[0].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+    {label:'🕸️ Gótico sombrio', e:STEPS[2].qr[12].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[8].val, a:STEPS[5].qr[4].val},
+    {label:'🌿 Natural e ancestral', e:STEPS[2].qr[7].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[1].val, a:STEPS[5].qr[3].val},
+  ],
+  demonio: [
+    {label:'🔥 Inferno ardente', e:STEPS[2].qr[2].val, c:STEPS[3].qr[4].val, l:STEPS[4].qr[8].val, a:STEPS[5].qr[7].val},
+    {label:'💀 Horror abissal', e:STEPS[2].qr[12].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[8].val, a:STEPS[5].qr[4].val},
+    {label:'⬆️ Colossus low angle', e:STEPS[2].qr[1].val, c:STEPS[3].qr[4].val, l:STEPS[4].qr[2].val, a:STEPS[5].qr[7].val},
+    {label:'⚡ Tempestade elétrica', e:STEPS[2].qr[8].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[5].val, a:STEPS[5].qr[13].val},
+    {label:'🖤 Silhueta infernal', e:STEPS[2].qr[8].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[8].val, a:STEPS[5].qr[0].val},
+    {label:'🌀 Caos apocalíptico', e:STEPS[2].qr[14].val, c:STEPS[3].qr[11].val, l:STEPS[4].qr[5].val, a:STEPS[5].qr[7].val},
+  ],
+  preto: [
+    {label:'🕯️ Fotorrealismo íntimo', e:STEPS[2].qr[0].val, c:STEPS[3].qr[1].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[5].val},
+    {label:'📖 Iluminura sacra', e:STEPS[2].qr[9].val, c:STEPS[3].qr[8].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+    {label:'🌅 Crepúsculo sereno', e:STEPS[2].qr[0].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[5].val},
+    {label:'🎭 Narrativa ancestral', e:STEPS[2].qr[5].val, c:STEPS[3].qr[9].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+    {label:'🌿 Natural e contemplativo', e:STEPS[2].qr[7].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[5].val},
+    {label:'💡 Studio clássico', e:STEPS[2].qr[0].val, c:STEPS[3].qr[2].val, l:STEPS[4].qr[10].val, a:STEPS[5].qr[3].val},
+  ],
+  caboclo: [
+    {label:'🏹 Natureza épica', e:STEPS[2].qr[2].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[2].val},
+    {label:'🌾 Guerreiro panorâmico', e:STEPS[2].qr[0].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[9].val},
+    {label:'⬆️ Low angle heroico', e:STEPS[2].qr[2].val, c:STEPS[3].qr[4].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[9].val},
+    {label:'🌅 Silhueta pôr do sol', e:STEPS[2].qr[0].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[9].val, a:STEPS[5].qr[2].val},
+    {label:'🌿 Floresta ancestral', e:STEPS[2].qr[8].val, c:STEPS[3].qr[7].val, l:STEPS[4].qr[1].val, a:STEPS[5].qr[3].val},
+    {label:'⚡ Tempestade guerreira', e:STEPS[2].qr[8].val, c:STEPS[3].qr[11].val, l:STEPS[4].qr[5].val, a:STEPS[5].qr[9].val},
+  ],
+};
+const COMBOS_DEFAULT = [
+  {label:'🕯️ Fotorrealismo clássico', e:STEPS[2].qr[0].val, c:STEPS[3].qr[1].val, l:STEPS[4].qr[0].val, a:STEPS[5].qr[3].val},
+  {label:'⬆️ Majestoso low angle', e:STEPS[2].qr[2].val, c:STEPS[3].qr[4].val, l:STEPS[4].qr[6].val, a:STEPS[5].qr[2].val},
+  {label:'🖤 Sombrio e intenso', e:STEPS[2].qr[8].val, c:STEPS[3].qr[6].val, l:STEPS[4].qr[8].val, a:STEPS[5].qr[0].val},
+  {label:'🌕 Noturno e místico', e:STEPS[2].qr[8].val, c:STEPS[3].qr[3].val, l:STEPS[4].qr[1].val, a:STEPS[5].qr[1].val},
+  {label:'👑 Simétrico e sagrado', e:STEPS[2].qr[11].val, c:STEPS[3].qr[8].val, l:STEPS[4].qr[11].val, a:STEPS[5].qr[3].val},
+  {label:'🌀 Onírico e surreal', e:STEPS[2].qr[13].val, c:STEPS[3].qr[10].val, l:STEPS[4].qr[4].val, a:STEPS[5].qr[8].val},
+];
+
+function showComboStep() {
+  const cat = answers.categoria;
+  const combos = COMBOS_BY_CAT[cat] || COMBOS_DEFAULT;
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    appendBotMsg('✨ Combinações de estilo recomendadas para esta entidade:');
+    const comboWrap = document.createElement('div');
+    comboWrap.className = 'chips-wrap combo-chips';
+
+    let manualSection = null;
+
+    combos.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'chip chip-combo';
+      btn.textContent = c.label;
+      btn.onclick = () => {
+        disableChipsEl(comboWrap);
+        answers.estilo = c.e;
+        answers.composicao = c.c;
+        answers.luz = c.l;
+        answers.atmosfera = c.a;
+        appendUserMsg(c.label);
+        setTimeout(() => showStep(STEPS.findIndex(s => s.id === 'extra')), 300);
+      };
+      comboWrap.appendChild(btn);
+    });
+
+    const skipBtn = document.createElement('button');
+    skipBtn.className = 'chip skip';
+    skipBtn.textContent = '— Escolher manualmente —';
+    skipBtn.onclick = () => {
+      disableChipsEl(comboWrap);
+      manualSection.style.display = '';
+      window.scrollTo(0, document.body.scrollHeight);
+    };
+    comboWrap.appendChild(skipBtn);
+    chat.appendChild(comboWrap);
+
+    // Manual section hidden initially
+    manualSection = document.createElement('div');
+    manualSection.style.display = 'none';
+    chat.appendChild(manualSection);
+
+    // Show steps 2,3,4,5 (estilo,composicao,luz,atmosfera) sequentially
+    function showManualStep(stepIdx, container) {
+      if (stepIdx > STEPS.findIndex(s => s.id === 'atmosfera')) {
+        setTimeout(() => showStep(STEPS.findIndex(s => s.id === 'extra')), 300);
+        return;
+      }
+      const step = STEPS[stepIdx];
+      const opts = withSuggestions(step.qr);
+      const lbl = document.createElement('div');
+      lbl.className = 'msg bot';
+      lbl.innerHTML = `<div class="avatar">⛧</div><div class="bubble">${step.ask}</div>`;
+      container.appendChild(lbl);
+      const wrap = document.createElement('div');
+      wrap.className = 'chips-wrap';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (opt._sugg ? ' sugg' : '');
+        btn.textContent = opt.label;
+        btn.onclick = () => {
+          disableChipsEl(wrap);
+          answers[step.id] = opt.val;
+          appendUserMsg(opt.label.replace(/^✦ /,''));
+          if (opt.tags) opt.tags.forEach(t => activeTags.add(t));
+          showManualStep(stepIdx + 1, container);
+        };
+        wrap.appendChild(btn);
+      });
+      container.appendChild(wrap);
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+    showManualStep(STEPS.findIndex(s => s.id === 'estilo'), manualSection);
+
+    scrollBot();
+  }, 400);
+}
+
+function disableChipsEl(wrap) {
+  wrap.querySelectorAll('.chip').forEach(c => { c.disabled = true; c.style.opacity = '0.4'; });
+}
+
+// ── Global search ───────────────────────────────────────────────────────
+let gsTimer = null;
+function onGlobalSearch(val) {
+  document.getElementById('gs-clear').style.display = val ? '' : 'none';
+  clearTimeout(gsTimer);
+  gsTimer = setTimeout(() => renderGsResults(val), 200);
+}
+function clearGlobalSearch() {
+  document.getElementById('global-search').value = '';
+  document.getElementById('gs-clear').style.display = 'none';
+  document.getElementById('gs-results').style.display = 'none';
+}
+function renderGsResults(query) {
+  const box = document.getElementById('gs-results');
+  const q = query.trim().toLowerCase();
+  if (!q) { box.style.display = 'none'; return; }
+  const words = q.split(/\s+/);
+  const matches = [];
+  Object.entries(ENTITIES).forEach(([cat, list]) => {
+    list.forEach(ent => {
+      const hay = [ent.name, ent.name_en, ent.desc, ent.desc_en, cat]
+        .filter(Boolean).join(' ').toLowerCase();
+      if (words.every(w => hay.includes(w))) {
+        matches.push({ ...ent, _cat: cat });
+      }
+    });
+  });
+  box.innerHTML = '';
+  if (!matches.length) {
+    box.innerHTML = `<div class="gs-empty">Nenhuma entidade encontrada para "${q}"</div>`;
+  } else {
+    matches.slice(0, 20).forEach(ent => {
+      const el = document.createElement('div');
+      el.className = 'gs-item';
+      const icon = CAT_ICONS[ent._cat] || '⛧';
+      const catLabel = CAT_LABELS[ent._cat] || ent._cat;
+      el.innerHTML = `<div class="gs-item-icon">${icon}</div><div class="gs-item-info"><div class="gs-item-name">${ent.name}</div><div class="gs-item-desc">${ent.desc || ent.desc_en || ''}</div><div class="gs-item-cat">${catLabel}</div></div>`;
+      el.onclick = () => selectGsEntity(ent);
+      box.appendChild(el);
+    });
+  }
+  box.style.display = '';
+}
+function selectGsEntity(ent) {
+  clearGlobalSearch();
+  answers = {};
+  currentEntity = null;
+  currentStep = 0;
+  activeTags.clear();
+  chat.innerHTML = '';
+  answers.categoria = ent._cat;
+  answers.entidade = ent.name;
+  currentEntity = ent;
+  appendUserMsg(`${CAT_ICONS[ent._cat] || '⛧'} ${ent.name}`);
+  updateProgress();
+  setTimeout(() => showComboStep(), 300);
+}
+document.addEventListener('click', e => {
+  if (!document.getElementById('global-search-wrap').contains(e.target))
+    document.getElementById('gs-results').style.display = 'none';
+});
+
+// ── Surpreenda-me ───────────────────────────────────────────────────────
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function surpresaFlow() {
+  answers = {};
+  currentEntity = null;
+  currentStep = 0;
+  activeTags.clear();
+  chat.innerHTML = '';
+  updateProgress();
+
+  // Pick random categoria that has entities
+  const catsWithEntities = Object.entries(ENTITIES).filter(([,list]) => list.length > 0);
+  if (!catsWithEntities.length) { startFlow(); return; }
+  const [cat, list] = pickRandom(catsWithEntities);
+  const ent = pickRandom(list);
+  answers.categoria = cat;
+  answers.entidade = ent.name;
+  currentEntity = ent;
+
+  // Pick random options for estilo, composicao, luz, atmosfera (skip extra)
+  const estiloOpts = STEPS[2].qr.filter(o => o.val !== '__skip__');
+  const compOpts   = STEPS[3].qr.filter(o => o.val !== '__skip__');
+  const luzOpts    = STEPS[4].qr.filter(o => o.val !== '__skip__');
+  const atmOpts    = STEPS[5].qr.filter(o => o.val !== '__skip__');
+  answers.estilo     = pickRandom(estiloOpts).val;
+  answers.composicao = pickRandom(compOpts).val;
+  answers.luz        = pickRandom(luzOpts).val;
+  answers.atmosfera  = pickRandom(atmOpts).val;
+  answers.extra      = '';
+
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    appendBotMsg(`🎲 Sorteado! Invocando <strong>${CAT_ICONS[cat] || '⛧'} ${ent.name}</strong> (${CAT_LABELS[cat]}) com estilo aleatório…`);
+    setTimeout(() => showResult(), 600);
+  }, 500);
 }
 
 // ── Restart ────────────────────────────────────────────────────────────
