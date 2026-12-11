@@ -1,0 +1,12 @@
+name = "espiritual-img"
+main = "workers/espiritual-img.ts"
+compatibility_date = "2024-09-23"
+
+[ai]
+binding = "AI"
+
+[vars]
+ALLOWED_ORIGIN = "https://promptespiritual.vercel.app"
+
+# Para testar localmente: wrangler dev --config workers/wrangler-espiritual-img.toml
+# Para deploy: wrangler deploy --config workers/wrangler-espiritual-img.toml

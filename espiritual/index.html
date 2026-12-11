@@ -3,8 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal das Sombras — Gerador Chat</title>
-<meta name="description" content="Gere prompts espirituais para Umbanda, Quimbanda e o mundo afro-brasileiro em formato de conversa.">
+<title>Portal das Sombras — Gerador Espiritual</title>
+
+<!-- SEO básico -->
+<meta name="description" content="Gere prompts espirituais profissionais para Umbanda, Quimbanda e espiritualidade afro-brasileira. Pronto para Midjourney, DALL-E 3 e Stable Diffusion.">
+<meta name="keywords" content="prompts espirituais, umbanda, quimbanda, exu, pomba-gira, orixá, midjourney, dall-e, stable diffusion, arte espiritual">
+<meta name="author" content="Portal das Sombras">
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://promptespiritual.vercel.app/">
+<meta property="og:title" content="Portal das Sombras — Gerador Espiritual">
+<meta property="og:description" content="Crie prompts de IA para entidades espirituais: Exus, Pombas-Gira, Orixás e muito mais. Formatos prontos para Midjourney, DALL-E 3 e Stable Diffusion.">
+<meta property="og:image" content="https://promptespiritual.vercel.app/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Portal das Sombras">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://promptespiritual.vercel.app/">
+<meta name="twitter:title" content="Portal das Sombras — Gerador Espiritual">
+<meta name="twitter:description" content="Crie prompts de IA para entidades espirituais: Exus, Pombas-Gira, Orixás e muito mais.">
+<meta name="twitter:image" content="https://promptespiritual.vercel.app/og-image.png">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://promptespiritual.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛧</text></svg>">
+
 <style>
 :root {
   --bg:      #110A0D;
@@ -28,6 +53,8 @@
   --chip-active: #C8320A;
   --radius: 14px;
   --r-chip: 24px;
+  --green: #1E6B2E;
+  --green-lit: #2E9B44;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -40,6 +67,13 @@ header h1{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp
 header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gold);margin-bottom:4px}
 .header-sub{font-size:.72rem;color:var(--muted);letter-spacing:.08em;margin-top:4px}
 
+/* ── Search bar global ── */
+.search-wrap{max-width:700px;margin:12px auto 0;width:100%;padding:0 16px;position:relative}
+.search-wrap input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-chip);padding:9px 16px 9px 36px;color:var(--text);font-family:Georgia,serif;font-size:.85rem;outline:none;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--border-lit)}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-icon{position:absolute;left:28px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none}
+
 /* ── Progress bar ── */
 .progress-wrap{padding:10px 16px 0;max-width:700px;margin:0 auto;width:100%}
 .progress-bar{height:2px;background:var(--border);border-radius:2px;overflow:hidden}
@@ -47,7 +81,7 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
 .progress-label{font-size:.65rem;color:var(--muted);letter-spacing:.15em;text-align:right;margin-top:4px;text-transform:uppercase}
 
 /* ── Chat window ── */
-#chat{flex:1;max-width:700px;width:100%;margin:0 auto;padding:16px 16px 120px;display:flex;flex-direction:column;gap:18px}
+#chat{flex:1;max-width:700px;width:100%;margin:0 auto;padding:16px 16px 130px;display:flex;flex-direction:column;gap:18px}
 
 /* ── Messages ── */
 .msg{display:flex;gap:10px;align-items:flex-start;animation:fadeUp .3s ease}
@@ -65,11 +99,20 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
 
 /* ── Chips ── */
 .chips-wrap{padding:0 0 0 40px;display:flex;flex-wrap:wrap;gap:10px;animation:fadeUp .3s ease .1s both}
+
+/* ── Entity search within step ── */
+.entity-search-wrap{padding:0 0 8px 40px;animation:fadeUp .2s ease}
+.entity-search-wrap input{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-chip);padding:8px 14px;color:var(--text);font-family:Georgia,serif;font-size:.82rem;outline:none;width:100%;max-width:360px;transition:border-color .2s}
+.entity-search-wrap input:focus{border-color:var(--border-lit)}
+.entity-search-wrap input::placeholder{color:var(--muted)}
+.entity-count{font-size:.62rem;color:var(--muted);margin-top:4px;letter-spacing:.1em}
+
 .chip{padding:10px 20px;background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:var(--r-chip);color:var(--text);font-family:Georgia,serif;font-size:.9rem;cursor:pointer;transition:all .18s;white-space:nowrap;outline:none}
 .chip:hover{background:var(--chip-hover);border-color:var(--border-lit);color:var(--text)}
 .chip.selected{background:var(--ember);border-color:var(--ember);color:#fff}
 .chip.skip{border-color:var(--dim);color:var(--muted)}
 .chip.skip:hover{border-color:var(--border-lit);color:var(--text)}
+.chip.hidden{display:none}
 
 /* ── Free input ── */
 .free-wrap{padding:0 0 0 40px;display:flex;gap:8px;animation:fadeUp .3s ease .15s both}
@@ -91,23 +134,47 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
 .result-card .entity-name{font-size:1.5rem;color:var(--gold);margin-bottom:4px;font-style:italic;font-family:'Palatino Linotype',Georgia,serif;font-weight:700;text-shadow:0 0 12px rgba(201,134,10,.4)}
 .result-card .entity-name-sub{font-size:.7rem;color:var(--text);letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;opacity:.8}
 .assinatura{margin-top:16px;padding-top:12px;border-top:1px solid var(--border-lit);text-align:center;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-family:'Palatino Linotype',Georgia,serif;font-style:italic}
-/* ── Affinity suggestion chips ── */
 .chip.sugg{border-color:var(--gold);color:var(--gold);background:rgba(201,134,10,.08)}
 .chip.sugg:hover{background:rgba(201,134,10,.18)}
 .prompt-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .prompt-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:.8rem;line-height:1.55;color:var(--text);white-space:pre-wrap;word-break:break-word;margin-bottom:14px}
 .result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.btn-act{padding:8px 16px;border-radius:var(--r-chip);border:1px solid var(--border-lit);background:transparent;color:var(--text);font-family:Georgia,serif;font-size:.78rem;cursor:pointer;transition:all .18s}
+.btn-act{padding:8px 16px;border-radius:var(--r-chip);border:1px solid var(--border-lit);background:transparent;color:var(--text);font-family:Georgia,serif;font-size:.78rem;cursor:pointer;transition:all .18s;position:relative}
 .btn-act:hover{background:var(--card);border-color:var(--gold)}
 .btn-act.primary{background:var(--ember);border-color:var(--ember);color:#fff}
 .btn-act.primary:hover{opacity:.9}
+.btn-act.copied{background:var(--green) !important;border-color:var(--green-lit) !important;color:#fff !important}
+.btn-act.share{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn-act.share:hover{opacity:.9}
 .divider-rune{text-align:center;color:var(--dim);font-size:.8rem;letter-spacing:.3em;margin:4px 0}
+
+/* ── Image generation area ── */
+.img-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.img-section-title{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.btn-generate{width:100%;padding:12px 20px;background:linear-gradient(135deg,var(--ember),#8B0000);border:none;border-radius:var(--radius);color:#fff;font-family:'Palatino Linotype',Georgia,serif;font-size:.95rem;cursor:pointer;transition:all .2s;letter-spacing:.05em}
+.btn-generate:hover{opacity:.88;transform:translateY(-1px)}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.img-status{font-size:.75rem;color:var(--muted);text-align:center;margin-top:8px;min-height:18px;letter-spacing:.05em}
+.img-result{margin-top:12px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border-lit);display:none}
+.img-result img{width:100%;display:block}
+.img-result-actions{display:flex;gap:8px;padding:8px;background:var(--surface)}
+.img-result-actions a{flex:1;text-align:center;padding:7px 12px;border-radius:var(--r-chip);border:1px solid var(--border-lit);color:var(--text);font-family:Georgia,serif;font-size:.75rem;text-decoration:none;transition:all .18s}
+.img-result-actions a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── Rate limit notice ── */
+.rate-notice{background:rgba(201,134,10,.08);border:1px solid var(--gold-dim);border-radius:8px;padding:10px 14px;font-size:.75rem;color:var(--gold);text-align:center;margin-top:8px;letter-spacing:.03em}
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:10px 24px;border-radius:var(--r-chip);font-family:Georgia,serif;font-size:.82rem;letter-spacing:.08em;z-index:200;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ── Bottom bar ── */
 #bottom-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(transparent,var(--bg) 30%);padding:20px 16px 20px;display:flex;justify-content:center;gap:10px;z-index:10}
 .bar-btn{padding:9px 20px;border-radius:var(--r-chip);border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:Georgia,serif;font-size:.78rem;cursor:pointer;transition:all .18s}
 .bar-btn:hover{border-color:var(--border-lit);color:var(--text)}
 .bar-btn.danger{border-color:var(--dim)}
+.bar-btn.surprise{border-color:var(--gold-dim);color:var(--gold)}
+.bar-btn.surprise:hover{border-color:var(--gold);background:rgba(201,134,10,.08)}
 
 /* ── History panel ── */
 #hist-panel{position:fixed;inset:0;background:rgba(10,5,8,.92);z-index:50;display:none;flex-direction:column}
@@ -134,10 +201,15 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
   .bubble{font-size:.85rem}
   .chip{font-size:.82rem;padding:9px 16px}
   header h1{font-size:1rem}
+  .result-actions{flex-direction:column}
+  .btn-act{text-align:center}
 }
 </style>
 </head>
 <body>
+
+<!-- Toast de feedback -->
+<div id="toast"></div>
 
 <!-- Loading screen -->
 <div id="loading">
@@ -157,15 +229,22 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
   <div class="header-sub">Prompts para Umbanda · Quimbanda · Espiritualidade</div>
 </header>
 
+<!-- Busca global -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="global-search" placeholder="Buscar entidade… (Exu, Iemanjá, Pombagira…)" oninput="onGlobalSearch(this.value)">
+</div>
+
 <div class="progress-wrap">
   <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-  <div class="progress-label" id="prog-label">Etapa 1 de 6</div>
+  <div class="progress-label" id="prog-label">Etapa 1 de 7</div>
 </div>
 
 <div id="chat"></div>
 
 <div id="bottom-bar">
   <button class="bar-btn" onclick="openHist()">📜 Histórico</button>
+  <button class="bar-btn surprise" onclick="surpriseMe()">🎲 Surpreenda-me</button>
   <button class="bar-btn danger" onclick="restartFlow()">↺ Recomeçar</button>
 </div>
 
@@ -181,6 +260,8 @@ header h1 span{display:block;font-size:.55em;letter-spacing:.3em;color:var(--gol
 <script>
 // ── Entity data store ──────────────────────────────────────────────────
 const BASE_URL = 'https://raw.githubusercontent.com/aandresoares53-bot/abc-resolve/claude/vercel-list-projects-acsxdg/promptespiritual-data';
+const IMAGE_WORKER_URL = 'https://espiritual-img.aandresoares53.workers.dev'; // Cloudflare Worker
+
 const CATS = ["orixa","exu","pombo","bruxa","demonio","egungun","eguns","malandro","baiano","preto","boiadeiro","ere","caboclo","cigano"];
 const CAT_LABELS = {
   orixa:'Orixá', exu:'Exu', pombo:'Pomba-Gira', bruxa:'Bruxa / Feiticeira',
@@ -199,7 +280,35 @@ let currentStep = 0;
 let currentEntity = null;
 let generatedEN = '';
 let generatedPT = '';
+let generatedDALLE = '';
 let activeTags = new Set();
+
+// ── Rate limit (simples, via localStorage) ────────────────────────────
+const RL_KEY = 'espiritual_rl';
+const RL_LIMIT = 5; // gerações de imagem por dia
+
+function getRateLimit() {
+  try {
+    const d = JSON.parse(localStorage.getItem(RL_KEY) || '{}');
+    const today = new Date().toDateString();
+    if (d.date !== today) return { date: today, count: 0 };
+    return d;
+  } catch { return { date: new Date().toDateString(), count: 0 }; }
+}
+
+function incrementRateLimit() {
+  const d = getRateLimit();
+  d.count++;
+  try { localStorage.setItem(RL_KEY, JSON.stringify(d)); } catch {}
+}
+
+function canGenerateImage() {
+  return getRateLimit().count < RL_LIMIT;
+}
+
+function remainingImages() {
+  return Math.max(0, RL_LIMIT - getRateLimit().count);
+}
 
 // ── Steps definition ───────────────────────────────────────────────────
 const STEPS = [
@@ -214,7 +323,7 @@ const STEPS = [
     id: 'entidade',
     label: 'Entidade',
     ask: 'Qual entidade específica?',
-    qr: [], // populated after categoria chosen
+    qr: [],
     dynamic: true, skip: false
   },
   {
@@ -372,13 +481,147 @@ function addToHistory(name, en, pt) {
   saveHistory(h);
 }
 
+// ── Toast ──────────────────────────────────────────────────────────────
+let toastTimer = null;
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#8B1A1A' : 'var(--green)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── Global search ──────────────────────────────────────────────────────
+function onGlobalSearch(q) {
+  q = q.trim().toLowerCase();
+  // Filter entity chips in current step if on entidade step
+  const entWrap = document.getElementById('chips-entity');
+  if (entWrap) {
+    const chips = entWrap.querySelectorAll('.chip');
+    let visible = 0;
+    chips.forEach(c => {
+      const matches = !q || c.textContent.toLowerCase().includes(q);
+      c.classList.toggle('hidden', !matches);
+      if (matches) visible++;
+    });
+    const counter = document.getElementById('entity-count');
+    if (counter) counter.textContent = q ? `${visible} entidade(s) encontrada(s)` : '';
+  }
+
+  // If on categoria step and there's a query, jump to entity search mode
+  if (q.length >= 2) {
+    // Show suggestion: search all entities
+    const allResults = [];
+    for (const [cat, list] of Object.entries(ENTITIES)) {
+      if (!Array.isArray(list)) continue;
+      list.forEach(e => {
+        if (e.name && e.name.toLowerCase().includes(q)) {
+          allResults.push({ cat, name: e.name, entity: e });
+        }
+      });
+    }
+    // If we have results and we're on step 0, show inline suggestions
+    if (allResults.length > 0 && currentStep === 0) {
+      showGlobalSearchResults(allResults);
+    } else if (allResults.length === 0 && currentStep === 0) {
+      clearGlobalSearchResults();
+    }
+  } else {
+    clearGlobalSearchResults();
+  }
+}
+
+let globalSearchEl = null;
+function showGlobalSearchResults(results) {
+  clearGlobalSearchResults();
+  const wrap = document.createElement('div');
+  wrap.id = 'global-results';
+  wrap.style.cssText = 'max-width:700px;margin:8px auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;';
+  results.slice(0,15).forEach(r => {
+    const btn = document.createElement('button');
+    btn.className = 'chip sugg';
+    btn.textContent = `${CAT_ICONS[r.cat]} ${r.name}`;
+    btn.onclick = () => {
+      answers.categoria = r.cat;
+      answers.entidade = r.name;
+      currentEntity = r.entity;
+      extractTags({tags:[]});
+      document.getElementById('global-search').value = '';
+      clearGlobalSearchResults();
+      restartFlow();
+      // After restart, skip categoria and entidade steps
+      _skipToAfterEntity();
+    };
+    wrap.appendChild(btn);
+  });
+  const chat = document.getElementById('chat');
+  chat.parentNode.insertBefore(wrap, chat);
+  globalSearchEl = wrap;
+}
+
+function _skipToAfterEntity() {
+  // Set answers so the flow skips to step 2 (estilo)
+  setTimeout(() => {
+    currentStep = 2;
+    updateProgress();
+    const typing = showTyping();
+    setTimeout(() => {
+      removeTyping();
+      appendBotMsg(`Ótimo! Trabalharemos com <strong>${answers.entidade}</strong>. Agora escolha o estilo artístico.`);
+      setTimeout(() => showStep(2), 500);
+    }, 500);
+  }, 800);
+}
+
+function clearGlobalSearchResults() {
+  if (globalSearchEl) { globalSearchEl.remove(); globalSearchEl = null; }
+}
+
+// ── Surpreenda-me ──────────────────────────────────────────────────────
+function surpriseMe() {
+  const catKeys = Object.keys(CAT_LABELS);
+  const randCat = catKeys[Math.floor(Math.random() * catKeys.length)];
+  const entList = ENTITIES[randCat] || [];
+  if (!entList.length) { showToast('Carregando entidades...', false); return; }
+  const randEnt = entList[Math.floor(Math.random() * entList.length)];
+
+  // Random choices for all steps
+  const randIdx = arr => arr[Math.floor(Math.random() * arr.length)];
+  const estilo = randIdx(STEPS[2].qr);
+  const composicao = randIdx(STEPS[3].qr);
+  const luz = randIdx(STEPS[4].qr);
+  const atmosfera = randIdx(STEPS[5].qr);
+
+  answers = {
+    categoria: randCat,
+    entidade: randEnt.name,
+    estilo: estilo.val,
+    composicao: composicao.val,
+    luz: luz.val,
+    atmosfera: atmosfera.val,
+    extra: ''
+  };
+  currentEntity = randEnt;
+  activeTags.clear();
+  [estilo, composicao, luz, atmosfera].forEach(o => extractTags(o));
+
+  chat.innerHTML = '';
+  updateProgress();
+  appendBotMsg(`🎲 Sorteando uma invocação aleatória...`);
+  setTimeout(() => {
+    appendUserMsg(`${CAT_ICONS[randCat]} ${CAT_LABELS[randCat]} · ${randEnt.name}`);
+    setTimeout(() => showResult(), 600);
+  }, 500);
+}
+
 // ── Chat rendering ─────────────────────────────────────────────────────
 const chat = document.getElementById('chat');
 
-function appendBotMsg(text) {
+function appendBotMsg(html) {
   const div = document.createElement('div');
   div.className = 'msg bot';
-  div.innerHTML = `<div class="avatar">⛧</div><div class="bubble">${text}</div>`;
+  div.innerHTML = `<div class="avatar">⛧</div><div class="bubble">${html}</div>`;
   chat.appendChild(div);
   scrollBot();
 }
@@ -427,13 +670,11 @@ function showStep(idx) {
   const step = STEPS[idx];
   let options = step.qr;
 
-  // Dynamic: populate entity options from loaded data
   if (step.id === 'entidade') {
     const cat = answers.categoria;
     const list = ENTITIES[cat] || [];
     options = list.map(e => ({ label: e.name, val: e.name }));
     if (!options.length) {
-      // skip if no entities loaded
       answers.entidade = 'entidade espiritual';
       currentEntity = null;
       showStep(idx + 1);
@@ -441,7 +682,6 @@ function showStep(idx) {
     }
   }
 
-  // Apply affinity suggestions for non-structural steps
   if (step.id !== 'categoria' && step.id !== 'entidade') {
     options = withSuggestions(options);
   }
@@ -451,19 +691,27 @@ function showStep(idx) {
     removeTyping();
     appendBotMsg(step.ask);
 
+    // Entity step: add inline search filter
+    if (step.id === 'entidade') {
+      const sw = document.createElement('div');
+      sw.className = 'entity-search-wrap';
+      sw.innerHTML = `<input type="text" placeholder="Filtrar entidade…" oninput="filterEntityChips(this.value)"><div class="entity-count" id="entity-count"></div>`;
+      chat.appendChild(sw);
+    }
+
     const wrap = document.createElement('div');
     wrap.className = 'chips-wrap';
-    wrap.id = `chips-${idx}`;
+    wrap.id = step.id === 'entidade' ? 'chips-entity' : `chips-${idx}`;
 
     options.forEach(opt => {
       const btn = document.createElement('button');
       btn.className = 'chip' + (opt.val === '__skip__' ? ' skip' : '') + (opt._sugg ? ' sugg' : '');
       btn.textContent = opt.label;
+      btn.dataset.label = opt.label.toLowerCase();
       btn.onclick = () => pickOption(idx, opt.label, opt.val, wrap, opt);
       wrap.appendChild(btn);
     });
 
-    // Free text for entidade
     if (step.id === 'entidade' || step.free) {
       const fw = document.createElement('div');
       fw.className = 'free-wrap';
@@ -480,20 +728,32 @@ function showStep(idx) {
   }, 500);
 }
 
+function filterEntityChips(q) {
+  q = q.trim().toLowerCase();
+  const wrap = document.getElementById('chips-entity');
+  if (!wrap) return;
+  let visible = 0;
+  wrap.querySelectorAll('.chip').forEach(c => {
+    const matches = !q || c.dataset.label.includes(q);
+    c.classList.toggle('hidden', !matches);
+    if (matches) visible++;
+  });
+  const counter = document.getElementById('entity-count');
+  if (counter) counter.textContent = q ? `${visible} entidade(s) encontrada(s)` : '';
+}
+
 function submitFree(idx) {
   const input = document.getElementById(`free-${idx}`);
   const val = input.value.trim();
   if (!val) return;
-  pickOption(idx, val, val, document.getElementById(`chips-${idx}`));
+  pickOption(idx, val, val, document.getElementById('chips-entity') || document.getElementById(`chips-${idx}`));
 }
 
 function pickOption(idx, label, val, chipsEl, opt) {
-  // Disable all chips
   if (chipsEl) chipsEl.querySelectorAll('.chip').forEach(c => {
     c.disabled = true;
     c.style.opacity = '0.4';
   });
-  // Disable free input
   const fw = chipsEl && chipsEl.nextSibling;
   if (fw && fw.classList && fw.classList.contains('free-wrap')) {
     fw.querySelectorAll('input,button').forEach(e => e.disabled = true);
@@ -506,13 +766,8 @@ function pickOption(idx, label, val, chipsEl, opt) {
     appendUserMsg('— Pular —');
   } else {
     answers[step.id] = val;
-    // Strip suggestion prefix for user message
     appendUserMsg(label.replace(/^✦ /, ''));
-
-    // Extract tags for affinity system
     if (opt) extractTags(opt);
-
-    // Set currentEntity when entidade chosen
     if (step.id === 'entidade') {
       const cat = answers.categoria;
       currentEntity = (ENTITIES[cat] || []).find(e => e.name === val) || { name: val };
@@ -522,31 +777,22 @@ function pickOption(idx, label, val, chipsEl, opt) {
   setTimeout(() => showStep(idx + 1), 300);
 }
 
-// ── Prompt builder ─────────────────────────────────────────────────────
+// ── Prompt builders ────────────────────────────────────────────────────
 function buildPromptEN() {
   const ent = currentEntity || {};
   const parts = [];
-
-  // Entity name — weighted so the model prioritizes rendering it
   const name = ent.name_en || ent.name || answers.entidade || 'spiritual entity';
   const nameSafe = name.replace(/[(),]/g, '');
   parts.push(`(${nameSafe}:1.5)`);
   if (ent.desc_en) parts.push(ent.desc_en);
   else if (ent.desc) parts.push(ent.desc);
-  // Text overlay instruction so the name appears written in the image
   parts.push(`ornate calligraphic text inscription "${nameSafe}" visible in image`, `elegant gothic lettering "Artes Espirituais" as signature`);
-
-  // Visual choices
   if (answers.estilo)     parts.push(answers.estilo);
   if (answers.composicao) parts.push(answers.composicao);
   if (answers.luz)        parts.push(answers.luz);
   if (answers.atmosfera)  parts.push(answers.atmosfera);
   if (answers.extra)      parts.push(answers.extra);
-
-  // Location from entity data
   if (ent.local_en) parts.push(`set in ${ent.local_en}`);
-
-  // Add quality tokens — boost if a realism style was chosen
   const isRealism = answers.estilo && (answers.estilo.includes('photorealistic') || answers.estilo.includes('hyperrealistic') || answers.estilo.includes('3d render') || answers.estilo.includes('studio photography'));
   if (isRealism) {
     parts.push('(masterpiece:1.4)', '(best quality:1.3)', '(highly detailed:1.3)', '(8k uhd:1.2)', '(sharp focus:1.2)', 'professional photography');
@@ -555,6 +801,19 @@ function buildPromptEN() {
   }
   parts.push('--ar 9:16', '--artes-espirituais');
   return parts.filter(Boolean).join(', ');
+}
+
+function buildPromptDALLE() {
+  const ent = currentEntity || {};
+  const name = ent.name_en || ent.name || answers.entidade || 'spiritual entity';
+  const cat = CAT_LABELS[answers.categoria] || '';
+  const estilo = answers.estilo ? answers.estilo.split(',')[0] : 'digital painting';
+  const comp = answers.composicao ? answers.composicao.split(',')[0] : '';
+  const luz = answers.luz ? answers.luz.split(',')[0] : '';
+  const atm = answers.atmosfera ? answers.atmosfera.split(',')[0] : '';
+  const extra = answers.extra || '';
+  const desc = ent.desc_en || ent.desc || `a ${cat} from Afro-Brazilian spiritual tradition`;
+  return `Artistic illustration of ${name}, ${desc}. Style: ${estilo}. ${comp ? 'Composition: ' + comp + '.' : ''} ${luz ? 'Lighting: ' + luz + '.' : ''} ${atm ? 'Mood: ' + atm + '.' : ''} ${extra ? extra + '.' : ''} Highly detailed, fine art quality.`.replace(/\s+/g,' ').trim();
 }
 
 function buildPromptPT() {
@@ -568,8 +827,126 @@ function buildPromptPT() {
   return `${cat}: ${name}. ${estilo} ${comp} ${luz} ${atm}`.replace(/\s+/g,' ').trim();
 }
 
+// ── Share via URL ──────────────────────────────────────────────────────
+function buildShareURL() {
+  const params = new URLSearchParams();
+  const shareData = {
+    cat: answers.categoria || '',
+    ent: answers.entidade || '',
+    est: answers.estilo ? STEPS[2].qr.findIndex(o => o.val === answers.estilo) : -1,
+    com: answers.composicao ? STEPS[3].qr.findIndex(o => o.val === answers.composicao) : -1,
+    luz: answers.luz ? STEPS[4].qr.findIndex(o => o.val === answers.luz) : -1,
+    atm: answers.atmosfera ? STEPS[5].qr.findIndex(o => o.val === answers.atmosfera) : -1,
+  };
+  params.set('p', btoa(encodeURIComponent(JSON.stringify(shareData))));
+  return `${location.origin}${location.pathname}?${params.toString()}`;
+}
+
+function sharePrompt() {
+  const url = buildShareURL();
+  if (navigator.share) {
+    navigator.share({
+      title: `Portal das Sombras — ${answers.entidade || 'Prompt Espiritual'}`,
+      text: `Veja o prompt espiritual que criei para ${answers.entidade || 'esta entidade'}!`,
+      url
+    }).catch(() => copyShareURL(url));
+  } else {
+    copyShareURL(url);
+  }
+}
+
+function copyShareURL(url) {
+  navigator.clipboard.writeText(url || buildShareURL()).then(() => {
+    showToast('🔗 Link copiado! Cole no WhatsApp ou Instagram.', false);
+  }).catch(() => {
+    showToast('Não foi possível copiar o link.', true);
+  });
+}
+
+// ── Load shared prompt from URL ────────────────────────────────────────
+function loadFromURL() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const encoded = params.get('p');
+    if (!encoded) return false;
+    const data = JSON.parse(decodeURIComponent(atob(encoded)));
+    if (!data.cat || !data.ent) return false;
+
+    answers.categoria = data.cat;
+    answers.entidade = data.ent;
+    if (data.est >= 0 && STEPS[2].qr[data.est]) {
+      answers.estilo = STEPS[2].qr[data.est].val;
+      extractTags(STEPS[2].qr[data.est]);
+    }
+    if (data.com >= 0 && STEPS[3].qr[data.com]) {
+      answers.composicao = STEPS[3].qr[data.com].val;
+      extractTags(STEPS[3].qr[data.com]);
+    }
+    if (data.luz >= 0 && STEPS[4].qr[data.luz]) {
+      answers.luz = STEPS[4].qr[data.luz].val;
+      extractTags(STEPS[4].qr[data.luz]);
+    }
+    if (data.atm >= 0 && STEPS[5].qr[data.atm]) {
+      answers.atmosfera = STEPS[5].qr[data.atm].val;
+      extractTags(STEPS[5].qr[data.atm]);
+    }
+    answers.extra = '';
+
+    const cat = data.cat;
+    const entList = ENTITIES[cat] || [];
+    currentEntity = entList.find(e => e.name === data.ent) || { name: data.ent };
+    return true;
+  } catch { return false; }
+}
+
+// ── Image generation ───────────────────────────────────────────────────
+async function generateImage(statusEl, imgSection) {
+  if (!canGenerateImage()) {
+    showToast(`Limite diário de ${RL_LIMIT} imagens atingido. Volte amanhã!`, true);
+    return;
+  }
+
+  const btn = imgSection.querySelector('.btn-generate');
+  btn.disabled = true;
+  btn.textContent = '⏳ Invocando a imagem...';
+  statusEl.textContent = 'Conectando com os planos astrais...';
+
+  try {
+    const prompt = buildPromptDALLE();
+    const response = await fetch(IMAGE_WORKER_URL + '/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, entity: answers.entidade || 'spiritual entity' })
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    incrementRateLimit();
+
+    const imgResult = imgSection.querySelector('.img-result');
+    imgResult.style.display = 'block';
+    imgResult.querySelector('img').src = data.url;
+    imgResult.querySelector('.img-dl').href = data.url;
+    statusEl.textContent = `✓ Imagem gerada! Restam ${remainingImages()} gerações hoje.`;
+    btn.textContent = '🔮 Gerar outra imagem';
+    btn.disabled = false;
+    showToast('✨ Imagem invocada com sucesso!', false);
+    scrollBot();
+  } catch (e) {
+    statusEl.textContent = 'Falha ao gerar imagem. Tente novamente.';
+    btn.textContent = '🔮 Tentar novamente';
+    btn.disabled = false;
+    showToast('Erro ao gerar imagem: ' + e.message, true);
+  }
+}
+
 // ── Result ─────────────────────────────────────────────────────────────
 function showResult() {
+  currentStep = STEPS.length;
   updateProgress();
   const typing = showTyping();
 
@@ -578,15 +955,18 @@ function showResult() {
 
     generatedEN = buildPromptEN();
     generatedPT = buildPromptPT();
+    generatedDALLE = buildPromptDALLE();
     const entityName = (currentEntity && currentEntity.name) || answers.entidade || 'Entidade';
     addToHistory(entityName, generatedEN, generatedPT);
 
     const catLabel = CAT_LABELS[answers.categoria] || answers.categoria || '';
     const catIcon  = CAT_ICONS[answers.categoria] || '⛧';
     const entNameEN = (currentEntity && currentEntity.name_en) || entityName;
+    const remaining = remainingImages();
 
     const card = document.createElement('div');
     card.className = 'result-card';
+    card.id = 'result-card-main';
     card.innerHTML = `
       <h3>⛧ Prompt Gerado</h3>
       <div class="entity-name">${catIcon} ${entityName}</div>
@@ -595,49 +975,77 @@ function showResult() {
       <div class="prompt-label">Prompt em Inglês (SD / Midjourney)</div>
       <div class="prompt-box" id="box-en">${generatedEN}</div>
 
+      <div class="prompt-label">Prompt DALL-E 3 / ChatGPT</div>
+      <div class="prompt-box" id="box-dalle">${generatedDALLE}</div>
+
       <div class="prompt-label">Resumo em Português</div>
       <div class="prompt-box" id="box-pt">${generatedPT}</div>
 
       <div class="result-actions">
-        <button class="btn-act primary" onclick="copyEN()">📋 Copiar EN</button>
-        <button class="btn-act" onclick="copyPT()">📋 Copiar PT</button>
+        <button class="btn-act primary" id="btn-copy-en" onclick="copyPrompt('en', this)">📋 Copiar EN</button>
+        <button class="btn-act" id="btn-copy-dalle" onclick="copyPrompt('dalle', this)">📋 Copiar DALL-E</button>
+        <button class="btn-act" id="btn-copy-pt" onclick="copyPrompt('pt', this)">📋 Copiar PT</button>
+        <button class="btn-act share" onclick="sharePrompt()">🔗 Compartilhar</button>
         <button class="btn-act" onclick="exportTxt()">💾 Exportar .txt</button>
         <button class="btn-act" onclick="restartFlow()">↺ Novo Prompt</button>
       </div>
+
+      <div class="img-section">
+        <div class="img-section-title">🔮 Gerar imagem com IA</div>
+        <button class="btn-generate" onclick="generateImage(this.nextElementSibling, this.parentElement)">
+          ✨ Invocar imagem (${remaining} restante${remaining !== 1 ? 's' : ''} hoje)
+        </button>
+        <div class="img-status"></div>
+        <div class="img-result">
+          <img src="" alt="Imagem gerada pela IA" loading="lazy">
+          <div class="img-result-actions">
+            <a class="img-dl" href="#" download="prompt-espiritual.png" target="_blank">⬇️ Baixar</a>
+            <a href="#" onclick="copyPrompt('dalle', this); return false;">📋 Copiar prompt</a>
+          </div>
+        </div>
+        ${remaining === 0 ? '<div class="rate-notice">⏳ Limite diário de imagens atingido. Recarrega amanhã!</div>' : ''}
+      </div>
+
       <div class="assinatura">✦ Artes Espirituais ✦</div>
     `;
     chat.appendChild(card);
-    // Auto-copy EN
+    // Auto-copy EN silently
     navigator.clipboard.writeText(generatedEN).catch(() => {});
     scrollBot();
   }, 600);
 }
 
-function copyEN() {
-  navigator.clipboard.writeText(generatedEN).then(() => flashBtn(event.target, '✓ Copiado!'));
-}
-
-function copyPT() {
-  navigator.clipboard.writeText(generatedPT).then(() => flashBtn(event.target, '✓ Copiado!'));
-}
-
-function flashBtn(btn, msg) {
-  const prev = btn.textContent;
-  btn.textContent = msg;
-  setTimeout(() => btn.textContent = prev, 2000);
+function copyPrompt(type, btn) {
+  const text = type === 'en' ? generatedEN : type === 'dalle' ? generatedDALLE : generatedPT;
+  const label = type === 'en' ? 'Prompt EN copiado!' : type === 'dalle' ? 'Prompt DALL-E copiado!' : 'Resumo PT copiado!';
+  navigator.clipboard.writeText(text).then(() => {
+    // Visual feedback no botão
+    btn.classList.add('copied');
+    const prev = btn.textContent;
+    btn.textContent = '✓ Copiado!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.textContent = prev;
+    }, 2200);
+    // Toast global
+    showToast('✓ ' + label, false);
+  }).catch(() => {
+    showToast('Não foi possível copiar. Selecione o texto manualmente.', true);
+  });
 }
 
 function exportTxt() {
   const entityName = (currentEntity && currentEntity.name) || answers.entidade || 'Entidade';
   const catLabel   = CAT_LABELS[answers.categoria] || answers.categoria || '';
-  const content = `PORTAL DAS SOMBRAS — Prompt Espiritual\n${'─'.repeat(50)}\n\nEntidade: ${entityName}\nCategoria: ${catLabel}\n\n[EN]\n${generatedEN}\n\n[PT]\n${generatedPT}\n\nGerado em: ${new Date().toLocaleString('pt-BR')}\n✦ Artes Espirituais ✦`;
+  const content = `PORTAL DAS SOMBRAS — Prompt Espiritual\n${'─'.repeat(50)}\n\nEntidade: ${entityName}\nCategoria: ${catLabel}\n\n[SD / Midjourney]\n${generatedEN}\n\n[DALL-E 3 / ChatGPT]\n${generatedDALLE}\n\n[Resumo PT]\n${generatedPT}\n\nGerado em: ${new Date().toLocaleString('pt-BR')}\n✦ Artes Espirituais ✦`;
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `prompt-espiritual-${Date.now()}.txt`;
+  a.download = `prompt-espiritual-${entityName.replace(/\s+/g,'-')}.txt`;
   a.click();
   URL.revokeObjectURL(url);
+  showToast('✓ Arquivo exportado!', false);
 }
 
 // ── History panel ──────────────────────────────────────────────────────
@@ -672,8 +1080,8 @@ function loadHistItem(i) {
   if (!item) return;
   generatedEN = item.en;
   generatedPT = item.pt;
+  generatedDALLE = item.dalle || '';
   closeHist();
-  // Show result card
   const card = document.createElement('div');
   card.className = 'result-card';
   card.innerHTML = `
@@ -684,7 +1092,7 @@ function loadHistItem(i) {
     <div class="prompt-label">Resumo PT</div>
     <div class="prompt-box">${item.pt}</div>
     <div class="result-actions">
-      <button class="btn-act primary" onclick="navigator.clipboard.writeText(generatedEN).then(()=>flashBtn(this,'✓'))">📋 Copiar EN</button>
+      <button class="btn-act primary" onclick="copyPrompt('en', this)">📋 Copiar EN</button>
       <button class="btn-act" onclick="exportTxt()">💾 Exportar</button>
     </div>
   `;
@@ -698,9 +1106,14 @@ function restartFlow() {
   currentEntity = null;
   generatedEN = '';
   generatedPT = '';
+  generatedDALLE = '';
   currentStep = 0;
   activeTags.clear();
   chat.innerHTML = '';
+  clearGlobalSearchResults();
+  document.getElementById('global-search').value = '';
+  // Clear URL params
+  if (location.search) history.replaceState(null, '', location.pathname);
   startFlow();
 }
 
@@ -730,7 +1143,19 @@ async function init() {
     console.error('Entity load error:', e);
   }
   document.getElementById('loading').style.display = 'none';
-  startFlow();
+
+  // Check for shared URL
+  if (loadFromURL()) {
+    updateProgress();
+    const typing = showTyping();
+    setTimeout(() => {
+      removeTyping();
+      appendBotMsg(`✨ Carregando prompt compartilhado para <strong>${answers.entidade}</strong>…`);
+      setTimeout(() => showResult(), 600);
+    }, 700);
+  } else {
+    startFlow();
+  }
 }
 
 init();
