@@ -1632,26 +1632,44 @@ async function generate() {
 }
 
 function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params, lighting, styleMood, lens) {
-  const loiraPrefix   = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
-  const realismoExtra = realismoMax
-    ? 'Hasselblad X2D 100C, Zeiss 110mm f/2 lens, 100MP medium format, Kodak Portra 400 film scan, natural film grain, visible pores, real skin texture, micro skin imperfections, subsurface scattering, no digital retouching'
-    : 'Sony A7R V, 85mm f/1.4 prime lens, RAW file, ISO 200, natural grain, real skin pores and texture, unretouched, Lightroom color grade only';
+  const loiraPrefix = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
 
-  const parts = [
-    'Professional fashion editorial photography',
-    angle, loiraPrefix, '23 years old woman', hair, ...bodyArr, enDesc, outfit,
-    ...chips,
-    lighting, styleMood, lens,
-    realismoExtra,
-    'visible skin pores, natural skin texture, real skin imperfections, fine lines, subsurface scattering, natural skin tone variation',
-    'authentic unretouched photography, natural facial asymmetry, genuine human features, real body proportions',
-    'shot on location, documentary realism, Magnum Photos style, no post-processing skin smoothing'
+  // Camera & technical quality block — drives MJ realism
+  const camBlock = realismoMax
+    ? 'shot on Hasselblad X2D 100C, Zeiss 110mm f/2, 100MP medium format sensor, Kodak Portra 400 film emulation, natural film grain, analog texture'
+    : 'shot on Sony A7R V, 85mm f/1.4 GM lens, f/1.8 aperture, ISO 200, shallow depth of field, natural bokeh';
+
+  // Skin realism — critical for MJ photorealism
+  const skinBlock = 'visible skin pores, natural skin texture, subtle skin imperfections, subsurface scattering, natural skin tone variation, unretouched complexion';
+
+  // Subject core
+  const subjectParts = [loiraPrefix, '23 years old woman', hair, ...bodyArr, enDesc].filter(Boolean);
+  const subject = subjectParts.join(', ');
+
+  // Scene/style
+  const sceneParts = [...chips, outfit].filter(Boolean);
+  const scene = sceneParts.join(', ');
+
+  // Build final MJ prompt — ordered for maximum coherence
+  const promptParts = [
+    'professional fashion editorial photograph',
+    angle,
+    subject,
+    outfit,
+    scene,
+    lighting,
+    styleMood,
+    lens,
+    camBlock,
+    skinBlock,
+    'photojournalistic realism, Magnum Photos aesthetic, natural proportions, no beauty filter'
   ];
 
-  const neg = '--no plastic skin, waxy skin, smooth skin, overly smooth skin, airbrushed skin, perfect skin, flawless skin, porcelain skin, doll skin, mannequin skin, rubber skin, CGI skin, ai generated look, beauty filter, instagram filter, retouched, over-processed, airbrush effect, 3d render, digital painting, illustration, anime, cartoon, cgi, hyperrealistic render, photorealistic render, oversharpened, HDR oversaturated, watermark, text, logo, unrealistic';
-  generatedNEG = 'plastic skin, waxy skin, overly smooth skin, airbrushed skin, porcelain skin, doll skin, mannequin skin, rubber skin, CGI skin, perfect skin, flawless skin, beauty filter, instagram filter, retouched, over-processed, airbrush effect, 3d render, cgi, digital painting, illustration, anime, cartoon, hyperrealistic render, photorealistic render, oversharpened, HDR oversaturated, watermark, text, logo, unrealistic';
+  generatedNEG = 'plastic skin, waxy skin, overly smooth skin, airbrushed skin, porcelain skin, doll skin, mannequin skin, rubber skin, CGI look, beauty filter, instagram filter, digital painting, illustration, anime, cartoon, 3d render, cgi render, hyperrealistic render, oversharpened, HDR oversaturated, watermark, text, logo, unrealistic body, deformed, mutated, extra limbs, blurry face';
 
-  let cmd = parts.filter(Boolean).join(', ')
+  const neg = '--no ' + generatedNEG;
+
+  let cmd = '/imagine prompt: ' + promptParts.filter(Boolean).join(', ')
     + ` --ar ${params.ar} --style raw --v 6.1 --stylize ${params.stylize}`;
   if (+params.chaos > 0) cmd += ` --chaos ${params.chaos}`;
   if (params.sref)        cmd += ` --sref ${params.sref}`;
@@ -1843,7 +1861,7 @@ function copyNEG() {
     showToast('Prompt negativo copiado ✓');
   });
 }
-function openPerchance(){ window.open('https://perchance.org/ai-photo-generator?prompt='+encodeURIComponent(generatedMJ),'_blank'); }
+function openPerchance(){ window.open('https://perchance.org/y06fzf5rev','_blank'); }
 
 function favCurrent() {
   const h = getHistory();
