@@ -433,8 +433,8 @@ body{padding-bottom:72px}
               </select>
             </div>
             <div class="param-group">
-              <label>Estilização <span class="param-val" id="stylize-val">100</span></label>
-              <input type="range" id="param-stylize" min="0" max="1000" step="50" value="100"
+              <label>Estilização <span class="param-val" id="stylize-val">50</span></label>
+              <input type="range" id="param-stylize" min="0" max="400" step="25" value="50"
                 oninput="document.getElementById('stylize-val').textContent=this.value">
             </div>
             <div class="param-group">
@@ -1632,45 +1632,66 @@ async function generate() {
 }
 
 function buildMJ(enDesc, chips, angle, outfit, hair, bodyArr, params, lighting, styleMood, lens) {
-  const loiraPrefix = loiraFixed ? 'blonde hair, blue eyes, fair skin' : '';
+  const loiraPrefix = loiraFixed ? 'natural blonde hair, blue eyes' : '';
 
-  // Camera & technical quality block — drives MJ realism
+  // Camera block — most impactful factor for avoiding plastic look in MJ
   const camBlock = realismoMax
-    ? 'shot on Hasselblad X2D 100C, Zeiss 110mm f/2, 100MP medium format sensor, Kodak Portra 400 film emulation, natural film grain, analog texture'
-    : 'shot on Sony A7R V, 85mm f/1.4 GM lens, f/1.8 aperture, ISO 200, shallow depth of field, natural bokeh';
+    ? 'Hasselblad X2D 100C medium format, Zeiss Otus 100mm f/2 APO, ISO 100, Kodak Portra 400 film scan, analog grain, real photographic texture'
+    : 'Canon EOS R5, 85mm f/1.2L lens, ISO 400, f/2.0 aperture, real photographic grain, slight lens vignette, authentic color cast';
 
-  // Skin realism — critical for MJ photorealism
-  const skinBlock = 'visible skin pores, natural skin texture, subtle skin imperfections, subsurface scattering, natural skin tone variation, unretouched complexion';
+  // Skin realism block — explicit texture descriptors fight MJ plastic tendency
+  const skinReal = [
+    'real human skin texture',
+    'visible skin pores',
+    'micro skin surface imperfections',
+    'natural uneven skin tone',
+    'subsurface light scattering through skin',
+    'fine facial hair visible',
+    'natural skin translucency',
+    'authentic skin color variation'
+  ].join(', ');
 
-  // Subject core
-  const subjectParts = [loiraPrefix, '23 years old woman', hair, ...bodyArr, enDesc].filter(Boolean);
-  const subject = subjectParts.join(', ');
+  // Photography authenticity anchors — tell MJ this is a REAL photo
+  const photoAuth = 'documentary photograph, candid realism, unretouched RAW file, no studio post-processing, Magnum Photos style, real world imperfect lighting';
 
-  // Scene/style
-  const sceneParts = [...chips, outfit].filter(Boolean);
-  const scene = sceneParts.join(', ');
+  // Subject
+  const subjectParts = [loiraPrefix, '23 years old real woman', hair, ...bodyArr, enDesc].filter(Boolean);
 
-  // Build final MJ prompt — ordered for maximum coherence
+  // Build ordered MJ prompt
   const promptParts = [
-    'professional fashion editorial photograph',
+    'RAW photograph',
     angle,
-    subject,
+    ...subjectParts,
     outfit,
-    scene,
+    ...chips,
     lighting,
     styleMood,
     lens,
     camBlock,
-    skinBlock,
-    'photojournalistic realism, Magnum Photos aesthetic, natural proportions, no beauty filter'
+    skinReal,
+    photoAuth
   ];
 
-  generatedNEG = 'plastic skin, waxy skin, overly smooth skin, airbrushed skin, porcelain skin, doll skin, mannequin skin, rubber skin, CGI look, beauty filter, instagram filter, digital painting, illustration, anime, cartoon, 3d render, cgi render, hyperrealistic render, oversharpened, HDR oversaturated, watermark, text, logo, unrealistic body, deformed, mutated, extra limbs, blurry face';
+  // Aggressive negative — plastic skin is MJ v6 default without these
+  generatedNEG = [
+    'plastic skin', 'waxy skin', 'smooth skin', 'overly smooth skin', 'airbrushed skin',
+    'porcelain skin', 'doll skin', 'mannequin skin', 'rubber skin', 'silicone skin',
+    'CGI skin', 'ai generated', 'beauty filter', 'instagram filter', 'skin retouching',
+    'skin smoothing', 'frequency separation', 'over-processed', 'airbrush effect',
+    'perfect skin', 'flawless skin', 'too clean', 'digital painting', 'illustration',
+    'anime', 'cartoon', '3d render', 'cgi', 'hyperrealistic render', 'oversharpened',
+    'HDR oversaturated', 'watermark', 'text', 'logo', 'deformed', 'mutated',
+    'extra fingers', 'extra limbs', 'missing limbs', 'floating limbs', 'cloned face',
+    'ugly', 'blurry', 'bad anatomy', 'bad proportions', 'gross proportions', 'low quality'
+  ].join(', ');
 
   const neg = '--no ' + generatedNEG;
 
+  // Force stylize low for realism — high stylize = more artistic = more plastic
+  const stylizeVal = realismoMax ? Math.min(+params.stylize, 50) : Math.min(+params.stylize, 150);
+
   let cmd = '/imagine prompt: ' + promptParts.filter(Boolean).join(', ')
-    + ` --ar ${params.ar} --style raw --v 6.1 --stylize ${params.stylize}`;
+    + ` --ar ${params.ar} --style raw --v 6.1 --stylize ${stylizeVal}`;
   if (+params.chaos > 0) cmd += ` --chaos ${params.chaos}`;
   if (params.sref)        cmd += ` --sref ${params.sref}`;
   cmd += ' ' + neg;
