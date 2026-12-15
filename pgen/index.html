@@ -592,6 +592,21 @@ body{padding-bottom:72px}
       <div class="ochip" data-outfit="bodystocking">🕸️ Bodystocking</div>
       <div class="ochip" data-outfit="silk_robe">🩻 Robe de seda</div>
       <div class="ochip" data-outfit="trenchcoat_open">🧥 Trench coat aberto</div>
+      <div class="ochip" data-outfit="gari">🗑️ Gari sensual</div>
+      <div class="ochip" data-outfit="domestica">🧹 Doméstica</div>
+      <div class="ochip" data-outfit="professora">📚 Professora</div>
+      <div class="ochip" data-outfit="mecanica">🔧 Mecânica</div>
+      <div class="ochip" data-outfit="bombeira">🔥 Bombeira</div>
+      <div class="ochip" data-outfit="policial_sexy">👮 Policial sexy</div>
+      <div class="ochip" data-outfit="garconete">🍽️ Garçonete</div>
+      <div class="ochip" data-outfit="marinheira">⚓ Marinheira</div>
+      <div class="ochip" data-outfit="pilota">✈️ Pilota</div>
+      <div class="ochip" data-outfit="detetive">🔍 Detetive</div>
+      <div class="ochip" data-outfit="esportista_sexy">🏃 Esportista</div>
+      <div class="ochip" data-outfit="cowgirl">🤠 Cowgirl</div>
+      <div class="ochip" data-outfit="pirata_sexy">🏴‍☠️ Pirata</div>
+      <div class="ochip" data-outfit="ninja">🥷 Ninja</div>
+      <div class="ochip" data-outfit="rainha">👑 Rainha</div>
       <!-- pose chips -->
       <div class="pchip" data-pose="wallon">🧱 Apoiada na parede</div>
       <div class="pchip" data-pose="arch">🌉 Arqueada</div>
@@ -1035,6 +1050,22 @@ const OUTFIT_MAP = {
   silk_robe:      { mj: 'wearing an open silk robe loosely draped, nothing underneath, satin fabric pooling at sides', gpt: 'wearing an elegant open silk robe, luxury fashion editorial' },
   monokini:       { mj: 'wearing a monokini one-piece swimsuit with strategic cutouts, high-cut legs, barely-there sides', gpt: 'wearing a cutout monokini swimsuit, resort fashion editorial' },
   trenchcoat_open:{ mj: 'wearing only an open trench coat, nothing underneath, bare legs, classic femme fatale look', gpt: 'wearing an open trench coat over a minimal outfit, fashion editorial' },
+  // Fantasias sensuais de profissão
+  gari:            { mj: 'wearing a sexy garbage collector fantasy costume, tiny neon orange crop top tied at waist, micro high-waist shorts, reflective stripe detail, work gloves, construction hard hat, boots', gpt: 'wearing a fun utility-inspired crop top and shorts costume, editorial fashion' },
+  domestica:       { mj: 'wearing a sexy housekeeper fantasy costume, tight mini dress with white apron, lace collar and cuffs, feather duster prop, stockings', gpt: 'wearing a fitted apron-style dress costume, editorial fashion' },
+  professora:      { mj: 'wearing a sexy teacher fantasy costume, tight pencil skirt, fitted button-up blouse open at chest, glasses, ruler prop, blackboard background', gpt: 'wearing a fitted pencil skirt and blouse, academic editorial style' },
+  mecanica:        { mj: 'wearing a sexy mechanic fantasy costume, unbuttoned coverall jumpsuit worn off shoulders revealing a crop top underneath, grease smudge, wrench prop', gpt: 'wearing a utility jumpsuit and crop top, editorial fashion' },
+  bombeira:        { mj: 'wearing a sexy firefighter fantasy costume, red suspenders over bare chest, micro shorts, fire helmet, axe prop, smoke effect background', gpt: 'wearing a utility suspenders and shorts costume, action editorial' },
+  policial_sexy:   { mj: 'wearing a sexy police officer fantasy costume, tight mini dress uniform with badge, police cap, handcuffs on belt, thigh holster, stockings', gpt: 'wearing a fitted uniform mini dress costume, editorial fashion' },
+  garconete:       { mj: 'wearing a sexy waitress fantasy costume, tight black mini dress, small white apron, bow tie around neck, tray prop, diner aesthetic', gpt: 'wearing a fitted black uniform dress with apron, editorial style' },
+  marinheira:      { mj: 'wearing a sexy sailor fantasy costume, cropped sailor top with navy stripes, micro shorts or skirt, sailor hat, rope prop, nautical aesthetic', gpt: 'wearing a nautical sailor crop top and shorts costume, editorial fashion' },
+  pilota:          { mj: 'wearing a sexy pilot fantasy costume, cropped pilot jacket worn open, micro shorts, aviator sunglasses, captain cap, aircraft background', gpt: 'wearing an aviation-themed crop jacket and shorts, editorial fashion' },
+  detetive:        { mj: 'wearing a sexy detective fantasy costume, tight trench coat belted at waist showing legs, fedora hat, magnifying glass prop, noir lighting', gpt: 'wearing a belted trench coat detective costume, noir editorial' },
+  esportista_sexy: { mj: 'wearing a sexy athlete fantasy costume, tiny sports crop top and micro running shorts, knee-high socks, athletic shoes, sports backdrop', gpt: 'wearing an athletic crop top and shorts, sports editorial' },
+  cowgirl:         { mj: 'wearing a sexy cowgirl fantasy costume, fringed crop top, denim micro skirt, cowboy hat, boots, lasso prop, western sunset backdrop', gpt: 'wearing a western-themed fringed crop top and denim skirt costume, editorial fashion' },
+  pirata_sexy:     { mj: 'wearing a sexy pirate fantasy costume, laced-up corset top, ruffled micro skirt, bandana, knee-high boots, treasure chest prop, pirate flag', gpt: 'wearing a pirate-inspired corset costume, editorial fashion' },
+  ninja:           { mj: 'wearing a sexy ninja fantasy costume, tight black crop top and high-cut shorts, arm wraps, face mask half down, katana prop, dojo background', gpt: 'wearing a martial arts-inspired dark crop outfit, action editorial' },
+  rainha:          { mj: 'wearing a sexy queen fantasy costume, crown, corset mini dress with royal embroidery, long gloves, velvet cape, throne background', gpt: 'wearing a regal queen costume with crown and corset dress, editorial fashion' },
 };
 
 const HAIR_MAP = {
@@ -3523,6 +3554,20 @@ const WZ_CHOICES = {
     { ico:'🧙', lbl:'Bruxa', key:'witch' },
     { ico:'🧛', lbl:'Vampira', key:'vampire' },
     { ico:'🦸', lbl:'Super-heroína', key:'superheroine' },
+    { ico:'🗑️', lbl:'Gari sensual', key:'gari' },
+    { ico:'🧹', lbl:'Doméstica', key:'domestica' },
+    { ico:'📚', lbl:'Professora', key:'professora' },
+    { ico:'🔧', lbl:'Mecânica', key:'mecanica' },
+    { ico:'🔥', lbl:'Bombeira', key:'bombeira' },
+    { ico:'👮', lbl:'Policial sexy', key:'policial_sexy' },
+    { ico:'🍽️', lbl:'Garçonete', key:'garconete' },
+    { ico:'⚓', lbl:'Marinheira', key:'marinheira' },
+    { ico:'✈️', lbl:'Pilota', key:'pilota' },
+    { ico:'🔍', lbl:'Detetive', key:'detetive' },
+    { ico:'🤠', lbl:'Cowgirl', key:'cowgirl' },
+    { ico:'🏴‍☠️', lbl:'Pirata', key:'pirata_sexy' },
+    { ico:'🥷', lbl:'Ninja', key:'ninja' },
+    { ico:'👑', lbl:'Rainha', key:'rainha' },
     { ico:'🌿', lbl:'Nua (MJ)', key:'nude' },
     { ico:'⏭️', lbl:'Pular', key:null },
   ],
