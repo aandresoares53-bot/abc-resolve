@@ -4318,8 +4318,8 @@ function showProfileModal(profiles, keys) {
         <div style="color:#888;font-size:11px;margin-top:2px;">${charLabel}</div>
         <div style="color:#555;font-size:10px;">${dateStr}</div>
       </div>
-      <button onclick="applyProfile(${JSON.stringify(k)})" style="background:#1a3a1a;border:1px solid #2a5a2a;color:#8f8;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;white-space:nowrap;">✅ Usar</button>
-      <button onclick="deleteProfile(${JSON.stringify(k)})" style="background:#2a1a1a;border:1px solid #5a2a2a;color:#f88;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px;">🗑️</button>
+      <button onclick="applyProfile(this.dataset.name)" data-name="${k.replace(/"/g,'&quot;')}" style="background:#1a3a1a;border:1px solid #2a5a2a;color:#8f8;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;white-space:nowrap;">✅ Usar</button>
+      <button onclick="deleteProfile(this.dataset.name)" data-name="${k.replace(/"/g,'&quot;')}" style="background:#2a1a1a;border:1px solid #5a2a2a;color:#f88;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:13px;">🗑️</button>
     </div>`;
   }).join('');
   const modal = document.createElement('div');
