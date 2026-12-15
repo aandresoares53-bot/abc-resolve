@@ -4276,24 +4276,25 @@ function applyProfile(name) {
     const profiles = JSON.parse(localStorage.getItem('charProfiles') || '{}');
     const p = profiles[name];
     if (!p) return;
-    WZ.answers = p.answers || {};
+    // Restore answers but keep only step 1 (character) so wizard shows suggestions from step 2 onward
+    WZ.answers = { 1: (p.answers && p.answers[1]) ? p.answers[1] : null };
     WZ.charFill = p.charFill || '';
     if (WZ.charFill) {
-      document.getElementById('desc-input').value = WZ.charFill;
+      const inp = document.getElementById('desc-input');
+      if (inp) inp.value = WZ.charFill;
       if (typeof translateDesc === 'function') translateDesc(WZ.charFill);
     }
-    const outfitAns = WZ.answers[2];
-    if (outfitAns && outfitAns.key) {
-      document.querySelectorAll('.ochip.on').forEach(c => c.classList.remove('on'));
-      const t = document.querySelector('.ochip[data-outfit="' + outfitAns.key + '"]');
-      if (t) t.classList.add('on');
-    }
-    WZ.step = WZ.total + 1;
+    // Clear all chip selections so wizard starts fresh with suggestions
+    document.querySelectorAll('.ochip.on,.pchip.on,.achip.on,.hchip.on,.bchip.on,.echip.on,.lchip.on,.stchip.on,.lnchip.on,.exprchip.on').forEach(c => c.classList.remove('on'));
+    // Start wizard at step 2 (outfit) — character already set, suggestions will be highlighted
+    WZ.step = 2;
     closeProfileModal();
+    // Open wizard panel if collapsed
+    const wzPanel = document.getElementById('wz-panel') || document.querySelector('.wz-panel');
+    if (wzPanel && wzPanel.style.display === 'none') wzPanel.style.display = '';
     wzRender();
-    if (typeof updateLivePreview === 'function') updateLivePreview();
-    showToast('Perfil "' + name + '" carregado!');
-  } catch(e) { showToast('Erro ao aplicar perfil.'); }
+    showToast('✨ Perfil "' + name + '" carregado — veja as sugestões destacadas!');
+  } catch(e) { showToast('Erro ao aplicar perfil: ' + e.message); }
 }
 
 function deleteProfile(name) {
