@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String
+  role          Role      @default(STUDENT)
+  avatar        String?
+  phone         String?
+  birthDate     DateTime?
+  goal          String?
+  observations  String?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  workoutPlans  WorkoutPlan[]
+  sessions      Session[]
+  progress      Progress[]
+  messages      Message[]    @relation("sender")
+  receivedMsgs  Message[]    @relation("receiver")
+  payments      Payment[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+model WorkoutPlan {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  objective   String?
+  level       Level     @default(BEGINNER)
+  duration    Int       // weeks
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  workouts    Workout[]
+}
+
+enum Level {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+model Workout {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  dayOfWeek   Int         // 0=Sunday ... 6=Saturday
+  order       Int         @default(0)
+  createdAt   DateTime    @default(now())
+
+  planId      String
+  plan        WorkoutPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  exercises   Exercise[]
+}
+
+model Exercise {
+  id          String   @id @default(cuid())
+  name        String
+  sets        Int
+  reps        String   // "12" or "12-15" or "AMRAP"
+  rest        Int      // seconds
+  notes       String?
+  videoUrl    String?
+  order       Int      @default(0)
+  muscleGroup String?
+
+  workoutId   String
+  workout     Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+}
+
+model Progress {
+  id        String   @id @default(cuid())
+  date      DateTime @default(now())
+  weight    Float?
+  bodyFat   Float?
+  chest     Float?
+  waist     Float?
+  hip       Float?
+  arm       Float?
+  thigh     Float?
+  notes     String?
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  content    String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  senderId   String
+  sender     User     @relation("sender", fields: [senderId], references: [id])
+
+  receiverId String
+  receiver   User     @relation("receiver", fields: [receiverId], references: [id])
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  amount      Float
+  description String
+  status      PaymentStatus @default(PENDING)
+  dueDate     DateTime
+  paidAt      DateTime?
+  createdAt   DateTime      @default(now())
+
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  OVERDUE
+  CANCELLED
+}
