@@ -4,11 +4,8 @@
 // Variáveis usadas (nunca coloque os valores no código):
 //   TURSO_DATABASE_URL  libsql://<banco>-<org>.turso.io
 //   TURSO_AUTH_TOKEN    token do banco
-//   ADMIN_EMAIL, ADMIN_PASSWORD (opcionais) criam o primeiro admin se ele não existir
 
 import { createClient } from '@libsql/client'
-import bcrypt from 'bcryptjs'
-import { randomUUID } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -57,25 +54,8 @@ function splitStatements(sql) {
     .filter(Boolean)
 }
 
-async function ensureAdmin() {
-  const email = process.env.ADMIN_EMAIL
-  const password = process.env.ADMIN_PASSWORD
-  if (!email || !password) return
-
-  const existing = await db.execute({ sql: 'SELECT "id" FROM "User" WHERE "email" = ?', args: [email] })
-  if (existing.rows.length > 0) return
-
-  const now = new Date().toISOString()
-  await db.execute({
-    sql: 'INSERT INTO "User" ("id", "email", "name", "password", "role", "active", "createdAt", "updatedAt") VALUES (?, ?, ?, ?, ?, 1, ?, ?)',
-    args: [randomUUID(), email, process.env.ADMIN_NAME || 'Wagner Xavier', await bcrypt.hash(password, 10), 'ADMIN', now, now],
-  })
-  console.log(`[turso-migrate] admin criado: ${email}`)
-}
-
 try {
   await migrate()
-  await ensureAdmin()
   console.log('[turso-migrate] banco pronto.')
 } catch (err) {
   console.error('[turso-migrate] falhou:', err)

@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npx prisma generate && node scripts/turso-migrate.mjs && next build",
+  "buildCommand": "npx prisma generate && node scripts/turso-migrate.mjs && npx tsx scripts/turso-import.ts && next build",
   "installCommand": "npm install",
   "framework": "nextjs"
 }
