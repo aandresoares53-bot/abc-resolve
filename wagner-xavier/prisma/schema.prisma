@@ -1,11 +1,14 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
+// Banco no Turso (libSQL/SQLite). Em produção a conexão vem do adapter em
+// lib/prisma.ts, que lê TURSO_DATABASE_URL e TURSO_AUTH_TOKEN. A url abaixo
+// só é usada pelo Prisma CLI (generate / migrate diff) e por testes locais.
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model User {
@@ -13,7 +16,7 @@ model User {
   email         String    @unique
   name          String?
   password      String
-  role          Role      @default(STUDENT)
+  role          String    @default("STUDENT") // ADMIN | STUDENT
   avatar        String?
   phone         String?
   birthDate     DateTime?
@@ -39,17 +42,13 @@ model Session {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-enum Role {
-  ADMIN
-  STUDENT
-}
 
 model WorkoutPlan {
   id          String    @id @default(cuid())
   title       String
   description String?
   objective   String?
-  level       Level     @default(BEGINNER)
+  level       String    @default("BEGINNER") // BEGINNER | INTERMEDIATE | ADVANCED
   duration    Int       // weeks
   active      Boolean   @default(true)
   createdAt   DateTime  @default(now())
@@ -61,11 +60,6 @@ model WorkoutPlan {
   workouts    Workout[]
 }
 
-enum Level {
-  BEGINNER
-  INTERMEDIATE
-  ADVANCED
-}
 
 model Workout {
   id          String      @id @default(cuid())
@@ -129,7 +123,7 @@ model Payment {
   id          String        @id @default(cuid())
   amount      Float
   description String
-  status      PaymentStatus @default(PENDING)
+  status      String        @default("PENDING") // PENDING | PAID | OVERDUE | CANCELLED
   dueDate     DateTime
   paidAt      DateTime?
   createdAt   DateTime      @default(now())
@@ -138,9 +132,3 @@ model Payment {
   user        User          @relation(fields: [userId], references: [id])
 }
 
-enum PaymentStatus {
-  PENDING
-  PAID
-  OVERDUE
-  CANCELLED
-}
