@@ -9,36 +9,42 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Cores reais do site wagnerxavier.com.br
         primary: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea6c0a',
-          700: '#c2550a',
-          800: '#9a3412',
-          900: '#7c2d12',
-          950: '#431407',
+          50:  '#e8f6fd',
+          100: '#c5e8f9',
+          200: '#8ed1f4',
+          300: '#57baef',
+          400: '#2da5de', // cor principal do site
+          500: '#2da5de',
+          600: '#1a8bbf',
+          700: '#0f6e9a',
+          800: '#085476',
+          900: '#043a52',
+          950: '#021c27',
+        },
+        accent: {
+          400: '#e84444',
+          500: '#dd3333', // hover/destaque do site
+          600: '#c22020',
         },
         dark: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
-        }
+          50:  '#f5f5f5',
+          100: '#e9e9e9',
+          200: '#d0d0d0',
+          300: '#b0b0b0',
+          400: '#888888',
+          500: '#666666',
+          600: '#4a4a4a',
+          700: '#3a3a3a',
+          800: '#313131', // fundo escuro do site
+          900: '#1e1e1e',
+          950: '#111111',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-      }
+        sans: ['Montserrat', 'Inter', 'sans-serif'],
+      },
     },
   },
   plugins: [],

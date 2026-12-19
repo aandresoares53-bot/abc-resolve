@@ -8,35 +8,37 @@ export function ProgressChart({ data }: { data: any[] }) {
   if (data.length === 0) {
     return (
       <div className="h-48 flex items-center justify-center text-dark-500 text-sm">
-        Nenhum dado de progresso registrado
+        Nenhum dado de progresso registrado ainda
       </div>
     )
   }
 
-  const chartData = data.map(d => ({
-    date: format(new Date(d.date), 'dd/MM', { locale: ptBR }),
-    peso: d.weight,
-    gordura: d.bodyFat,
-  })).filter(d => d.peso)
+  const chartData = data
+    .filter(d => d.weight)
+    .map(d => ({
+      date: format(new Date(d.date), 'dd/MM', { locale: ptBR }),
+      peso: d.weight,
+    }))
 
   return (
     <ResponsiveContainer width="100%" height={200}>
       <LineChart data={chartData}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-        <XAxis dataKey="date" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
-        <YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} domain={['auto', 'auto']} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#3a3a3a" />
+        <XAxis dataKey="date" tick={{ fill: '#888', fontSize: 11, fontFamily: 'Montserrat' }} axisLine={false} tickLine={false} />
+        <YAxis tick={{ fill: '#888', fontSize: 11, fontFamily: 'Montserrat' }} axisLine={false} tickLine={false} domain={['auto', 'auto']} />
         <Tooltip
-          contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8 }}
-          labelStyle={{ color: '#94a3b8', fontSize: 12 }}
-          itemStyle={{ color: '#f97316', fontSize: 12 }}
+          contentStyle={{ background: '#1e1e1e', border: '1px solid #3a3a3a', borderRadius: 8, fontFamily: 'Montserrat' }}
+          labelStyle={{ color: '#aaa', fontSize: 12 }}
+          itemStyle={{ color: '#2da5de', fontSize: 12, fontWeight: 700 }}
+          formatter={(v: any) => [`${v} kg`, 'Peso']}
         />
         <Line
           type="monotone"
           dataKey="peso"
-          stroke="#f97316"
-          strokeWidth={2}
-          dot={{ fill: '#f97316', strokeWidth: 0, r: 3 }}
-          activeDot={{ r: 5 }}
+          stroke="#2da5de"
+          strokeWidth={2.5}
+          dot={{ fill: '#2da5de', strokeWidth: 0, r: 4 }}
+          activeDot={{ r: 6, fill: '#dd3333' }}
         />
       </LineChart>
     </ResponsiveContainer>
