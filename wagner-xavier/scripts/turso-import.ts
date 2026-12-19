@@ -82,18 +82,19 @@ async function ensureAdmin() {
 }
 
 async function main() {
-  if (!process.env.TURSO_DATABASE_URL) {
-    console.warn('[turso-import] TURSO_DATABASE_URL não definida; pulando.')
-    return
-  }
   await importFromNeon()
   await ensureAdmin()
 }
 
-main()
-  .then(() => prisma.$disconnect())
-  .catch(async (err) => {
-    console.error('[turso-import] falhou:', err)
-    await prisma.$disconnect()
-    process.exit(1)
-  })
+// Sem Turso configurado não há o que fazer; sair antes de criar o cliente Prisma.
+if (!process.env.TURSO_DATABASE_URL) {
+  console.warn('[turso-import] TURSO_DATABASE_URL não definida; pulando.')
+} else {
+  main()
+    .then(() => prisma.$disconnect())
+    .catch(async (err) => {
+      console.error('[turso-import] falhou:', err)
+      await prisma.$disconnect().catch(() => {})
+      process.exit(1)
+    })
+}
