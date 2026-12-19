@@ -1,7 +1,6 @@
-import { PrismaClient, Role } from '@prisma/client'
+import { prisma } from '../lib/prisma'
 import bcrypt from 'bcryptjs'
 
-const prisma = new PrismaClient()
 
 async function main() {
   const hashedAdmin = await bcrypt.hash('admin123', 10)
@@ -14,7 +13,7 @@ async function main() {
       email: 'wagner@wagnerxavier.com.br',
       name: 'Wagner Xavier',
       password: hashedAdmin,
-      role: Role.ADMIN,
+      role: 'ADMIN',
       phone: '(11) 99999-9999',
     },
   })
@@ -26,7 +25,7 @@ async function main() {
       email: 'aluno@email.com',
       name: 'Aluno Demo',
       password: hashedStudent,
-      role: Role.STUDENT,
+      role: 'STUDENT',
       goal: 'Hipertrofia',
     },
   })
