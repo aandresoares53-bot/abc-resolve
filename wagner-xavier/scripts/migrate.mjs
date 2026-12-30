@@ -3,10 +3,16 @@
 import fs from 'node:fs'
 import pg from 'pg'
 
-const url = process.env.DIRECT_URL || process.env.DATABASE_URL
+const names = ['DIRECT_URL', 'DATABASE_URL_UNPOOLED', 'DATABASE_URL', 'POSTGRES_URL']
+const url = names.map((n) => process.env[n]).find((v) => /^postgres(ql)?:\/\/[^\s]+$/.test(v ?? ''))
 if (!url) {
-  if (process.env.VERCEL) throw new Error('DATABASE_URL não configurada')
-  console.log('migrate: sem DATABASE_URL, pulando')
+  // Diagnóstico sem expor valores.
+  for (const n of names) {
+    const v = process.env[n]
+    console.log(`migrate: ${n} ${v === undefined ? 'ausente' : `inválida (tamanho ${v.length}, começa com postgres: ${v.startsWith('postgres')}, aspas/espaços: ${/["'\s]/.test(v)})`}`)
+  }
+  if (process.env.VERCEL) throw new Error('Nenhuma URL de Postgres válida nas variáveis do projeto')
+  console.log('migrate: sem banco, pulando')
   process.exit(0)
 }
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8')
