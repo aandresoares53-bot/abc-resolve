@@ -15,6 +15,15 @@ test('cidade e horário de verão histórico', () => {
   assert.equal(toUtc('1990-07-15', '12:00', sp.tz).toISOString(), '1990-07-15T15:00:00.000Z');
 });
 
+test('fuso por estado', () => {
+  const zone = (q: string) => searchCities(q)[0].tz;
+  assert.equal(zone('Manaus'), 'America/Manaus');
+  assert.equal(zone('Fortaleza'), 'America/Fortaleza');
+  assert.equal(zone('Cuiabá'), 'America/Cuiaba');
+  // o Nordeste não teve horário de verão em 2005
+  assert.equal(toUtc('2005-01-15', '12:00', zone('Fortaleza')).toISOString(), '2005-01-15T15:00:00.000Z');
+});
+
 test('signo solar no equinócio e em data comum', () => {
   assert.equal(signOf(buildChart('2000-03-21', '12:00', sp).planets[0].lon), 0);
   assert.equal(signOf(buildChart('1985-08-10', null, sp).planets[0].lon), 4);
