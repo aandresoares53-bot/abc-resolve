@@ -12,6 +12,7 @@
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "astronomy-engine": "^2.1.19",
     "luxon": "^3.7.2",
     "next": "^16.5.3",

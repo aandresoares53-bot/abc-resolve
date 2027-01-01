@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { PRODUCTS, type ProductId } from '@/lib/report';
 import { parsePerson } from '@/lib/validate';
-import { addPayment, StoreUnavailable, tooMany } from '@/lib/store';
+import { savePayment, StoreUnavailable, tooMany } from '@/lib/store';
 
 async function notify(text: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
@@ -30,9 +30,9 @@ export async function POST(req: Request) {
 
   try {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local';
-    if (await tooMany(ip, 10)) return NextResponse.json({ error: 'Muitas tentativas. Aguarde um pouco.' }, { status: 429 });
+    if (tooMany(ip, 10)) return NextResponse.json({ error: 'Muitas tentativas. Aguarde um pouco.' }, { status: 429 });
     const id = randomUUID();
-    await addPayment({ id, code, product, status: 'pending', createdAt: new Date().toISOString(), input: { product, ...person } });
+    await savePayment({ id, code, product, status: 'pending', createdAt: new Date().toISOString(), input: { product, ...person } });
     const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
     await notify(`✨ Cifra Celeste: pagamento a conferir\n${PRODUCTS[product].name} · ${PRODUCTS[product].label}\nCódigo: ${code}\nCliente: ${person.name}`
       + (host ? `\nAprovar: https://${host}/admin/payments` : ''));

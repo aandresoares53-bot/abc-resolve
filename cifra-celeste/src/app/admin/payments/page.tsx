@@ -23,8 +23,6 @@ export default function Admin() {
   useEffect(() => {
     if (!token) return;
     load();
-    const t = setInterval(load, 10000);
-    return () => clearInterval(t);
   }, [token, load]);
 
   async function decide(id: string, action: string) {
@@ -35,6 +33,7 @@ export default function Admin() {
   return (
     <main>
       <h2>Pagamentos</h2>
+      {token && <button className="ghost" style={{ marginBottom: 16 }} onClick={load}>Atualizar lista</button>}
       {!token && (
         <form className="panel" onSubmit={(e) => { e.preventDefault(); sessionStorage.setItem('cifra-admin', input); setToken(input); }}>
           <label>Senha de administrador<input type="password" value={input} onChange={(e) => setInput(e.target.value)} /></label>

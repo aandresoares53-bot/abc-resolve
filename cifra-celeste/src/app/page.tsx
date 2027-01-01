@@ -53,7 +53,9 @@ export default function Home() {
   useEffect(() => {
     if (!order || status !== 'pending') return;
     check();
-    const t = setInterval(check, 5000);
+    // consulta a cada 15 s, por até 30 minutos (recarregar a página recomeça)
+    let tries = 0;
+    const t = setInterval(() => (++tries > 120 ? clearInterval(t) : check()), 15000);
     return () => clearInterval(t);
   }, [order, status, check]);
 

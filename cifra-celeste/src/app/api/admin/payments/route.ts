@@ -24,6 +24,6 @@ export async function POST(req: Request) {
   if (action !== 'approved' && action !== 'rejected') return NextResponse.json({ error: 'Ação inválida.' }, { status: 400 });
   const p = await getPayment(String(id));
   if (!p) return NextResponse.json({ error: 'Pedido não encontrado.' }, { status: 404 });
-  await savePayment({ ...p, status: action });
+  await savePayment({ ...p, status: action, ...(action === 'approved' ? { approvedAt: new Date().toISOString() } : {}) });
   return NextResponse.json({ ok: true });
 }

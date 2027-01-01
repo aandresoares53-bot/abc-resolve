@@ -6,6 +6,7 @@ import { numerology } from '../src/lib/numerology';
 import { pixPayload } from '../src/lib/pix';
 import { buildReport } from '../src/lib/report';
 import { searchCities } from '../src/lib/cities';
+import { expired, getPayment, listPayments, savePayment, type Payment } from '../src/lib/store';
 
 const sp = searchCities('São Paulo')[0];
 
@@ -72,4 +73,15 @@ test('relatórios por produto, com e sem hora', () => {
     assert.ok(r.sections.length);
     assert.doesNotMatch(JSON.stringify(r), /undefined|NaN/);
   }
+});
+
+test('pedidos: salva, lista e apaga os vencidos', async () => {
+  const base = { code: 'CCTESTE123', product: 'combo', input: {} } as unknown as Payment;
+  const fresh = { ...base, id: '11111111-1111-1111-1111-111111111111', status: 'pending', createdAt: new Date().toISOString() } as Payment;
+  const old = { ...fresh, id: '22222222-2222-2222-2222-222222222222', createdAt: '2000-01-01T00:00:00.000Z' };
+  await savePayment(fresh);
+  await savePayment(old);
+  assert.equal(expired({ ...old, status: 'approved', approvedAt: new Date().toISOString() }), false);
+  assert.deepEqual((await listPayments()).map((p) => p.id), [fresh.id]);
+  assert.equal(await getPayment(old.id), null);
 });
