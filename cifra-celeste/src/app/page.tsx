@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Hero from '@/components/Hero';
 import PixModal from '@/components/PixModal';
 import ReportView from '@/components/ReportView';
 import { PRODUCTS, type ProductId, type Report } from '@/lib/report';
@@ -84,13 +85,10 @@ export default function Home() {
 
   return (
     <main>
-      <header className="no-print">
-        <h1>Cifra Celeste</h1>
-        <p className="lead">O que o céu e o seu nome revelam sobre você.</p>
-      </header>
+      <Hero />
 
       {status === 'pending' && (
-        <div className="panel no-print" role="status">
+        <div className="panel waiting no-print" role="status">
           <h2>Conferindo o seu pagamento…</h2>
           <p>A aprovação é feita por uma pessoa e pode levar alguns minutos. Guarde o endereço desta página: por ele você volta ao seu relatório.</p>
         </div>
@@ -111,6 +109,11 @@ export default function Home() {
 
       {status === 'idle' && (
         <>
+          <ul className="features">
+            <li><span aria-hidden="true">☉</span><div><strong>Mapa Astral</strong><small>Planetas, casas, aspectos e a sua mandala</small></div></li>
+            <li><span aria-hidden="true">✡</span><div><strong>Numerologia</strong><small>Os números cabalísticos do seu nome</small></div></li>
+            <li><span aria-hidden="true">☽</span><div><strong>Síntese</strong><small>Onde o céu e o nome se encontram</small></div></li>
+          </ul>
           <form className="panel" onSubmit={submit} onChange={() => setDemo(null)}>
             <h2>Comece pela degustação gratuita</h2>
             <label>Nome completo, como na certidão
@@ -141,7 +144,7 @@ export default function Home() {
             </label>
             {!time && <p className="lead">Sem a hora, o mapa sai sem ascendente e sem casas.</p>}
             {error && <p className="error" role="alert">{error}</p>}
-            <button type="submit">Ver minha degustação</button>
+            <button type="submit">✨ Ver minha degustação</button>
           </form>
 
           <div ref={result}>
@@ -156,6 +159,7 @@ export default function Home() {
                   <div className="products">
                     {(['combo', 'mapa', 'numerologia'] as ProductId[]).map((id) => (
                       <button key={id} type="button" aria-pressed={product === id} onClick={() => setProduct(id)}>
+                        {id === 'combo' && <span className="badge">Mais completo</span>}
                         <strong><span>{PRODUCTS[id].name}</span><span>{PRODUCTS[id].label}</span></strong>
                         <small>{PRODUCTS[id].description}</small>
                       </button>
