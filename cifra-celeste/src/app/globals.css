@@ -1,0 +1,49 @@
+:root { --bg:#0a0d24; --panel:#141838; --line:#3a3d6b; --gold:#e6c476; --text:#ece8fb; --soft:#aba8cd; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: radial-gradient(ellipse at top, #221a52, var(--bg) 60%) fixed var(--bg); color: var(--text); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 18px 48px; }
+h1, h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; color: var(--gold); font-weight: 500; line-height: 1.25; }
+h1 { font-size: clamp(2.4rem, 9vw, 4rem); text-align: center; }
+h2 { font-size: 1.5rem; margin-bottom: 14px; }
+h3 { font-size: 1.08rem; margin-bottom: 4px; }
+.lead { text-align: center; color: var(--soft); margin: 8px 0 28px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; margin-bottom: 22px; }
+label { display: block; font-size: .9rem; color: var(--soft); margin-bottom: 14px; }
+input[type=text], input[type=date], input[type=time], input[type=password], textarea { display: block; width: 100%; margin-top: 4px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #0d102b; color: var(--text); font: inherit; color-scheme: dark; }
+.row { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+@media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } .panel { padding: 28px; } }
+.check { display: flex; gap: 10px; align-items: flex-start; }
+.check input { margin-top: 5px; }
+button, .btn { display: inline-block; width: 100%; padding: 14px 20px; border: 0; border-radius: 999px; background: var(--gold); color: #1a1430; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.suggestions { list-style: none; border: 1px solid var(--line); border-radius: 10px; margin: -10px 0 14px; overflow: hidden; }
+.suggestions button { border-radius: 0; background: #0d102b; color: var(--text); text-align: left; font-weight: 400; padding: 10px 12px; }
+.suggestions button:hover { background: #232757; }
+.error { color: #ffb4b4; margin-bottom: 12px; }
+.item { border-top: 1px solid var(--line); padding: 14px 0; break-inside: avoid; }
+.products { display: grid; gap: 12px; margin-bottom: 16px; }
+.products button { background: #0d102b; color: var(--text); border: 1px solid var(--line); border-radius: 14px; text-align: left; font-weight: 400; }
+.products button[aria-pressed=true] { border: 2px solid var(--gold); background: #1d1a45; }
+.products strong { color: var(--gold); display: flex; justify-content: space-between; gap: 12px; }
+.products small { color: var(--soft); }
+.modal { position: fixed; inset: 0; background: rgba(3,4,14,.85); overflow-y: auto; padding: 18px; z-index: 10; }
+.modal .panel { max-width: 420px; margin: 4vh auto; text-align: center; }
+.modal img { width: 230px; height: 230px; border-radius: 12px; background: #fff; }
+.modal textarea { font-size: .75rem; height: 90px; margin-bottom: 12px; word-break: break-all; }
+.stack { display: grid; gap: 10px; margin-top: 12px; }
+.wheel { width: 100%; max-width: 520px; display: block; margin: 0 auto 20px; }
+.numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; text-align: center; }
+.numbers div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; background: var(--panel); }
+.numbers b { display: block; font: 2rem Georgia, serif; color: var(--gold); }
+.numbers span { font-size: .75rem; color: var(--soft); }
+footer { text-align: center; padding: 30px 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: .85rem; }
+footer strong { color: var(--gold); letter-spacing: .2em; }
+a { color: var(--gold); }
+@media print {
+  :root { --bg:#fff; --panel:#fff; --line:#ccc; --gold:#5a430f; --text:#111; --soft:#444; }
+  body { background: #fff; font-size: 11pt; }
+  .no-print { display: none !important; }
+  .panel { border: 0; padding: 0; }
+}
